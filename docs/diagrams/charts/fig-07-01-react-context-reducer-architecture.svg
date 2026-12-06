@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 520" width="960" height="520" role="img" aria-label="Figure 7.1: Context API, useReducer, and Custom Hook Architecture">
+  <defs>
+    <linearGradient id="bgGrad" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#0f172a"/>
+      <stop offset="100%" stop-color="#1e293b"/>
+    </linearGradient>
+    <marker id="arrowCyan" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 1 L 10 5 L 0 9 z" fill="#38bdf8"/></marker>
+    <marker id="arrowAmber" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 1 L 10 5 L 0 9 z" fill="#f59e0b"/></marker>
+    <marker id="arrowGreen" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 1 L 10 5 L 0 9 z" fill="#34d399"/></marker>
+    <marker id="arrowPurple" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 1 L 10 5 L 0 9 z" fill="#a78bfa"/></marker>
+  </defs>
+  <rect width="960" height="520" rx="12" fill="url(#bgGrad)"/>
+  <text x="36" y="42" fill="#f8fafc" font-family="system-ui, -apple-system, sans-serif" font-size="22" font-weight="700">Figure 7.1: Context API, useReducer, and Custom Hook Architecture</text>
+  <text x="36" y="66" fill="#94a3b8" font-family="system-ui, -apple-system, sans-serif" font-size="13">Avoiding prop drilling with centralized state reducers, reusable hooks, and WCAG 2.2 controls</text>
+  <line x1="36" y1="80" x2="924" y2="80" stroke="#334155" stroke-width="1"/>
+  <rect x="40" y="110" width="260" height="195" rx="10" fill="#1e293b" stroke="#a78bfa" stroke-width="2"/>
+  <text x="54" y="136" fill="#e2e8f0" font-family="system-ui, -apple-system, sans-serif" font-size="14" font-weight="700">Provider Layer</text>
+  <text x="54" y="158" fill="#cbd5e1" font-family="ui-monospace, Menlo, monospace" font-size="12">&lt;AppProvider&gt;</text>
+  <text x="54" y="178" fill="#cbd5e1" font-family="ui-monospace, Menlo, monospace" font-size="12">  useReducer(reducer, init)</text>
+  <text x="54" y="198" fill="#cbd5e1" font-family="ui-monospace, Menlo, monospace" font-size="12">  useLocalStorage('prefs')</text>
+  <text x="54" y="218" fill="#cbd5e1" font-family="ui-monospace, Menlo, monospace" font-size="12">  Exposes { state, dispatch }</text>
+  <text x="54" y="238" fill="#cbd5e1" font-family="ui-monospace, Menlo, monospace" font-size="12">&lt;/AppProvider&gt;</text>
+  <rect x="350" y="110" width="260" height="195" rx="10" fill="#1e293b" stroke="#38bdf8" stroke-width="2"/>
+  <text x="364" y="136" fill="#e2e8f0" font-family="system-ui, -apple-system, sans-serif" font-size="14" font-weight="700">Pure Reducer</text>
+  <text x="364" y="158" fill="#cbd5e1" font-family="ui-monospace, Menlo, monospace" font-size="12">(state, action) =&gt; nextState</text>
+  <text x="364" y="178" fill="#cbd5e1" font-family="ui-monospace, Menlo, monospace" font-size="12">switch (action.type):</text>
+  <text x="364" y="198" fill="#cbd5e1" font-family="ui-monospace, Menlo, monospace" font-size="12">  case 'ADD_ITEM': ...</text>
+  <text x="364" y="218" fill="#cbd5e1" font-family="ui-monospace, Menlo, monospace" font-size="12">  case 'TOGGLE_THEME': ...</text>
+  <text x="364" y="238" fill="#cbd5e1" font-family="ui-monospace, Menlo, monospace" font-size="12">Deterministic &amp; testable</text>
+  <rect x="660" y="110" width="260" height="195" rx="10" fill="#1e293b" stroke="#34d399" stroke-width="2"/>
+  <text x="674" y="136" fill="#e2e8f0" font-family="system-ui, -apple-system, sans-serif" font-size="14" font-weight="700">Consumer Components</text>
+  <text x="674" y="158" fill="#cbd5e1" font-family="ui-monospace, Menlo, monospace" font-size="12">const { state, dispatch }</text>
+  <text x="674" y="178" fill="#cbd5e1" font-family="ui-monospace, Menlo, monospace" font-size="12">  = useAppContext();</text>
+  <text x="674" y="198" fill="#cbd5e1" font-family="ui-monospace, Menlo, monospace" font-size="12">No intermediate prop</text>
+  <text x="674" y="218" fill="#cbd5e1" font-family="ui-monospace, Menlo, monospace" font-size="12">drilling across 4+ levels</text>
+  <text x="674" y="238" fill="#cbd5e1" font-family="ui-monospace, Menlo, monospace" font-size="12">ARIA live announcements</text>
+  <line x1="300" y1="185" x2="350" y2="185" stroke="#a78bfa" stroke-width="2.5" marker-end="url(#arrowPurple)"/>
+  <line x1="610" y1="185" x2="660" y2="185" stroke="#38bdf8" stroke-width="2.5" marker-end="url(#arrowCyan)"/>
+  <path d="M 790 305 L 790 340 L 170 340 L 170 305" fill="none" stroke="#f59e0b" stroke-width="2.5" marker-end="url(#arrowAmber)"/>
+  <text x="385" y="332" fill="#f59e0b" font-family="sans-serif" font-size="12" font-weight="700">dispatch({ type, payload }) triggers state transition</text>
+  <rect x="40" y="365" width="880" height="120" rx="10" fill="#172033" stroke="#34d399" stroke-width="2"/>
+  <text x="54" y="391" fill="#e2e8f0" font-family="system-ui, -apple-system, sans-serif" font-size="14" font-weight="700">Interface Quality &amp; Performance Checklist</text>
+  <text x="54" y="413" fill="#cbd5e1" font-family="ui-monospace, Menlo, monospace" font-size="12">Keyboard operability (Tab, Enter, Escape, focus trap in modals) + semantic ARIA roles</text>
+  <text x="54" y="433" fill="#cbd5e1" font-family="ui-monospace, Menlo, monospace" font-size="12">Core Web Vitals: LCP &lt; 2.5s, INP &lt; 200ms, CLS &lt; 0.1; code-split routes via React.lazy</text>
+</svg>

@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 520" width="960" height="520" role="img" aria-label="Figure 10.2: Authentication, Salted Hashing, JWT &amp; RBAC Lifecycle">
+  <defs>
+    <linearGradient id="bgGrad" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#0b132b"/>
+      <stop offset="100%" stop-color="#1e293b"/>
+    </linearGradient>
+    <marker id="arrowCyan" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 1 L 10 5 L 0 9 z" fill="#38bdf8"/></marker>
+    <marker id="arrowAmber" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 1 L 10 5 L 0 9 z" fill="#f59e0b"/></marker>
+    <marker id="arrowGreen" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 1 L 10 5 L 0 9 z" fill="#34d399"/></marker>
+    <marker id="arrowPurple" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 1 L 10 5 L 0 9 z" fill="#a78bfa"/></marker>
+  </defs>
+  <rect width="960" height="520" rx="12" fill="url(#bgGrad)"/>
+  <text x="36" y="42" fill="#f8fafc" font-family="system-ui, -apple-system, sans-serif" font-size="21" font-weight="700">Figure 10.2: Authentication, Salted Hashing, JWT &amp; RBAC Lifecycle</text>
+  <text x="36" y="66" fill="#94a3b8" font-family="system-ui, -apple-system, sans-serif" font-size="13">End-to-end credential registration, login verification, stateless JWT claims, and object ownership checks</text>
+  <line x1="36" y1="80" x2="924" y2="80" stroke="#334155" stroke-width="1"/>
+  <rect x="40" y="105" width="275" height="215" rx="10" fill="#1e293b" stroke="#38bdf8" stroke-width="2"/>
+  <text x="54" y="131" fill="#e2e8f0" font-family="system-ui, -apple-system, sans-serif" font-size="14" font-weight="700">1. Register &amp; Hash</text>
+  <text x="54" y="153" fill="#cbd5e1" font-family="ui-monospace, Menlo, monospace" font-size="12">Joi validates email +</text>
+  <text x="54" y="173" fill="#cbd5e1" font-family="ui-monospace, Menlo, monospace" font-size="12">strong password rules</text>
+  <text x="54" y="193" fill="#cbd5e1" font-family="ui-monospace, Menlo, monospace" font-size="12">bcrypt(cost=12) or</text>
+  <text x="54" y="213" fill="#cbd5e1" font-family="ui-monospace, Menlo, monospace" font-size="12">Argon2id random salt</text>
+  <text x="54" y="233" fill="#cbd5e1" font-family="ui-monospace, Menlo, monospace" font-size="12">Store digest only</text>
+  <text x="54" y="253" fill="#cbd5e1" font-family="ui-monospace, Menlo, monospace" font-size="12">(never plaintext)</text>
+  <rect x="345" y="105" width="275" height="215" rx="10" fill="#1e293b" stroke="#a78bfa" stroke-width="2"/>
+  <text x="359" y="131" fill="#e2e8f0" font-family="system-ui, -apple-system, sans-serif" font-size="14" font-weight="700">2. Login &amp; Sign JWT</text>
+  <text x="359" y="153" fill="#cbd5e1" font-family="ui-monospace, Menlo, monospace" font-size="12">Rate limit (429 guard)</text>
+  <text x="359" y="173" fill="#cbd5e1" font-family="ui-monospace, Menlo, monospace" font-size="12">bcrypt.compare(pw, h)</text>
+  <text x="359" y="193" fill="#cbd5e1" font-family="ui-monospace, Menlo, monospace" font-size="12">Uniform 401 on fail</text>
+  <text x="359" y="213" fill="#cbd5e1" font-family="ui-monospace, Menlo, monospace" font-size="12">Sign HS256 JWT (15m)</text>
+  <text x="359" y="233" fill="#cbd5e1" font-family="ui-monospace, Menlo, monospace" font-size="12">HttpOnly Secure cookie</text>
+  <text x="359" y="253" fill="#cbd5e1" font-family="ui-monospace, Menlo, monospace" font-size="12">or Bearer header</text>
+  <rect x="650" y="105" width="270" height="215" rx="10" fill="#1e293b" stroke="#34d399" stroke-width="2"/>
+  <text x="664" y="131" fill="#e2e8f0" font-family="system-ui, -apple-system, sans-serif" font-size="14" font-weight="700">3. RBAC &amp; Ownership</text>
+  <text x="664" y="153" fill="#cbd5e1" font-family="ui-monospace, Menlo, monospace" font-size="12">Verify JWT signature</text>
+  <text x="664" y="173" fill="#cbd5e1" font-family="ui-monospace, Menlo, monospace" font-size="12">Check role allowlist</text>
+  <text x="664" y="193" fill="#cbd5e1" font-family="ui-monospace, Menlo, monospace" font-size="12">Check record.userId</text>
+  <text x="664" y="213" fill="#cbd5e1" font-family="ui-monospace, Menlo, monospace" font-size="12">  === claims.sub</text>
+  <text x="664" y="233" fill="#cbd5e1" font-family="ui-monospace, Menlo, monospace" font-size="12">Blocks BOLA / IDOR</text>
+  <text x="664" y="253" fill="#cbd5e1" font-family="ui-monospace, Menlo, monospace" font-size="12">403 Forbidden on deny</text>
+  <line x1="315" y1="210" x2="345" y2="210" stroke="#38bdf8" stroke-width="2.5" marker-end="url(#arrowCyan)"/>
+  <line x1="620" y1="210" x2="650" y2="210" stroke="#a78bfa" stroke-width="2.5" marker-end="url(#arrowPurple)"/>
+  <rect x="40" y="350" width="880" height="135" rx="10" fill="#172033" stroke="#f59e0b" stroke-width="2"/>
+  <text x="54" y="376" fill="#e2e8f0" font-family="system-ui, -apple-system, sans-serif" font-size="14" font-weight="700">Defense-in-Depth Response Envelope</text>
+  <text x="54" y="398" fill="#cbd5e1" font-family="ui-monospace, Menlo, monospace" font-size="12">Standardize error JSON ({ statusCode, error, message, requestId }) via @hapi/boom or Express error</text>
+  <text x="54" y="418" fill="#cbd5e1" font-family="ui-monospace, Menlo, monospace" font-size="12">middleware so internal SQL/stack details stay in server logs while clients receive clean 4xx/5xx codes.</text>
+</svg>

@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Appendix A: Toolchain &amp; LEMP — Web Programming and Interface Design</title>
+  <link rel="stylesheet" href="assets/style.css"/>
+</head>
+<body data-prefix="">
+
+    <nav class="sidebar" aria-label="Book Navigation">
+      <div class="brand"><a href="index.html">Web Programming &amp; Interface Design</a></div>
+      <input type="search" id="search-box" placeholder="Search chapters &amp; labs..." aria-label="Search site"/>
+      <div id="search-results" class="search-results"></div>
+      <h3>Front Matter</h3>
+      <ul>
+        <li><a href="index.html">Overview</a></li>
+        <li><a href="preface.html">Preface</a></li>
+        <li><a href="syllabus-mapping.html">16-Week Syllabus Mapping</a></li>
+        <li><a href="playground.html">Interactive Demo Playground</a></li>
+      </ul>
+      <h3>Chapters</h3>
+      <ul>
+      <li><a href="01-web-architecture-and-semantic-html5.html">Ch 1: Web Architecture &amp; HTML5</a></li>
+      <li><a href="02-modern-css3-responsive-design.html">Ch 2: Modern CSS3 &amp; Responsive UI</a></li>
+      <li><a href="03-javascript-es6-dom-client-storage.html">Ch 3: ES2025+ JS, DOM &amp; Storage</a></li>
+      <li><a href="04-asynchronous-js-json-fetch.html">Ch 4: Async JS, JSON &amp; Fetch</a></li>
+      <li><a href="05-react-fundamentals-vite-components.html">Ch 5: React 19 &amp; Vite 8</a></li>
+      <li><a href="06-react-hooks-routing-styling.html">Ch 6: Hooks, Actions &amp; Router</a></li>
+      <li><a href="07-advanced-react-ux-accessibility.html">Ch 7: Context, Hooks &amp; WCAG 2.2</a></li>
+      <li><a href="08-nodejs-runtime-modules-http.html">Ch 8: Node.js 26 LTS &amp; HTTP</a></li>
+      <li><a href="09-restful-apis-expressjs-and-hapijs.html">Ch 9: Express 5 &amp; Hapi 21 APIs</a></li>
+      <li><a href="10-api-validation-security-cors.html">Ch 10: Joi, Auth, Security &amp; CORS</a></li>
+      <li><a href="11-relational-databases-mysql-mariadb.html">Ch 11: MySQL 8.4 &amp; MariaDB</a></li>
+      <li><a href="12-nosql-databases-mongodb-mongoose.html">Ch 12: MongoDB 8/9 &amp; Mongoose 9</a></li>
+      <li><a href="13-fullstack-integration-testing-typescript.html">Ch 13: Full-Stack, Testing &amp; TS</a></li>
+      <li><a href="14-production-hosting-lemp-nginx-cloud.html">Ch 14: LEMP, Nginx &amp; Cloud Hosting</a></li>
+      </ul>
+      <h3>Hands-On Lab Manual</h3>
+      <ul>
+      <li><a href="labs/week-01-lab.html">Week 1 Lab</a></li>
+      <li><a href="labs/week-02-lab.html">Week 2 Lab</a></li>
+      <li><a href="labs/week-03-lab.html">Week 3 Lab</a></li>
+      <li><a href="labs/week-04-lab.html">Week 4 Lab</a></li>
+      <li><a href="labs/week-05-lab.html">Week 5 Lab</a></li>
+      <li><a href="labs/week-06-lab.html">Week 6 Lab</a></li>
+      <li><a href="labs/week-07-lab.html">Week 7 Lab</a></li>
+      <li><a href="labs/week-09-lab.html">Week 9 Lab</a></li>
+      <li><a href="labs/week-10-lab.html">Week 10 Lab</a></li>
+      <li><a href="labs/week-11-lab.html">Week 11 Lab</a></li>
+      <li><a href="labs/week-12-lab.html">Week 12 Lab</a></li>
+      <li><a href="labs/week-13-lab.html">Week 13 Lab</a></li>
+      <li><a href="labs/week-14-lab.html">Week 14 Lab</a></li>
+      <li><a href="labs/week-15-lab.html">Week 15 Lab</a></li>
+      </ul>
+      <h3>Reference</h3>
+      <ul>
+        <li><a href="diagrams-index.html">Diagrams &amp; Figures</a></li>
+        <li><a href="appendix-a.html">Appendix A: Toolchain &amp; LEMP</a></li>
+        <li><a href="glossary.html">Glossary</a></li>
+        <li><a href="references.html">References</a></li>
+      </ul>
+    </nav>
+  <main>
+<h1>Appendix A: Developer Toolchain and LEMP Production Cheatsheet</h1>
+<h2>A.1 Recommended 2026 Local Toolchain</h2>
+<div class="table-wrap"><table>
+<tr><th>Tool</th><th>Recommended Version</th><th>Verification Command</th></tr>
+<tr><td>Node.js</td><td><code>26.x</code> Active LTS (&quot;Lithium&quot;)</td><td><code>node -v &amp;&amp; npm -v</code></td></tr>
+<tr><td>Vite + React</td><td>Vite <code>8.x</code>, React <code>19.3.x</code></td><td><code>npm create vite@latest</code></td></tr>
+<tr><td>Express.js</td><td><code>5.x</code></td><td><code>npm install express@5</code></td></tr>
+<tr><td>Hapi.js + Joi</td><td><code>@hapi/hapi@21</code>, <code>joi</code>, <code>@hapi/boom</code></td><td><code>npm install @hapi/hapi joi @hapi/boom</code></td></tr>
+<tr><td>MySQL / MariaDB</td><td>MySQL <code>8.4 LTS</code> or MariaDB <code>11.8</code> + <code>mysql2</code></td><td><code>mysql --version</code></td></tr>
+<tr><td>MongoDB + Mongoose</td><td>MongoDB <code>8.0/9.0</code> + <code>mongoose@9</code></td><td><code>mongosh --version</code></td></tr>
+<tr><td>Ubuntu Server</td><td>Ubuntu <code>24.04 LTS</code> or <code>26.04 LTS</code></td><td><code>lsb_release -a</code></td></tr>
+</table></div>
+<h2>A.2 LEMP + Node.js Operations Cheatsheet</h2>
+<pre><code class="lang-bash"># Test and reload Nginx after modifying /etc/nginx/sites-available/
+sudo nginx -t &amp;&amp; sudo systemctl reload nginx
+
+# Inspect PHP-FPM socket and service status
+ls -la /run/php/
+sudo systemctl status php*-fpm
+
+# Manage Node.js APIs with PM2
+pm2 start src/server.js --name api-server
+pm2 logs api-server --lines 50
+pm2 restart api-server
+pm2 save &amp;&amp; pm2 startup systemd
+
+# Database local backups (MySQL/MariaDB and MongoDB)
+mysqldump -u app_user -p app_db | gzip &gt; backup_mysql_$(date +%F).sql.gz
+mongodump --uri=&quot;mongodb://localhost:27017/app_db&quot; --archive=backup_mongo_$(date +%F).gz --gzip
+
+# Verify Certbot TLS auto-renewal timer
+sudo certbot renew --dry-run</code></pre>
+    <footer class="site-footer">Copyright &copy; 2026 Yau Ka Cheung. All rights reserved.</footer>
+  </main>
+  <script src="assets/search.js"></script>
+</body>
+</html>

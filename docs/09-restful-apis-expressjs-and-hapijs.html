@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Ch 9: Express 5 &amp; Hapi 21 APIs — Web Programming and Interface Design</title>
+  <link rel="stylesheet" href="assets/style.css"/>
+</head>
+<body data-prefix="">
+
+    <nav class="sidebar" aria-label="Book Navigation">
+      <div class="brand"><a href="index.html">Web Programming &amp; Interface Design</a></div>
+      <input type="search" id="search-box" placeholder="Search chapters &amp; labs..." aria-label="Search site"/>
+      <div id="search-results" class="search-results"></div>
+      <h3>Front Matter</h3>
+      <ul>
+        <li><a href="index.html">Overview</a></li>
+        <li><a href="preface.html">Preface</a></li>
+        <li><a href="syllabus-mapping.html">16-Week Syllabus Mapping</a></li>
+        <li><a href="playground.html">Interactive Demo Playground</a></li>
+      </ul>
+      <h3>Chapters</h3>
+      <ul>
+      <li><a href="01-web-architecture-and-semantic-html5.html">Ch 1: Web Architecture &amp; HTML5</a></li>
+      <li><a href="02-modern-css3-responsive-design.html">Ch 2: Modern CSS3 &amp; Responsive UI</a></li>
+      <li><a href="03-javascript-es6-dom-client-storage.html">Ch 3: ES2025+ JS, DOM &amp; Storage</a></li>
+      <li><a href="04-asynchronous-js-json-fetch.html">Ch 4: Async JS, JSON &amp; Fetch</a></li>
+      <li><a href="05-react-fundamentals-vite-components.html">Ch 5: React 19 &amp; Vite 8</a></li>
+      <li><a href="06-react-hooks-routing-styling.html">Ch 6: Hooks, Actions &amp; Router</a></li>
+      <li><a href="07-advanced-react-ux-accessibility.html">Ch 7: Context, Hooks &amp; WCAG 2.2</a></li>
+      <li><a href="08-nodejs-runtime-modules-http.html">Ch 8: Node.js 26 LTS &amp; HTTP</a></li>
+      <li><a href="09-restful-apis-expressjs-and-hapijs.html">Ch 9: Express 5 &amp; Hapi 21 APIs</a></li>
+      <li><a href="10-api-validation-security-cors.html">Ch 10: Joi, Auth, Security &amp; CORS</a></li>
+      <li><a href="11-relational-databases-mysql-mariadb.html">Ch 11: MySQL 8.4 &amp; MariaDB</a></li>
+      <li><a href="12-nosql-databases-mongodb-mongoose.html">Ch 12: MongoDB 8/9 &amp; Mongoose 9</a></li>
+      <li><a href="13-fullstack-integration-testing-typescript.html">Ch 13: Full-Stack, Testing &amp; TS</a></li>
+      <li><a href="14-production-hosting-lemp-nginx-cloud.html">Ch 14: LEMP, Nginx &amp; Cloud Hosting</a></li>
+      </ul>
+      <h3>Hands-On Lab Manual</h3>
+      <ul>
+      <li><a href="labs/week-01-lab.html">Week 1 Lab</a></li>
+      <li><a href="labs/week-02-lab.html">Week 2 Lab</a></li>
+      <li><a href="labs/week-03-lab.html">Week 3 Lab</a></li>
+      <li><a href="labs/week-04-lab.html">Week 4 Lab</a></li>
+      <li><a href="labs/week-05-lab.html">Week 5 Lab</a></li>
+      <li><a href="labs/week-06-lab.html">Week 6 Lab</a></li>
+      <li><a href="labs/week-07-lab.html">Week 7 Lab</a></li>
+      <li><a href="labs/week-09-lab.html">Week 9 Lab</a></li>
+      <li><a href="labs/week-10-lab.html">Week 10 Lab</a></li>
+      <li><a href="labs/week-11-lab.html">Week 11 Lab</a></li>
+      <li><a href="labs/week-12-lab.html">Week 12 Lab</a></li>
+      <li><a href="labs/week-13-lab.html">Week 13 Lab</a></li>
+      <li><a href="labs/week-14-lab.html">Week 14 Lab</a></li>
+      <li><a href="labs/week-15-lab.html">Week 15 Lab</a></li>
+      </ul>
+      <h3>Reference</h3>
+      <ul>
+        <li><a href="diagrams-index.html">Diagrams &amp; Figures</a></li>
+        <li><a href="appendix-a.html">Appendix A: Toolchain &amp; LEMP</a></li>
+        <li><a href="glossary.html">Glossary</a></li>
+        <li><a href="references.html">References</a></li>
+      </ul>
+    </nav>
+  <main>
+<h1>Chapter 9: RESTful API Architecture with Express.js 5 and Hapi.js 21</h1>
+<h2>Learning Objectives</h2>
+<ul>
+<li>Design clean, resource-oriented RESTful APIs using plural noun URIs, standard HTTP verbs, and accurate status codes.</li>
+<li>Build modular API servers with <strong>Express.js 5</strong>, taking advantage of automatic async error forwarding and named wildcard path matching.</li>
+<li>Build configuration-centric API servers with <strong>Hapi.js (<code>@hapi/hapi</code> 21.4+)</strong> using the <code>h</code> response toolkit and deterministic request lifecycles.</li>
+<li>Compare architectural trade-offs between Express.js 5 and Hapi.js 21 to choose the right framework for a team or service.</li>
+</ul>
+<h2>9.1 RESTful Architectural Constraints and URI Design</h2>
+<p>Representational State Transfer (REST) structures web services around stateless client-server interactions over HTTP. Unlike RPC-style SOAP envelopes, REST treats data entities as <strong>resources</strong> addressed by plural nouns and manipulated with standard HTTP verbs:</p>
+<div class="table-wrap"><table>
+<tr><th>Method</th><th>URI</th><th>Semantics</th><th>Success Code</th></tr>
+<tr><td><code>GET</code></td><td><code>/api/v1/products</code></td><td>Retrieve paginated collection</td><td><code>200 OK</code></td></tr>
+<tr><td><code>GET</code></td><td><code>/api/v1/products/:id</code></td><td>Retrieve single resource</td><td><code>200 OK</code></td></tr>
+<tr><td><code>POST</code></td><td><code>/api/v1/products</code></td><td>Create new resource</td><td><code>201 Created</code></td></tr>
+<tr><td><code>PUT</code> / <code>PATCH</code></td><td><code>/api/v1/products/:id</code></td><td>Replace or partially update resource</td><td><code>200 OK</code></td></tr>
+<tr><td><code>DELETE</code></td><td><code>/api/v1/products/:id</code></td><td>Delete resource</td><td><code>204 No Content</code></td></tr>
+</table></div>
+<p><figure class="diagram"><img src="diagrams/charts/fig-09-01-express-vs-hapi-request-lifecycle.svg" alt="Figure 9.1: REST API Architecture: Express.js 5 vs. Hapi.js 21" loading="lazy"/></figure></p>
+<p><em>Figure 9.1: REST API Architecture: Express.js 5 vs. Hapi.js 21</em></p>
+<h2>9.2 Building REST APIs with Express.js 5</h2>
+<p><strong>Express.js 5</strong> modernizes the most widely deployed Node.js web framework while keeping its minimalist middleware pipeline. Key Express 5 upgrades include:</p>
+<ol>
+<li><strong>Native Async Error Forwarding:</strong> Rejected Promises inside <code>async (req, res)</code> handlers automatically forward to Express error middleware without manual <code>try/catch(next)</code> wrappers.</li>
+<li><strong>Hardened Path Matching (<code>path-to-regexp</code> v8):</strong> Sub-expression regular expressions in route strings were removed to prevent ReDoS vulnerabilities; wildcards must be named (<code>/*splat</code> or <code>/{*splat}</code>), and optional segments use braces (<code>/:file{.:ext}</code>).</li>
+<li><strong>Removed Deprecated Signatures:</strong> Use <code>res.sendStatus(404)</code> instead of <code>res.send(404)</code>, and pass explicit status codes via <code>res.status(201).json(data)</code>.</li>
+</ol>
+<pre><code class="lang-javascript">import express from &quot;express&quot;;
+
+const app = express();
+app.use(express.json());
+
+const products = [{ id: 1, name: &quot;Mechanical Keyboard&quot;, priceCents: 12900 }];
+
+app.get(&quot;/api/v1/products&quot;, async (_req, res) =&gt; {
+  res.json({ data: products });
+});
+
+app.get(&quot;/api/v1/products/:id&quot;, async (req, res) =&gt; {
+  const item = products.find((p) =&gt; p.id === Number(req.params.id));
+  if (!item) return res.status(404).json({ error: &quot;Product not found&quot; });
+  res.json({ data: item });
+});
+
+app.post(&quot;/api/v1/products&quot;, async (req, res) =&gt; {
+  const next = { id: products.length + 1, ...req.body };
+  products.push(next);
+  res.status(201).json({ data: next });
+});
+
+app.use((err, _req, res, _next) =&gt; {
+  console.error(err);
+  res.status(500).json({ error: &quot;Internal Server Error&quot; });
+});
+
+app.listen(4000, () =&gt; console.log(&quot;Express 5 API listening on :4000&quot;));</code></pre>
+<h2>9.3 Building REST APIs with Hapi.js 21 (<code>@hapi/hapi</code>)</h2>
+<p><strong>Hapi.js (<code>@hapi/hapi</code> 21.4+)</strong> takes a <strong>configuration-over-code</strong> philosophy originally engineered for large enterprise teams. Rather than ordering global middleware chains, Hapi defines a deterministic request lifecycle (<code>onRequest</code>, routing, authentication, Joi validation, pre-handlers, route handler, <code>onPreResponse</code>) and provides built-in <code>server.inject()</code> testing without opening a TCP port.</p>
+<pre><code class="lang-javascript">import Hapi from &quot;@hapi/hapi&quot;;
+
+const products = [{ id: 1, name: &quot;Mechanical Keyboard&quot;, priceCents: 12900 }];
+
+export async function createServer() {
+  const server = Hapi.server({
+    port: Number(process.env.PORT || 4000),
+    host: &quot;127.0.0.1&quot;,
+    routes: { cors: { origin: [&quot;http://localhost:5173&quot;] } },
+  });
+
+  server.route([
+    {
+      method: &quot;GET&quot;,
+      path: &quot;/api/v1/products&quot;,
+      handler: () =&gt; ({ data: products }),
+    },
+    {
+      method: &quot;GET&quot;,
+      path: &quot;/api/v1/products/{id}&quot;,
+      handler: (request, h) =&gt; {
+        const item = products.find((p) =&gt; p.id === Number(request.params.id));
+        if (!item) return h.response({ error: &quot;Product not found&quot; }).code(404);
+        return { data: item };
+      },
+    },
+    {
+      method: &quot;POST&quot;,
+      path: &quot;/api/v1/products&quot;,
+      handler: (request, h) =&gt; {
+        const next = { id: products.length + 1, ...request.payload };
+        products.push(next);
+        return h.response({ data: next }).code(201);
+      },
+    },
+  ]);
+
+  return server;
+}</code></pre>
+<h2>9.4 Express.js 5 vs. Hapi.js 21 Architectural Comparison</h2>
+<div class="table-wrap"><table>
+<tr><th>Dimension</th><th>Express.js 5</th><th>Hapi.js 21 (<code>@hapi/hapi</code>)</th></tr>
+<tr><td>Architecture</td><td>Unopinionated middleware stack (<code>app.use</code>)</td><td>Configuration-driven request lifecycle &amp; plugins</td></tr>
+<tr><td>Input Validation</td><td>External middleware (Joi, Zod)</td><td>First-class route <code>options.validate</code> with Joi</td></tr>
+<tr><td>Error Handling</td><td>4-argument <code>(err, req, res, next)</code> middleware</td><td>Native <code>@hapi/boom</code> HTTP error objects</td></tr>
+<tr><td>Testing</td><td>External Supertest + test runner</td><td>Built-in <code>server.inject()</code> in-memory dispatch</td></tr>
+<tr><td>Best Fit</td><td>Lightweight APIs, huge middleware ecosystem</td><td>Enterprise APIs requiring strict route contracts</td></tr>
+</table></div>
+<h2>9.5 Modular Route Organization, Pagination, and Filtering</h2>
+<p>Real APIs quickly outgrow a single <code>server.js</code> file. Both Express 5 (<code>express.Router()</code>) and Hapi 21 (<code>server.register(plugin)</code> and exported route arrays) organize endpoints by domain resource (<code>routes/products.js</code>, <code>routes/users.js</code>) and enforce consistent pagination query parameters (<code>?page=1&amp;limit=20&amp;category=hardware</code>):</p>
+<pre><code class="lang-javascript">// Shared pagination helper for Express 5 or Hapi 21
+export function parsePagination(query) {
+  const page = Math.max(1, Number(query.page) || 1);
+  const limit = Math.min(100, Math.max(1, Number(query.limit) || 20));
+  return { page, limit, offset: (page - 1) * limit };
+}</code></pre>
+<h3>9.5.1 Hapi.js Plugin Architecture for Database &amp; Route Encapsulation</h3>
+<p>Hapi&#x27;s plugin system isolates database initialization, lifecycle hooks, and routes into testable units that integrate with graceful shutdown:</p>
+<pre><code class="lang-javascript">export const dbPlugin = {
+  name: &quot;app-database&quot;,
+  version: &quot;1.0.0&quot;,
+  register: async (server, options) =&gt; {
+    await connectDatabase(options.uri);
+    server.ext(&quot;onPostStop&quot;, async () =&gt; {
+      await disconnectDatabase();
+    });
+  },
+};</code></pre>
+<h3>9.5.2 Express.js 5 Router Mounting and 404 Catch-All</h3>
+<p>In Express 5, mount domain routers under versioned prefixes and finish with a named wildcard 404 handler (<code>/{*splat}</code>) followed by the 4-argument error handler:</p>
+<pre><code class="lang-javascript">app.use(&quot;/api/v1/products&quot;, productRouter);
+app.use(&quot;/api/v1/users&quot;, userRouter);
+
+app.all(&quot;/{*splat}&quot;, (_req, res) =&gt; {
+  res.status(404).json({ error: &quot;Route not found&quot; });
+});</code></pre>
+<h2>9.6 API Versioning, Idempotency, and OpenAPI Documentation</h2>
+<p>Production REST APIs evolve while mobile clients and partner integrations continue calling older endpoints. Three practices prevent breaking changes:</p>
+<ol>
+<li><strong>URI Versioning (<code>/api/v1/...</code>):</strong> Keep breaking payload changes isolated to <code>/api/v2/</code> while maintaining <code>/api/v1/</code> until clients migrate.</li>
+<li><strong>HTTP Idempotency:</strong> <code>GET</code>, <code>PUT</code>, and <code>DELETE</code> must be idempotent—repeating the exact same request produces the same server state. For non-idempotent <code>POST /api/v1/orders</code> requests, accept an <code>Idempotency-Key</code> header so network retries never charge a customer twice.</li>
+<li><strong>Machine-Readable Contracts (OpenAPI 3.1):</strong> Generate interactive Swagger/OpenAPI specifications directly from route schemas (<code>hapi-swagger</code> in Hapi 21 or OpenAPI middleware in Express 5) so frontend and QA teams always test against live, accurate contracts.</li>
+</ol>
+<pre><code class="lang-javascript">// Express 5 idempotent order guard (simplified in-memory illustration)
+const processedKeys = new Map();
+
+export function idempotencyMiddleware(req, res, next) {
+  const key = req.get(&quot;Idempotency-Key&quot;);
+  if (!key) return next();
+  if (processedKeys.has(key)) {
+    return res.status(200).json(processedKeys.get(key));
+  }
+  const origJson = res.json.bind(res);
+  res.json = (body) =&gt; {
+    processedKeys.set(key, body);
+    return origJson(body);
+  };
+  next();
+}</code></pre>
+<p><figure class="diagram"><img src="diagrams/charts/fig-09-02-rest-versioning-idempotency-plugin-architecture.svg" alt="Figure 9.2: API Versioning, Idempotency Keys &amp; Modular Routing" loading="lazy"/></figure></p>
+<p><em>Figure 9.2: API Versioning, Idempotency Keys &amp; Modular Routing</em></p>
+<p>Figure 9.2 illustrates how production REST APIs stay maintainable as endpoints multiply. Versioned prefixes (<code>/api/v1</code>) decouple breaking schema updates from existing clients, <code>Idempotency-Key</code> middleware ensures retried <code>POST</code> requests never create duplicate orders, and domain-isolated Express 5 routers or Hapi 21 plugins keep database lifecycle hooks and route handlers cleanly testable.</p>
+<h2>Review Questions</h2>
+<ol>
+<li>Why should RESTful URIs use plural nouns (<code>/api/v1/orders</code>) instead of action verbs (<code>/getAllOrders</code>)?</li>
+<li>How does Express.js 5 simplify error handling in <code>async</code> route handlers compared to Express 4?</li>
+<li>Why did Express 5 replace unnamed <code>/*</code> wildcards and inline route regexes with named splats (<code>/*splat</code>)?</li>
+<li>Explain the role of the <code>h</code> response toolkit in a Hapi.js route handler.</li>
+<li>Under what team and project conditions would you select Hapi.js 21 over Express.js 5, and vice versa?</li>
+</ol>
+<div style="display:flex;justify-content:space-between;margin-top:2.5rem;padding-top:1rem;border-top:1px solid var(--border);"><a href="08-nodejs-runtime-modules-http.html">&larr; Ch 8: Node.js 26 LTS &amp; HTTP</a><a href="10-api-validation-security-cors.html">Ch 10: Joi, Auth, Security &amp; CORS &rarr;</a></div>
+    <footer class="site-footer">Copyright &copy; 2026 Yau Ka Cheung. All rights reserved.</footer>
+  </main>
+  <script src="assets/search.js"></script>
+</body>
+</html>

@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Ch 8: Node.js 26 LTS &amp; HTTP — Web Programming and Interface Design</title>
+  <link rel="stylesheet" href="assets/style.css"/>
+</head>
+<body data-prefix="">
+
+    <nav class="sidebar" aria-label="Book Navigation">
+      <div class="brand"><a href="index.html">Web Programming &amp; Interface Design</a></div>
+      <input type="search" id="search-box" placeholder="Search chapters &amp; labs..." aria-label="Search site"/>
+      <div id="search-results" class="search-results"></div>
+      <h3>Front Matter</h3>
+      <ul>
+        <li><a href="index.html">Overview</a></li>
+        <li><a href="preface.html">Preface</a></li>
+        <li><a href="syllabus-mapping.html">16-Week Syllabus Mapping</a></li>
+        <li><a href="playground.html">Interactive Demo Playground</a></li>
+      </ul>
+      <h3>Chapters</h3>
+      <ul>
+      <li><a href="01-web-architecture-and-semantic-html5.html">Ch 1: Web Architecture &amp; HTML5</a></li>
+      <li><a href="02-modern-css3-responsive-design.html">Ch 2: Modern CSS3 &amp; Responsive UI</a></li>
+      <li><a href="03-javascript-es6-dom-client-storage.html">Ch 3: ES2025+ JS, DOM &amp; Storage</a></li>
+      <li><a href="04-asynchronous-js-json-fetch.html">Ch 4: Async JS, JSON &amp; Fetch</a></li>
+      <li><a href="05-react-fundamentals-vite-components.html">Ch 5: React 19 &amp; Vite 8</a></li>
+      <li><a href="06-react-hooks-routing-styling.html">Ch 6: Hooks, Actions &amp; Router</a></li>
+      <li><a href="07-advanced-react-ux-accessibility.html">Ch 7: Context, Hooks &amp; WCAG 2.2</a></li>
+      <li><a href="08-nodejs-runtime-modules-http.html">Ch 8: Node.js 26 LTS &amp; HTTP</a></li>
+      <li><a href="09-restful-apis-expressjs-and-hapijs.html">Ch 9: Express 5 &amp; Hapi 21 APIs</a></li>
+      <li><a href="10-api-validation-security-cors.html">Ch 10: Joi, Auth, Security &amp; CORS</a></li>
+      <li><a href="11-relational-databases-mysql-mariadb.html">Ch 11: MySQL 8.4 &amp; MariaDB</a></li>
+      <li><a href="12-nosql-databases-mongodb-mongoose.html">Ch 12: MongoDB 8/9 &amp; Mongoose 9</a></li>
+      <li><a href="13-fullstack-integration-testing-typescript.html">Ch 13: Full-Stack, Testing &amp; TS</a></li>
+      <li><a href="14-production-hosting-lemp-nginx-cloud.html">Ch 14: LEMP, Nginx &amp; Cloud Hosting</a></li>
+      </ul>
+      <h3>Hands-On Lab Manual</h3>
+      <ul>
+      <li><a href="labs/week-01-lab.html">Week 1 Lab</a></li>
+      <li><a href="labs/week-02-lab.html">Week 2 Lab</a></li>
+      <li><a href="labs/week-03-lab.html">Week 3 Lab</a></li>
+      <li><a href="labs/week-04-lab.html">Week 4 Lab</a></li>
+      <li><a href="labs/week-05-lab.html">Week 5 Lab</a></li>
+      <li><a href="labs/week-06-lab.html">Week 6 Lab</a></li>
+      <li><a href="labs/week-07-lab.html">Week 7 Lab</a></li>
+      <li><a href="labs/week-09-lab.html">Week 9 Lab</a></li>
+      <li><a href="labs/week-10-lab.html">Week 10 Lab</a></li>
+      <li><a href="labs/week-11-lab.html">Week 11 Lab</a></li>
+      <li><a href="labs/week-12-lab.html">Week 12 Lab</a></li>
+      <li><a href="labs/week-13-lab.html">Week 13 Lab</a></li>
+      <li><a href="labs/week-14-lab.html">Week 14 Lab</a></li>
+      <li><a href="labs/week-15-lab.html">Week 15 Lab</a></li>
+      </ul>
+      <h3>Reference</h3>
+      <ul>
+        <li><a href="diagrams-index.html">Diagrams &amp; Figures</a></li>
+        <li><a href="appendix-a.html">Appendix A: Toolchain &amp; LEMP</a></li>
+        <li><a href="glossary.html">Glossary</a></li>
+        <li><a href="references.html">References</a></li>
+      </ul>
+    </nav>
+  <main>
+<h1>Chapter 8: Node.js 26 LTS Runtime, Modules, Asynchronous I/O, and HTTP</h1>
+<h2>Learning Objectives</h2>
+<ul>
+<li>Explain how the V8 JavaScript engine, libuv event loop, and worker thread pool enable non-blocking I/O in Node.js 26 LTS.</li>
+<li>Structure modern Node.js projects with ES Modules (<code>&quot;type&quot;: &quot;module&quot;</code>), <code>node:</code> built-in specifiers, and environment configuration.</li>
+<li>Perform asynchronous filesystem operations with <code>node:fs/promises</code> and build a native JSON HTTP server using <code>node:http</code>.</li>
+<li>Leverage Node.js 26 LTS capabilities including built-in <code>fetch()</code> (Undici 8), <code>Temporal</code>, and <code>node:test</code>.</li>
+</ul>
+<h2>8.1 Node.js 26 LTS Architecture and the Event Loop</h2>
+<p>Node.js runs JavaScript outside the browser by pairing Google&#x27;s <strong>V8</strong> JIT engine with <strong>libuv</strong>, a C library that implements a cross-platform asynchronous event loop (<code>epoll</code> on Linux, <code>kqueue</code> on macOS, <code>IOCP</code> on Windows) plus a thread pool for file I/O, DNS lookups, and cryptographic work.</p>
+<p>In October 2026, <strong>Node.js 26 (&quot;Lithium&quot;)</strong> entered Active Long Term Support (supported through April 2029), bringing the <strong>Temporal</strong> date/time API enabled by default, V8 14.6, Undici 8 powering built-in <code>fetch()</code>, and native TypeScript type-stripping support.</p>
+<p><figure class="diagram"><img src="diagrams/charts/fig-08-01-nodejs-libuv-architecture.svg" alt="Figure 8.1: Node.js 26 LTS Runtime and libuv Non-Blocking Architecture" loading="lazy"/></figure></p>
+<p><em>Figure 8.1: Node.js 26 LTS Runtime and libuv Non-Blocking Architecture</em></p>
+<h3>8.1.1 Non-Blocking I/O vs. CPU-Bound Work</h3>
+<p>Because JavaScript handlers execute on a single main thread, I/O-bound workloads (HTTP proxies, REST APIs, database queries) scale to thousands of concurrent connections with minimal memory overhead. Conversely, synchronous CPU-heavy loops or <code>fs.readFileSync()</code> inside a request handler block every other waiting client. Always use <code>async</code>/<code>await</code> with <code>node:fs/promises</code> and offload heavy compute to <code>node:worker_threads</code>.</p>
+<h2>8.2 ES Modules, Environment Configuration, and Native HTTP</h2>
+<p>Modern Node.js servers set <code>&quot;type&quot;: &quot;module&quot;</code> in <code>package.json</code>, import built-ins with the explicit <code>node:</code> prefix, and load configuration from environment variables at startup.</p>
+<pre><code class="lang-javascript">import http from &quot;node:http&quot;;
+import { appendFile } from &quot;node:fs/promises&quot;;
+
+const PORT = Number(process.env.PORT || 4000);
+
+const server = http.createServer(async (req, res) =&gt; {
+  const timestamp = Temporal.Now.instant().toString();
+  await appendFile(&quot;access.log&quot;, `${timestamp} ${req.method} ${req.url}\n`);
+
+  if (req.method === &quot;GET&quot; &amp;&amp; req.url === &quot;/health&quot;) {
+    res.writeHead(200, { &quot;Content-Type&quot;: &quot;application/json&quot; });
+    res.end(JSON.stringify({ status: &quot;ok&quot;, runtime: process.version }));
+    return;
+  }
+
+  res.writeHead(404, { &quot;Content-Type&quot;: &quot;application/json&quot; });
+  res.end(JSON.stringify({ error: &quot;Not Found&quot; }));
+});
+
+server.listen(PORT, &quot;localhost&quot;, () =&gt; {
+  console.log(`Native HTTP server listening on port ${PORT}`);
+});</code></pre>
+<h2>8.3 Streams, Backpressure, and Graceful Shutdown</h2>
+<p>Reading a 500 MB log or CSV export into memory with <code>readFile()</code> spikes heap usage and can crash a containerized API process. Node.js <strong>Streams</strong> (<code>node:stream/promises</code> <code>pipeline</code>) process chunks incrementally while automatically propagating backpressure between fast readers and slower network sockets:</p>
+<pre><code class="lang-javascript">import { createReadStream } from &quot;node:fs&quot;;
+import { createGzip } from &quot;node:zlib&quot;;
+import { pipeline } from &quot;node:stream/promises&quot;;
+
+export async function streamCompressedFile(filePath, res) {
+  res.writeHead(200, {
+    &quot;Content-Type&quot;: &quot;text/csv&quot;,
+    &quot;Content-Encoding&quot;: &quot;gzip&quot;,
+  });
+  await pipeline(createReadStream(filePath), createGzip(), res);
+}</code></pre>
+<h3>8.3.1 Handling <code>SIGINT</code> and <code>SIGTERM</code> Cleanly</h3>
+<p>In production (PM2, systemd, Docker), servers receive <code>SIGTERM</code> during rolling restarts. Register signal handlers that stop accepting new connections, finish in-flight requests, and close database pools cleanly:</p>
+<pre><code class="lang-javascript">async function shutdown(signal, server, closeDb) {
+  console.log(`Received ${signal}; draining active connections...`);
+  server.close(async () =&gt; {
+    await closeDb();
+    process.exit(0);
+  });
+}</code></pre>
+<h2>8.4 Core Built-In Modules: <code>node:url</code>, <code>node:path</code>, <code>node:os</code>, <code>node:events</code>, and <code>node:crypto</code></h2>
+<p>Node.js ships with a rich standard library—prefixing imports with <code>node:</code> ensures you always load the trusted core module rather than a similarly named npm package:</p>
+<div class="table-wrap"><table>
+<tr><th>Module</th><th>Primary Role</th><th>Key APIs</th></tr>
+<tr><td><code>node:url</code></td><td>WHATWG URL &amp; query string parsing</td><td><code>new URL(req.url, base)</code>, <code>url.searchParams.get()</code></td></tr>
+<tr><td><code>node:path</code></td><td>Cross-platform filesystem paths</td><td><code>path.join()</code>, <code>path.resolve()</code>, <code>path.extname()</code></td></tr>
+<tr><td><code>node:os</code></td><td>Host telemetry and CPU/memory diagnostics</td><td><code>os.platform()</code>, <code>os.cpus().length</code>, <code>os.freemem()</code></td></tr>
+<tr><td><code>node:events</code></td><td>Observer / Pub-Sub event architecture</td><td><code>EventEmitter</code>, <code>.on()</code>, <code>.once()</code>, <code>.emit()</code></td></tr>
+<tr><td><code>node:crypto</code></td><td>Cryptographic tokens, hashes, and key derivation</td><td><code>randomUUID()</code>, <code>randomBytes()</code>, <code>scrypt()</code></td></tr>
+</table></div>
+<pre><code class="lang-javascript">import { EventEmitter } from &quot;node:events&quot;;
+import { randomUUID } from &quot;node:crypto&quot;;
+import path from &quot;node:path&quot;;
+
+const bus = new EventEmitter();
+bus.on(&quot;order:created&quot;, ({ orderId, totalCents }) =&gt; {
+  console.log(`[EVENT] Order ${orderId} confirmed ($${(totalCents / 100).toFixed(2)})`);
+});
+
+bus.emit(&quot;order:created&quot;, { orderId: randomUUID(), totalCents: 12900 });
+const safeUploadPath = path.join(process.cwd(), &quot;uploads&quot;, `${randomUUID()}.png`);</code></pre>
+<h2>8.5 File Uploads, Embedded <code>node:sqlite</code>, and the Node.js Permission Model</h2>
+<ol>
+<li><strong>Safe File Uploads:</strong> Validate maximum byte size, inspect MIME type allowlists, store files outside the public web root or in object storage (S3), and replace user-supplied filenames with <code>crypto.randomUUID()</code> to prevent path traversal (<code>../../etc/passwd</code>).</li>
+<li><strong>Built-In <code>node:sqlite</code>:</strong> Modern Node.js includes a zero-dependency SQLite module (<code>DatabaseSync</code>) ideal for CLI tools, local caches, and rapid unit-test fixtures before deploying to MySQL or PostgreSQL.</li>
+<li><strong>Node.js Permission Model:</strong> Restrict filesystem reads/writes and child-process spawning at runtime (<code>node --permission --allow-fs-read=./data server.js</code>) to enforce least privilege on server processes.</li>
+</ol>
+<h2>8.6 Concurrency Scaling: <code>worker_threads</code> vs. Cluster Mode</h2>
+<p>Because Node.js runs JavaScript on a single event-loop thread per process, engineers use two complementary patterns when scaling beyond I/O-bound workloads on multi-core Ubuntu servers:</p>
+<ul>
+<li><strong><code>node:worker_threads</code>:</strong> Offload CPU-heavy tasks (PDF rendering, image resizing, bcrypt/Argon2 hashing bursts, cryptographic signing) to worker threads sharing the same process so the main HTTP event loop never stalls.</li>
+<li><strong>Process Clustering (<code>pm2 start -i max</code> or <code>node:cluster</code>):</strong> Run one independent Node.js worker process per CPU core behind Nginx or the OS load balancer, multiplying request throughput linearly while isolating process crashes.</li>
+</ul>
+<pre><code class="lang-javascript">import { Worker, isMainThread, parentPort, workerData } from &quot;node:worker_threads&quot;;
+
+export function runHeavyTask(input) {
+  return new Promise((resolve, reject) =&gt; {
+    const worker = new Worker(new URL(import.meta.url), { workerData: input });
+    worker.on(&quot;message&quot;, resolve);
+    worker.on(&quot;error&quot;, reject);
+  });
+}
+
+if (!isMainThread) {
+  const result = String(workerData).toUpperCase();
+  parentPort.postMessage(result);
+}</code></pre>
+<p><figure class="diagram"><img src="diagrams/charts/fig-08-02-nodejs-streams-events-worker-threads.svg" alt="Figure 8.2: Node.js Streams Backpressure, EventEmitter &amp; Multi-Core Scaling" loading="lazy"/></figure></p>
+<p><em>Figure 8.2: Node.js Streams Backpressure, EventEmitter &amp; Multi-Core Scaling</em></p>
+<p>Figure 8.2 highlights the three architectural tools that take a Node.js 26 LTS server from prototype to production resilience. Streaming <code>pipeline()</code> transfers large files with bounded memory via automatic backpressure; <code>node:</code> core modules provide zero-dependency URL parsing, pub/sub events, cryptography, and embedded SQLite; and <code>worker_threads</code> plus PM2 multi-core clustering prevent CPU spikes from stalling the main event loop.</p>
+<h2>Review Questions</h2>
+<ol>
+<li>How does libuv enable a single-threaded Node.js server to handle thousands of simultaneous network sockets?</li>
+<li>Why should production request handlers avoid <code>fs.readFileSync()</code> and CPU-intensive synchronous loops?</li>
+<li>What advantages do ES Modules (<code>import</code>/<code>export</code>) with <code>node:</code> prefixes offer over legacy CommonJS (<code>require</code>)?</li>
+<li>Why should secrets and database connection URIs live in environment variables excluded from version control rather than source code?</li>
+<li>What major capabilities became standard in Node.js 26 LTS (Lithium)?</li>
+</ol>
+<div style="display:flex;justify-content:space-between;margin-top:2.5rem;padding-top:1rem;border-top:1px solid var(--border);"><a href="07-advanced-react-ux-accessibility.html">&larr; Ch 7: Context, Hooks &amp; WCAG 2.2</a><a href="09-restful-apis-expressjs-and-hapijs.html">Ch 9: Express 5 &amp; Hapi 21 APIs &rarr;</a></div>
+    <footer class="site-footer">Copyright &copy; 2026 Yau Ka Cheung. All rights reserved.</footer>
+  </main>
+  <script src="assets/search.js"></script>
+</body>
+</html>

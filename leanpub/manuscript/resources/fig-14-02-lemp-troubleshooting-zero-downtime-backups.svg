@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 520" width="960" height="520" role="img" aria-label="Figure 14.2: LEMP Fault Triage, Zero-Downtime Reload &amp; Backup Pipeline">
+  <defs>
+    <linearGradient id="bgGrad" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#0b132b"/>
+      <stop offset="100%" stop-color="#1e293b"/>
+    </linearGradient>
+    <marker id="arrowCyan" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 1 L 10 5 L 0 9 z" fill="#38bdf8"/></marker>
+    <marker id="arrowAmber" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 1 L 10 5 L 0 9 z" fill="#f59e0b"/></marker>
+    <marker id="arrowGreen" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 1 L 10 5 L 0 9 z" fill="#34d399"/></marker>
+    <marker id="arrowPurple" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 1 L 10 5 L 0 9 z" fill="#a78bfa"/></marker>
+  </defs>
+  <rect width="960" height="520" rx="12" fill="url(#bgGrad)"/>
+  <text x="36" y="42" fill="#f8fafc" font-family="system-ui, -apple-system, sans-serif" font-size="21" font-weight="700">Figure 14.2: LEMP Fault Triage, Zero-Downtime Reload &amp; Backup Pipeline</text>
+  <text x="36" y="66" fill="#94a3b8" font-family="system-ui, -apple-system, sans-serif" font-size="13">Diagnosing 502/404/403 edge errors and automating safe rolling reloads and encrypted DB backups</text>
+  <line x1="36" y1="80" x2="924" y2="80" stroke="#334155" stroke-width="1"/>
+  <rect x="40" y="105" width="420" height="225" rx="10" fill="#1e293b" stroke="#f59e0b" stroke-width="2"/>
+  <text x="54" y="131" fill="#e2e8f0" font-family="system-ui, -apple-system, sans-serif" font-size="14" font-weight="700">Production Fault Triage Matrix</text>
+  <text x="54" y="153" fill="#cbd5e1" font-family="ui-monospace, Menlo, monospace" font-size="12">502 Bad Gateway (/api/) -&gt; pm2 logs api-server</text>
+  <text x="54" y="173" fill="#cbd5e1" font-family="ui-monospace, Menlo, monospace" font-size="12">502 Bad Gateway (*.php) -&gt; systemctl status php*-fpm</text>
+  <text x="54" y="193" fill="#cbd5e1" font-family="ui-monospace, Menlo, monospace" font-size="12">404 on SPA Refresh      -&gt; try_files $uri /index.html</text>
+  <text x="54" y="213" fill="#cbd5e1" font-family="ui-monospace, Menlo, monospace" font-size="12">403 Forbidden Static    -&gt; namei -l /srv/www/.../dist</text>
+  <text x="54" y="233" fill="#cbd5e1" font-family="ui-monospace, Menlo, monospace" font-size="12">TLS Renewal Warning     -&gt; certbot renew --dry-run</text>
+  <text x="54" y="253" fill="#cbd5e1" font-family="ui-monospace, Menlo, monospace" font-size="12">Always validate config  -&gt; sudo nginx -t</text>
+  <rect x="500" y="105" width="420" height="225" rx="10" fill="#1e293b" stroke="#34d399" stroke-width="2"/>
+  <text x="514" y="131" fill="#e2e8f0" font-family="system-ui, -apple-system, sans-serif" font-size="14" font-weight="700">Zero-Downtime Release &amp; Backups</text>
+  <text x="514" y="153" fill="#cbd5e1" font-family="ui-monospace, Menlo, monospace" font-size="12">1. git pull &amp;&amp; npm ci &amp;&amp; npm run build</text>
+  <text x="514" y="173" fill="#cbd5e1" font-family="ui-monospace, Menlo, monospace" font-size="12">2. pm2 reload api-server (graceful rolling)</text>
+  <text x="514" y="193" fill="#cbd5e1" font-family="ui-monospace, Menlo, monospace" font-size="12">3. sudo nginx -t &amp;&amp; sudo systemctl reload nginx</text>
+  <text x="514" y="213" fill="#cbd5e1" font-family="ui-monospace, Menlo, monospace" font-size="12">4. Nightly cron: mysqldump | gzip -&gt; S3</text>
+  <text x="514" y="233" fill="#cbd5e1" font-family="ui-monospace, Menlo, monospace" font-size="12">5. Nightly cron: mongodump --gzip -&gt; S3</text>
+  <text x="514" y="253" fill="#cbd5e1" font-family="ui-monospace, Menlo, monospace" font-size="12">6. Periodic restore drill on staging instance</text>
+  <rect x="40" y="355" width="880" height="130" rx="10" fill="#172033" stroke="#38bdf8" stroke-width="2"/>
+  <text x="54" y="381" fill="#e2e8f0" font-family="system-ui, -apple-system, sans-serif" font-size="14" font-weight="700">Why Reload Beats Restart in Production</text>
+  <text x="54" y="403" fill="#cbd5e1" font-family="ui-monospace, Menlo, monospace" font-size="12">Both `systemctl reload nginx` and `pm2 reload` spin up new workers before draining old connections,</text>
+  <text x="54" y="423" fill="#cbd5e1" font-family="ui-monospace, Menlo, monospace" font-size="12">preventing dropped user requests during live code releases or TLS certificate renewals.</text>
+</svg>

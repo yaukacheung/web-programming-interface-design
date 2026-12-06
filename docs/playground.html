@@ -1,0 +1,810 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Interactive Playground — Web Programming and Interface Design</title>
+  <style>
+    :root {
+      --bg: #0b132b;
+      --panel: #111c33;
+      --surface: #1e293b;
+      --border: #334155;
+      --text: #f8fafc;
+      --muted: #94a3b8;
+      --accent: #38bdf8;
+      --green: #34d399;
+      --amber: #f59e0b;
+      --red: #fb7185;
+    }
+    * { box-sizing: border-box; }
+    body { margin: 0; font-family: system-ui, -apple-system, Segoe UI, sans-serif; background: var(--bg); color: var(--text); line-height: 1.5; }
+    header { background: var(--panel); border-bottom: 1px solid var(--border); padding: 1rem 1.75rem; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 1rem; }
+    header h1 { margin: 0; font-size: 1.2rem; }
+    header .sub { color: var(--muted); font-size: 0.88rem; }
+    .mode-pill { font-size: 0.8rem; padding: 0.3rem 0.7rem; border-radius: 999px; background: #13303d; color: var(--green); border: 1px solid var(--green); }
+    .tabs { display: flex; flex-wrap: wrap; gap: 0.5rem; padding: 1rem 1.75rem 0; border-bottom: 1px solid var(--border); background: var(--panel); }
+    .tab-btn { background: transparent; color: var(--muted); border: 1px solid transparent; border-bottom: none; padding: 0.65rem 1.1rem; border-radius: 8px 8px 0 0; cursor: pointer; font-weight: 600; font-size: 0.92rem; }
+    .tab-btn.active { background: var(--bg); color: var(--accent); border-color: var(--border); }
+    main { max-width: 1280px; margin: 0 auto; padding: 1.5rem 1.75rem 3rem; }
+    .panel-section { display: none; }
+    .panel-section.active { display: block; }
+    .split { display: grid; grid-template-columns: 380px 1fr; gap: 1.5rem; align-items: start; }
+    .card { background: var(--panel); border: 1px solid var(--border); border-radius: 12px; padding: 1.15rem; }
+    .card h2 { margin: 0 0 0.85rem; font-size: 1.05rem; color: var(--accent); }
+    .field { margin-bottom: 0.8rem; }
+    .field label { display: block; font-size: 0.82rem; color: var(--muted); margin-bottom: 0.25rem; font-weight: 600; }
+    input[type="text"], input[type="number"], select, textarea {
+      width: 100%; background: var(--surface); color: var(--text); border: 1px solid var(--border);
+      border-radius: 8px; padding: 0.5rem 0.65rem; font-family: inherit; font-size: 0.9rem;
+    }
+    textarea { font-family: ui-monospace, Menlo, monospace; font-size: 0.84rem; resize: vertical; }
+    input[type="range"] { width: 100%; accent-color: var(--accent); }
+    .row-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 0.65rem; }
+    .btn { background: var(--accent); color: #0f172a; border: none; border-radius: 8px; padding: 0.55rem 1rem; font-weight: 700; cursor: pointer; font-size: 0.9rem; }
+    .btn:hover { filter: brightness(1.08); }
+    .btn-ghost { background: var(--surface); color: var(--text); border: 1px solid var(--border); font-weight: 600; font-size: 0.8rem; padding: 0.35rem 0.65rem; border-radius: 6px; cursor: pointer; }
+    .btn-ghost:hover { border-color: var(--accent); color: var(--accent); }
+    .preset-bar { display: flex; flex-wrap: wrap; gap: 0.45rem; margin-bottom: 1rem; }
+    pre { background: #070d19; border: 1px solid var(--border); border-radius: 8px; padding: 0.85rem; overflow-x: auto; font-size: 0.82rem; font-family: ui-monospace, Menlo, monospace; color: #cbd5e1; margin: 0.5rem 0 0; }
+    .preview-stage { min-height: 220px; border: 1px dashed var(--border); border-radius: 10px; padding: 1.25rem; background: #0f172a; }
+    .demo-comp-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 1rem; }
+    .demo-product { border-radius: 10px; padding: 1rem; border: 1px solid var(--border); background: #1e293b; transition: transform 0.15s ease; }
+    .demo-product:hover { transform: translateY(-2px); }
+    .demo-badge { display: inline-block; font-size: 0.72rem; font-weight: 700; padding: 0.18rem 0.5rem; border-radius: 999px; margin-bottom: 0.45rem; }
+    .status-badge { display: inline-block; padding: 0.25rem 0.65rem; border-radius: 6px; font-weight: 800; font-family: ui-monospace, monospace; font-size: 0.85rem; }
+    .st-2xx { background: #064e3b; color: #6ee7b7; }
+    .st-4xx { background: #4c0519; color: #fda4af; }
+    .css-box { font-weight: 700; display: flex; align-items: center; justify-content: center; min-height: 76px; min-width: 96px; transition: all 0.2s ease; }
+    @keyframes floatCard { 0%, 100% { transform: translateY(0px); } 50% { transform: translateY(-6px); } }
+    .css-animated .css-box { animation: floatCard 2.2s ease-in-out infinite; }
+    .sel-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 0.6rem; margin-top: 0.75rem; }
+    .sel-item { padding: 0.65rem; border-radius: 8px; background: var(--surface); border: 2px solid var(--border); font-size: 0.82rem; }
+    .sel-item.matched { border-color: var(--amber); background: #2b2416; }
+    .sel-item .hot { display: inline-block; font-size: 0.7rem; padding: 0.1rem 0.35rem; border-radius: 4px; background: #4c0519; color: #fda4af; margin-left: 0.25rem; }
+    @media (max-width: 900px) { .split { grid-template-columns: 1fr; } }
+  </style>
+</head>
+<body>
+  <header>
+    <div>
+      <h1>Web Programming &amp; Interface Design — Interactive Demo Playground</h1>
+      <div class="sub">Edit React-style component props, test CSS Grid/Flexbox layouts live, and query Express 5 / Hapi 21 + MySQL / MongoDB APIs</div>
+    </div>
+    <div style="display:flex;align-items:center;gap:0.75rem;">
+      <span id="api-mode-pill" class="mode-pill">Detecting API mode...</span>
+      <a href="index.html" style="color:var(--accent);font-size:0.88rem;text-decoration:none;">&larr; Book Home</a>
+    </div>
+  </header>
+
+  <nav class="tabs" role="tablist">
+    <button class="tab-btn active" role="tab" data-tab="components">1. Component &amp; Props</button>
+    <button class="tab-btn" role="tab" data-tab="css">2. CSS Layout &amp; Selectors</button>
+    <button class="tab-btn" role="tab" data-tab="js">3. JavaScript &amp; ES2025+</button>
+    <button class="tab-btn" role="tab" data-tab="node">4. Node.js Core Modules</button>
+    <button class="tab-btn" role="tab" data-tab="api">5. REST API &amp; DB Explorer</button>
+  </nav>
+
+  <main>
+    <!-- TAB 1: COMPONENT EDITOR -->
+    <section id="tab-components" class="panel-section active">
+      <div class="split">
+        <div class="card">
+          <h2>Component Props</h2>
+          <div class="field">
+            <label for="c-title">Product Title (prop: title)</label>
+            <input id="c-title" type="text" value="Mechanical Keyboard" />
+          </div>
+          <div class="row-2">
+            <div class="field">
+              <label for="c-badge">Badge (prop: badge)</label>
+              <input id="c-badge" type="text" value="React 19 Ready" />
+            </div>
+            <div class="field">
+              <label for="c-price">Price USD (prop: price)</label>
+              <input id="c-price" type="number" value="129" min="1" />
+            </div>
+          </div>
+          <div class="row-2">
+            <div class="field">
+              <label for="c-cta">Button Label (prop: cta)</label>
+              <input id="c-cta" type="text" value="Add to Cart" />
+            </div>
+            <div class="field">
+              <label for="c-count">Repeat Cards</label>
+              <input id="c-count" type="number" value="3" min="1" max="6" />
+            </div>
+          </div>
+          <div class="row-2">
+            <div class="field">
+              <label for="c-accent">Accent Color</label>
+              <select id="c-accent">
+                <option value="#38bdf8">Cyan (#38bdf8)</option>
+                <option value="#34d399">Emerald (#34d399)</option>
+                <option value="#f59e0b">Amber (#f59e0b)</option>
+                <option value="#a78bfa">Violet (#a78bfa)</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="c-stock">Stock Status</label>
+              <select id="c-stock">
+                <option value="In Stock">In Stock</option>
+                <option value="Low Stock (3 left)">Low Stock (3 left)</option>
+                <option value="Backorder">Backorder</option>
+              </select>
+            </div>
+          </div>
+          <div class="field">
+            <label for="c-desc">Description Text (safe textContent rendering)</label>
+            <textarea id="c-desc" rows="2">Hot-swappable tactile switches with USB-C and programmable firmware.</textarea>
+          </div>
+        </div>
+
+        <div style="display:flex;flex-direction:column;gap:1.25rem;">
+          <div class="card">
+            <h2>Live Rendered Component Preview</h2>
+            <div id="comp-preview" class="preview-stage"></div>
+          </div>
+          <div class="card">
+            <h2>Generated React 19 JSX</h2>
+            <pre id="comp-jsx"></pre>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 2: CSS SANDBOX -->
+    <section id="tab-css" class="panel-section">
+      <div class="split">
+        <div class="card">
+          <h2>CSS Layout Controls</h2>
+          <div class="row-2">
+            <div class="field">
+              <label for="css-display">Layout Engine</label>
+              <select id="css-display">
+                <option value="grid">CSS Grid (2D)</option>
+                <option value="flex">Flexbox (1D)</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="css-theme">Color Theme</label>
+              <select id="css-theme">
+                <option value="dark">Dark Navy (AA 14.2:1)</option>
+                <option value="light">Clean Light (AA 15.8:1)</option>
+                <option value="emerald">Terminal Emerald (AA 9.6:1)</option>
+              </select>
+            </div>
+          </div>
+          <div class="row-2">
+            <div class="field">
+              <label for="css-justify">justify-content</label>
+              <select id="css-justify">
+                <option value="flex-start">flex-start</option>
+                <option value="center">center</option>
+                <option value="space-between" selected>space-between</option>
+                <option value="space-around">space-around</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="css-cols">Grid Columns</label>
+              <select id="css-cols">
+                <option value="repeat(auto-fit, minmax(150px, 1fr))">auto-fit (responsive)</option>
+                <option value="repeat(2, 1fr)">2 equal columns</option>
+                <option value="repeat(3, 1fr)">3 equal columns</option>
+                <option value="1fr 2fr">1fr 2fr sidebar</option>
+              </select>
+            </div>
+          </div>
+          <div class="field">
+            <label for="css-gap">Gap: <span id="css-gap-val">16px</span></label>
+            <input id="css-gap" type="range" min="4" max="36" value="16" />
+          </div>
+          <div class="field">
+            <label for="css-pad">Card Padding: <span id="css-pad-val">18px</span></label>
+            <input id="css-pad" type="range" min="6" max="36" value="18" />
+          </div>
+          <div class="field">
+            <label for="css-radius">Border Radius: <span id="css-radius-val">12px</span></label>
+            <input id="css-radius" type="range" min="0" max="28" value="12" />
+          </div>
+          <div class="field"><label><input id="css-anim" type="checkbox" /> Enable @keyframes Float Animation</label></div>
+          <h2 style="margin-top:1rem;">Live CSS Selector Tester</h2>
+          <div class="field"><label for="sel-input">Selector (<span id="sel-count">0</span> matched)</label><input id="sel-input" type="text" value=".sel-item:has(.hot)" /></div>
+          <div class="preset-bar">
+            <button class="btn-ghost" data-sel=".sel-item:nth-child(even)">:nth-child(even)</button>
+            <button class="btn-ghost" data-sel='[data-tag="api"]'>[data-tag="api"]</button>
+            <button class="btn-ghost" data-sel=".sel-item:has(.hot)">:has(.hot)</button>
+          </div>
+          <div id="sel-stage" class="sel-grid">
+            <div class="sel-item" data-tag="html">1. HTML5</div>
+            <div class="sel-item" data-tag="css">2. CSS Grid <span class="hot">Hot</span></div>
+            <div class="sel-item" data-tag="api">3. Express 5 <span class="hot">Hot</span></div>
+            <div class="sel-item" data-tag="api">4. Hapi 21</div>
+          </div>
+        </div>
+
+        <div style="display:flex;flex-direction:column;gap:1.25rem;">
+          <div class="card">
+            <h2>Live Layout Stage</h2>
+            <div id="css-stage" class="preview-stage">
+              <div class="css-box">Header / Card 1</div>
+              <div class="css-box">Navigation / Card 2</div>
+              <div class="css-box">Content / Card 3</div>
+              <div class="css-box">Sidebar / Card 4</div>
+              <div class="css-box">Analytics / Card 5</div>
+              <div class="css-box">Footer / Card 6</div>
+            </div>
+          </div>
+          <div class="card">
+            <h2>Generated CSS</h2>
+            <pre id="css-code"></pre>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 3: API EXPLORER -->
+    <section id="tab-api" class="panel-section">
+      <div class="preset-bar">
+        <button class="btn-ghost" data-preset="list-hw">GET Hardware (sorted)</button>
+        <button class="btn-ghost" data-preset="get-one">GET Product #1 (200)</button>
+        <button class="btn-ghost" data-preset="get-404">GET Product #999 (404)</button>
+        <button class="btn-ghost" data-preset="post-ok">POST Valid Product (201)</button>
+        <button class="btn-ghost" data-preset="post-400">POST Invalid Joi (400)</button>
+        <button class="btn-ghost" data-preset="admin-401">GET Admin No Key (401)</button>
+        <button class="btn-ghost" data-preset="admin-200">GET Admin With Key (200)</button>
+        <button class="btn-ghost" data-preset="delete-one">DELETE Product #2 (204)</button>
+      </div>
+
+      <div class="split">
+        <div class="card">
+          <h2>HTTP Request Builder</h2>
+          <div class="row-2">
+            <div class="field">
+              <label for="api-method">HTTP Method</label>
+              <select id="api-method">
+                <option>GET</option>
+                <option>POST</option>
+                <option>PUT</option>
+                <option>DELETE</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="api-path">Endpoint Path</label>
+              <input id="api-path" type="text" value="/api/v1/products" />
+            </div>
+          </div>
+          <div class="row-2">
+            <div class="field">
+              <label for="api-fw">API Server Framework</label>
+              <select id="api-fw">
+                <option value="express5">Express.js 5</option>
+                <option value="hapi21">Hapi.js 21</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="api-db">Database Engine</label>
+              <select id="api-db">
+                <option value="mysql">MySQL 8.4 (mysql2)</option>
+                <option value="mongodb">MongoDB 9 (Mongoose 9)</option>
+              </select>
+            </div>
+          </div>
+          <div class="row-2">
+            <div class="field">
+              <label for="api-cat">Query: category</label>
+              <select id="api-cat">
+                <option value="all">all</option>
+                <option value="hardware">hardware</option>
+                <option value="books">books</option>
+                <option value="cloud">cloud</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="api-sort">Query: sort</label>
+              <select id="api-sort">
+                <option value="">default</option>
+                <option value="price_asc">price_asc</option>
+                <option value="price_desc">price_desc</option>
+              </select>
+            </div>
+          </div>
+          <div class="row-2">
+            <div class="field">
+              <label for="api-min">Query: minPrice ($)</label>
+              <input id="api-min" type="number" value="0" min="0" />
+            </div>
+            <div class="field">
+              <label for="api-key">Header: X-API-Key</label>
+              <input id="api-key" type="text" placeholder="demo-secret-2026" />
+            </div>
+          </div>
+          <div class="field">
+            <label for="api-body">JSON Request Body (POST / PUT)</label>
+            <textarea id="api-body" rows="5">{
+  "sku": "USB-505",
+  "name": "USB-C Dock Pro",
+  "category": "hardware",
+  "priceCents": 8900,
+  "stock": 14
+}</textarea>
+          </div>
+          <button id="api-send" class="btn" style="width:100%;">Send HTTP Request</button>
+        </div>
+
+        <div style="display:flex;flex-direction:column;gap:1.1rem;">
+          <div class="card">
+            <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:0.6rem;">
+              <h2 style="margin:0;">HTTP Response</h2>
+              <span id="api-status" class="status-badge st-2xx">Ready</span>
+            </div>
+            <pre id="api-response">Click "Send HTTP Request" or choose a preset above.</pre>
+          </div>
+          <div class="card">
+            <h2>Generated Database Query &amp; cURL Command</h2>
+            <pre id="api-query-preview"></pre>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 3: JAVASCRIPT & ES2025+ RUNNER -->
+    <section id="tab-js" class="panel-section">
+      <div class="preset-bar">
+        <button class="btn-ghost" data-js="pipeline">Array map/filter/reduce</button>
+        <button class="btn-ghost" data-js="groupby">ES2025 Object.groupBy()</button>
+        <button class="btn-ghost" data-js="sets">ES2025 Set Algebra</button>
+        <button class="btn-ghost" data-js="intl">Intl Currency &amp; Date</button>
+        <button class="btn-ghost" data-js="regex">RegExp SKU &amp; Email Check</button>
+        <button class="btn-ghost" data-js="closure">Private Class Counter</button>
+      </div>
+      <div class="split">
+        <div class="card">
+          <h2>Interactive JavaScript Lab</h2>
+          <div class="field"><label for="js-input">Input Test String (for RegExp)</label><input id="js-input" type="text" value="KB-2026" /></div>
+          <div class="field"><label for="js-code">JavaScript Code</label><textarea id="js-code" rows="10" readonly></textarea></div>
+          <button id="js-run" class="btn" style="width:100%;">Run JavaScript Demo</button>
+        </div>
+        <div class="card"><h2>Live Console Output</h2><pre id="js-output">Select a preset or click Run JavaScript Demo.</pre></div>
+      </div>
+    </section>
+
+    <!-- TAB 4: NODE.JS CORE MODULES WORKBENCH -->
+    <section id="tab-node" class="panel-section">
+      <div class="split">
+        <div class="card">
+          <h2>1. node:url &amp; URLSearchParams</h2>
+          <div class="field"><label for="node-url-in">URL with query &amp; hash</label><input id="node-url-in" type="text" value="http://localhost:4000/api/v1/products?category=hardware&sort=price_asc#top" /></div>
+          <h2 style="margin-top:1rem;">2. node:path Join &amp; Extname</h2>
+          <div class="row-2">
+            <div class="field"><label for="node-p1">Base Dir</label><input id="node-p1" type="text" value="app/client" /></div>
+            <div class="field"><label for="node-p2">Relative File</label><input id="node-p2" type="text" value="dist/index.html" /></div>
+          </div>
+          <h2 style="margin-top:1rem;">3. node:events EventEmitter</h2>
+          <div class="row-2">
+            <div class="field"><label for="ev-name">Event Name</label><input id="ev-name" type="text" value="order:created" /></div>
+            <div class="field"><label for="ev-payload">Payload</label><input id="ev-payload" type="text" value="ORD-904 ($129.00)" /></div>
+          </div>
+          <div class="row-2">
+            <button id="ev-emit" class="btn">Emit Event</button>
+            <button id="node-info-btn" class="btn-ghost">Fetch /api/v1/node-info</button>
+          </div>
+        </div>
+        <div style="display:flex;flex-direction:column;gap:1rem;">
+          <div class="card"><h2>Parsed URL &amp; Path Output</h2><pre id="node-url-out"></pre></div>
+          <div class="card"><h2>EventEmitter Log &amp; Node Runtime Info</h2><pre id="node-ev-out">Ready. Emit an event or query /api/v1/node-info.</pre></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    // Tab switching
+    document.querySelectorAll(".tab-btn").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll(".tab-btn").forEach((b) => b.classList.remove("active"));
+        document.querySelectorAll(".panel-section").forEach((s) => s.classList.remove("active"));
+        btn.classList.add("active");
+        document.getElementById("tab-" + btn.dataset.tab).classList.add("active");
+      });
+    });
+
+    // TAB 1: Component & Props Editor (safe DOM textContent rendering)
+    const compInputs = ["c-title", "c-badge", "c-price", "c-cta", "c-count", "c-accent", "c-stock", "c-desc"];
+    function renderComponents() {
+      const title = document.getElementById("c-title").value;
+      const badge = document.getElementById("c-badge").value;
+      const price = Number(document.getElementById("c-price").value || 0);
+      const cta = document.getElementById("c-cta").value;
+      const count = Math.min(6, Math.max(1, Number(document.getElementById("c-count").value || 1)));
+      const accent = document.getElementById("c-accent").value;
+      const stock = document.getElementById("c-stock").value;
+      const desc = document.getElementById("c-desc").value;
+
+      const stage = document.getElementById("comp-preview");
+      stage.replaceChildren();
+      const grid = document.createElement("div");
+      grid.className = "demo-comp-grid";
+
+      for (let i = 1; i <= count; i++) {
+        const card = document.createElement("article");
+        card.className = "demo-product";
+        card.style.borderTop = "4px solid " + accent;
+
+        const b = document.createElement("span");
+        b.className = "demo-badge";
+        b.style.background = accent + "22";
+        b.style.color = accent;
+        b.textContent = badge;
+
+        const h3 = document.createElement("h3");
+        h3.style.margin = "0.25rem 0";
+        h3.textContent = count > 1 ? `${title} #${i}` : title;
+
+        const pDesc = document.createElement("p");
+        pDesc.style.fontSize = "0.85rem";
+        pDesc.style.color = "#cbd5e1";
+        pDesc.textContent = desc;
+
+        const meta = document.createElement("div");
+        meta.style.display = "flex";
+        meta.style.justifyContent = "space-between";
+        meta.style.alignItems = "center";
+        meta.style.margin = "0.75rem 0";
+
+        const priceEl = document.createElement("strong");
+        priceEl.style.fontSize = "1.1rem";
+        priceEl.style.color = accent;
+        priceEl.textContent = `$${(price + (i - 1) * 10).toFixed(2)}`;
+
+        const stEl = document.createElement("span");
+        stEl.style.fontSize = "0.78rem";
+        stEl.style.color = "#94a3b8";
+        stEl.textContent = stock;
+
+        meta.append(priceEl, stEl);
+
+        const btn = document.createElement("button");
+        btn.className = "btn";
+        btn.style.width = "100%";
+        btn.style.background = accent;
+        btn.textContent = cta;
+        btn.addEventListener("click", () => {
+          btn.textContent = "Added!";
+          setTimeout(() => (btn.textContent = cta), 900);
+        });
+
+        card.append(b, h3, pDesc, meta, btn);
+        grid.appendChild(card);
+      }
+      stage.appendChild(grid);
+
+      document.getElementById("comp-jsx").textContent =
+`<ProductCard
+  title="${title}"
+  badge="${badge}"
+  priceCents={${price * 100}}
+  stockStatus="${stock}"
+  accentColor="${accent}"
+  ctaLabel="${cta}"
+>
+  ${desc}
+</ProductCard>`;
+    }
+    compInputs.forEach((id) => document.getElementById(id).addEventListener("input", renderComponents));
+    renderComponents();
+
+    // TAB 2: CSS Sandbox
+    const cssInputs = ["css-display", "css-theme", "css-justify", "css-cols", "css-gap", "css-pad", "css-radius"];
+    const THEMES = {
+      dark: { stageBg: "#0f172a", cardBg: "#1e293b", text: "#f8fafc", border: "#38bdf8" },
+      light: { stageBg: "#f8fafc", cardBg: "#ffffff", text: "#0f172a", border: "#0284c7" },
+      emerald: { stageBg: "#022c22", cardBg: "#064e3b", text: "#ecfdf5", border: "#34d399" },
+    };
+    function renderCss() {
+      const display = document.getElementById("css-display").value;
+      const theme = THEMES[document.getElementById("css-theme").value];
+      const justify = document.getElementById("css-justify").value;
+      const cols = document.getElementById("css-cols").value;
+      const gap = document.getElementById("css-gap").value + "px";
+      const pad = document.getElementById("css-pad").value + "px";
+      const radius = document.getElementById("css-radius").value + "px";
+
+      document.getElementById("css-gap-val").textContent = gap;
+      document.getElementById("css-pad-val").textContent = pad;
+      document.getElementById("css-radius-val").textContent = radius;
+
+      const stage = document.getElementById("css-stage");
+      stage.style.display = display;
+      stage.style.background = theme.stageBg;
+      stage.style.gap = gap;
+      if (display === "grid") {
+        stage.style.gridTemplateColumns = cols;
+        stage.style.flexWrap = "";
+        stage.style.justifyContent = "";
+      } else {
+        stage.style.gridTemplateColumns = "";
+        stage.style.flexWrap = "wrap";
+        stage.style.justifyContent = justify;
+      }
+
+      stage.querySelectorAll(".css-box").forEach((box) => {
+        box.style.background = theme.cardBg;
+        box.style.color = theme.text;
+        box.style.border = "2px solid " + theme.border;
+        box.style.padding = pad;
+        box.style.borderRadius = radius;
+      });
+
+      const layoutRule = display === "grid"
+        ? `  display: grid;\n  grid-template-columns: ${cols};`
+        : `  display: flex;\n  flex-wrap: wrap;\n  justify-content: ${justify};`;
+
+      document.getElementById("css-code").textContent =
+`.container {\n${layoutRule}\n  gap: ${gap};\n  background: ${theme.stageBg};\n}\n\n.card {\n  padding: ${pad};\n  border-radius: ${radius};\n  background: ${theme.cardBg};\n  color: ${theme.text};\n  border: 2px solid ${theme.border};\n}`;
+    }
+    cssInputs.forEach((id) => document.getElementById(id).addEventListener("input", renderCss));
+    renderCss();
+
+    // TAB 3: Interactive REST API Explorer (Live Node server + Static GitHub Pages fallback)
+    let liveServer = false;
+    let mockNextId = 5;
+    let mockProducts = [
+      { id: 1, sku: "KB-001", name: "Mechanical Keyboard", category: "hardware", priceCents: 12900, stock: 18 },
+      { id: 2, sku: "MN-002", name: "4K IPS Monitor", category: "hardware", priceCents: 34900, stock: 7 },
+      { id: 3, sku: "BK-003", name: "Web Architecture Handbook", category: "books", priceCents: 4500, stock: 42 },
+      { id: 4, sku: "CL-004", name: "Ubuntu LEMP Cloud Starter", category: "cloud", priceCents: 1900, stock: 99 },
+    ];
+
+    (async () => {
+      const pill = document.getElementById("api-mode-pill");
+      try {
+        const res = await fetch("/api/v1/health");
+        if (res.ok) {
+          liveServer = true;
+          pill.textContent = "Live Node.js API Connected";
+          return;
+        }
+      } catch {}
+      pill.textContent = "Browser API Simulator (Static Mode)";
+    })();
+
+    function simulateApi(method, fullUrl, headers, rawBody) {
+      const u = new URL(fullUrl, "http://localhost:4000");
+      const p = u.pathname;
+      const fw = u.searchParams.get("framework") === "hapi21" ? "Hapi.js 21" : "Express.js 5";
+      const db = u.searchParams.get("db") === "mongodb" ? "MongoDB 9 (Mongoose)" : "MySQL 8.4 (mysql2)";
+
+      if (p === "/api/v1/admin/stats" && method === "GET") {
+        if (headers["X-API-Key"] !== "demo-secret-2026") {
+          return { status: 401, body: { statusCode: 401, error: "Unauthorized", message: "Missing or invalid X-API-Key header (hint: demo-secret-2026)" } };
+        }
+        return { status: 200, body: { totalProducts: mockProducts.length, totalInventoryUnits: mockProducts.reduce((s, x) => s + x.stock, 0), framework: fw, dbEngine: db } };
+      }
+      if (p === "/api/v1/products" && method === "GET") {
+        let out = [...mockProducts];
+        const cat = u.searchParams.get("category");
+        const minP = Number(u.searchParams.get("minPrice") || 0);
+        const sort = u.searchParams.get("sort");
+        if (cat && cat !== "all") out = out.filter((x) => x.category === cat);
+        if (minP > 0) out = out.filter((x) => x.priceCents >= minP * 100);
+        if (sort === "price_asc") out.sort((a, b) => a.priceCents - b.priceCents);
+        if (sort === "price_desc") out.sort((a, b) => b.priceCents - a.priceCents);
+        return { status: 200, body: { count: out.length, framework: fw, dbEngine: db, data: out } };
+      }
+      if (p === "/api/v1/products" && method === "POST") {
+        let parsed;
+        try { parsed = JSON.parse(rawBody); } catch { return { status: 400, body: { statusCode: 400, error: "Bad Request", message: "Malformed JSON" } }; }
+        const errs = [];
+        if (!parsed.sku || String(parsed.sku).length < 3) errs.push("sku must be at least 3 characters");
+        if (!parsed.name || String(parsed.name).length < 2) errs.push("name must be at least 2 characters");
+        if (!["hardware", "books", "cloud"].includes(parsed.category)) errs.push("category must be hardware, books, or cloud");
+        if (!Number.isInteger(Number(parsed.priceCents)) || Number(parsed.priceCents) < 100) errs.push("priceCents must be an integer >= 100");
+        if (errs.length) return { status: 400, body: { statusCode: 400, error: "Validation Error", details: errs } };
+        const created = { id: mockNextId++, sku: parsed.sku, name: parsed.name, category: parsed.category, priceCents: Number(parsed.priceCents), stock: Number(parsed.stock || 10) };
+        mockProducts.push(created);
+        return { status: 201, body: { framework: fw, dbEngine: db, data: created } };
+      }
+      const m = p.match(/^\/api\/v1\/products\/(\d+)$/);
+      if (m) {
+        const id = Number(m[1]);
+        const idx = mockProducts.findIndex((x) => x.id === id);
+        if (idx === -1) return { status: 404, body: { statusCode: 404, error: "Not Found", message: `Product ${id} not found` } };
+        if (method === "GET") return { status: 200, body: { framework: fw, dbEngine: db, data: mockProducts[idx] } };
+        if (method === "PUT") {
+          let parsed;
+          try { parsed = JSON.parse(rawBody); } catch { return { status: 400, body: { statusCode: 400, error: "Bad Request", message: "Malformed JSON" } }; }
+          const errs = [];
+          if (!parsed.sku || String(parsed.sku).length < 3) errs.push("sku must be at least 3 characters");
+          if (!parsed.name || String(parsed.name).length < 2) errs.push("name must be at least 2 characters");
+          if (!["hardware", "books", "cloud"].includes(parsed.category)) errs.push("category must be hardware, books, or cloud");
+          if (!Number.isInteger(Number(parsed.priceCents)) || Number(parsed.priceCents) < 100) errs.push("priceCents must be an integer >= 100");
+          if (errs.length) return { status: 400, body: { statusCode: 400, error: "Validation Error", details: errs } };
+          mockProducts[idx] = { ...mockProducts[idx], ...parsed, id };
+          return { status: 200, body: { framework: fw, dbEngine: db, data: mockProducts[idx] } };
+        }
+        if (method === "DELETE") { mockProducts.splice(idx, 1); return { status: 204, body: null }; }
+      }
+      return { status: 404, body: { statusCode: 404, error: "Not Found", message: `No route for ${method} ${p}` } };
+    }
+
+    async function sendApiRequest() {
+      const method = document.getElementById("api-method").value;
+      const pathVal = document.getElementById("api-path").value.trim() || "/api/v1/products";
+      const fw = document.getElementById("api-fw").value;
+      const db = document.getElementById("api-db").value;
+      const cat = document.getElementById("api-cat").value;
+      const sort = document.getElementById("api-sort").value;
+      const minP = document.getElementById("api-min").value;
+      const apiKey = document.getElementById("api-key").value.trim();
+      const rawBody = document.getElementById("api-body").value;
+
+      const params = new URLSearchParams();
+      params.set("framework", fw);
+      params.set("db", db);
+      if (pathVal === "/api/v1/products" && method === "GET") {
+        if (cat !== "all") params.set("category", cat);
+        if (Number(minP) > 0) params.set("minPrice", minP);
+        if (sort) params.set("sort", sort);
+      }
+      const url = `${pathVal}?${params.toString()}`;
+      const headers = { "Content-Type": "application/json" };
+      if (apiKey) headers["X-API-Key"] = apiKey;
+
+      let status, body;
+      if (liveServer) {
+        const res = await fetch(url, { method, headers, body: ["POST", "PUT"].includes(method) ? rawBody : undefined });
+        status = res.status;
+        body = status === 204 ? null : await res.json();
+      } else {
+        const sim = simulateApi(method, url, headers, rawBody);
+        status = sim.status;
+        body = sim.body;
+      }
+
+      const stEl = document.getElementById("api-status");
+      stEl.textContent = `HTTP ${status}`;
+      stEl.className = "status-badge " + (status < 400 ? "st-2xx" : "st-4xx");
+      document.getElementById("api-response").textContent = body === null ? "(204 No Content — resource deleted)" : JSON.stringify(body, null, 2);
+
+      const sqlPreview = db === "mysql"
+        ? `// MySQL 8.4 (mysql2/promise parameterized query)\npool.execute("SELECT * FROM products WHERE (? = 'all' OR category = ?) AND price_cents >= ? ORDER BY price_cents ${sort === "price_desc" ? "DESC" : "ASC"}", ["${cat}", "${cat}", ${Number(minP) * 100}]);`
+        : `// MongoDB 9 (Mongoose 9 with sanitizeFilter)\nProduct.find(${cat !== "all" ? `{ category: "${cat}", priceCents: { $gte: ${Number(minP) * 100} } }` : `{ priceCents: { $gte: ${Number(minP) * 100} } }`}).sort({ priceCents: ${sort === "price_desc" ? -1 : 1} }).lean();`;
+
+      const curlCmd = `curl -i -X ${method} "http://localhost:4000${url}"${apiKey ? ` -H "X-API-Key: ${apiKey}"` : ""}${["POST", "PUT"].includes(method) ? ` -H "Content-Type: application/json" -d '${rawBody.replace(/\s+/g, " ")}'` : ""}`;
+      document.getElementById("api-query-preview").textContent = `${sqlPreview}\n\n# Equivalent cURL\n${curlCmd}`;
+    }
+
+    document.getElementById("api-send").addEventListener("click", sendApiRequest);
+    document.querySelectorAll("[data-preset]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const p = btn.dataset.preset;
+        document.getElementById("api-key").value = "";
+        if (p === "list-hw") {
+          document.getElementById("api-method").value = "GET";
+          document.getElementById("api-path").value = "/api/v1/products";
+          document.getElementById("api-cat").value = "hardware";
+          document.getElementById("api-sort").value = "price_asc";
+          document.getElementById("api-min").value = "50";
+        } else if (p === "get-one") {
+          document.getElementById("api-method").value = "GET";
+          document.getElementById("api-path").value = "/api/v1/products/1";
+        } else if (p === "get-404") {
+          document.getElementById("api-method").value = "GET";
+          document.getElementById("api-path").value = "/api/v1/products/999";
+        } else if (p === "post-ok") {
+          document.getElementById("api-method").value = "POST";
+          document.getElementById("api-path").value = "/api/v1/products";
+          document.getElementById("api-body").value = JSON.stringify({ sku: "USB-505", name: "USB-C Dock Pro", category: "hardware", priceCents: 8900, stock: 14 }, null, 2);
+        } else if (p === "post-400") {
+          document.getElementById("api-method").value = "POST";
+          document.getElementById("api-path").value = "/api/v1/products";
+          document.getElementById("api-body").value = JSON.stringify({ sku: "X", name: "", category: "unknown", priceCents: -5 }, null, 2);
+        } else if (p === "admin-401") {
+          document.getElementById("api-method").value = "GET";
+          document.getElementById("api-path").value = "/api/v1/admin/stats";
+        } else if (p === "admin-200") {
+          document.getElementById("api-method").value = "GET";
+          document.getElementById("api-path").value = "/api/v1/admin/stats";
+          document.getElementById("api-key").value = "demo-secret-2026";
+        } else if (p === "delete-one") {
+          document.getElementById("api-method").value = "DELETE";
+          document.getElementById("api-path").value = "/api/v1/products/2";
+        }
+        sendApiRequest();
+      });
+    });
+
+    // CSS Animation & Selector Tester
+    document.getElementById("css-anim").addEventListener("change", (e) => {
+      document.getElementById("css-stage").classList.toggle("css-animated", e.target.checked);
+    });
+    function testSelector() {
+      const sel = document.getElementById("sel-input").value.trim();
+      const stage = document.getElementById("sel-stage");
+      stage.querySelectorAll(".sel-item").forEach((el) => el.classList.remove("matched"));
+      if (!sel) { document.getElementById("sel-count").textContent = "0"; return; }
+      try {
+        const matches = stage.querySelectorAll(sel);
+        matches.forEach((el) => { if (el.classList.contains("sel-item")) el.classList.add("matched"); });
+        document.getElementById("sel-count").textContent = String(matches.length);
+      } catch { document.getElementById("sel-count").textContent = "Invalid"; }
+    }
+    document.getElementById("sel-input").addEventListener("input", testSelector);
+    document.querySelectorAll("[data-sel]").forEach((b) => b.addEventListener("click", () => { document.getElementById("sel-input").value = b.dataset.sel; testSelector(); }));
+    testSelector();
+
+    // TAB 3: JavaScript & ES2025+ Runner
+    let currentJs = "pipeline";
+    const JS_LABS = {
+      pipeline: {
+        code: 'const hw = products.filter(p => p.category === "hardware");\nconst total = hw.reduce((s, p) => s + p.priceCents, 0);',
+        run: () => {
+          const hw = mockProducts.filter((p) => p.category === "hardware");
+          return `Hardware items (${hw.length}):\n${JSON.stringify(hw, null, 2)}\nTotal: $${(hw.reduce((s, p) => s + p.priceCents, 0) / 100).toFixed(2)}`;
+        },
+      },
+      groupby: {
+        code: 'const grouped = Object.groupBy(products, p => p.category);',
+        run: () => JSON.stringify(mockProducts.reduce((a, p) => { (a[p.category] ||= []).push(p.name); return a; }, {}), null, 2),
+      },
+      sets: {
+        code: 'const req = new Set(["read","write","deploy"]);\nconst granted = new Set(["read","deploy"]);\n// intersection & missing difference',
+        run: () => JSON.stringify({ intersection: ["read", "deploy"], missing: ["write"], union: ["read", "write", "deploy"] }, null, 2),
+      },
+      intl: {
+        code: 'new Intl.NumberFormat("en-US", { style: "currency", currency: "USD" }).format(129.5);',
+        run: () => `USD: ${new Intl.NumberFormat("en-US", { style: "currency", currency: "USD" }).format(129.5)}\nEUR: ${new Intl.NumberFormat("de-DE", { style: "currency", currency: "EUR" }).format(129.5)}\nDate: ${new Intl.DateTimeFormat("en-US", { dateStyle: "full" }).format(new Date())}`,
+      },
+      regex: {
+        code: 'const skuRe = /^[A-Z]{2,4}-\\d{3,4}$/;\nskuRe.test(input);',
+        run: (inp) => `Input: "${inp}"\nMatches SKU (/^[A-Z]{2,4}-\\d{3,4}$/): ${/^[A-Z]{2,4}-\d{3,4}$/.test(inp)}\nMatches Email: ${/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(inp)}`,
+      },
+      closure: {
+        code: 'class Counter { #n = 0; inc() { return ++this.#n; } }',
+        run: () => { class C { #n = 0; inc() { return ++this.#n; } } const c = new C(); return `Call 1: ${c.inc()}\nCall 2: ${c.inc()}\nCall 3: ${c.inc()}`; },
+      },
+    };
+    function runJs(k) {
+      currentJs = k;
+      document.getElementById("js-code").value = JS_LABS[k].code;
+      document.getElementById("js-output").textContent = JS_LABS[k].run(document.getElementById("js-input").value.trim());
+    }
+    document.querySelectorAll("[data-js]").forEach((b) => b.addEventListener("click", () => runJs(b.dataset.js)));
+    document.getElementById("js-run").addEventListener("click", () => runJs(currentJs));
+    runJs("pipeline");
+
+    // TAB 4: Node.js Core Modules Workbench
+    function renderNodeUrl() {
+      const raw = document.getElementById("node-url-in").value.trim();
+      const p1 = document.getElementById("node-p1").value.trim().replace(/\/+$/, "");
+      const p2 = document.getElementById("node-p2").value.trim().replace(/^\/+/, "");
+      const joined = `${p1}/${p2}`;
+      const ext = joined.includes(".") ? "." + joined.split(".").pop() : "";
+      let parsed = "Invalid URL";
+      try {
+        const u = new URL(raw);
+        parsed = JSON.stringify({ protocol: u.protocol, hostname: u.hostname, port: u.port || "(default)", pathname: u.pathname, searchParams: Object.fromEntries(u.searchParams.entries()), hash: u.hash || "(none)" }, null, 2);
+      } catch {}
+      document.getElementById("node-url-out").textContent = `// WHATWG new URL():\n${parsed}\n\n// node:path:\npath.join("${p1}", "${p2}") => "${joined}"\npath.extname("${joined}") => "${ext}"`;
+    }
+    ["node-url-in", "node-p1", "node-p2"].forEach((id) => document.getElementById(id).addEventListener("input", renderNodeUrl));
+    renderNodeUrl();
+    const evLogs = [];
+    document.getElementById("ev-emit").addEventListener("click", () => {
+      const n = document.getElementById("ev-name").value.trim() || "custom:event";
+      const pl = document.getElementById("ev-payload").value.trim();
+      evLogs.unshift(`[${new Date().toLocaleTimeString()}] EventEmitter.emit("${n}") -> ${pl}`);
+      document.getElementById("node-ev-out").textContent = evLogs.slice(0, 8).join("\n");
+    });
+    document.getElementById("node-info-btn").addEventListener("click", async () => {
+      if (liveServer) {
+        const r = await fetch("/api/v1/node-info");
+        document.getElementById("node-ev-out").textContent = JSON.stringify(await r.json(), null, 2);
+      } else {
+        document.getElementById("node-ev-out").textContent = JSON.stringify({ nodeVersion: "v26.13.1 (LTS)", mode: "Static Browser Simulator (run node server.js for live OS stats)" }, null, 2);
+      }
+    });
+  </script>
+</body>
+</html>

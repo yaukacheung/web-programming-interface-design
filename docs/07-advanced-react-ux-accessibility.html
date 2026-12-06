@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Ch 7: Context, Hooks &amp; WCAG 2.2 — Web Programming and Interface Design</title>
+  <link rel="stylesheet" href="assets/style.css"/>
+</head>
+<body data-prefix="">
+
+    <nav class="sidebar" aria-label="Book Navigation">
+      <div class="brand"><a href="index.html">Web Programming &amp; Interface Design</a></div>
+      <input type="search" id="search-box" placeholder="Search chapters &amp; labs..." aria-label="Search site"/>
+      <div id="search-results" class="search-results"></div>
+      <h3>Front Matter</h3>
+      <ul>
+        <li><a href="index.html">Overview</a></li>
+        <li><a href="preface.html">Preface</a></li>
+        <li><a href="syllabus-mapping.html">16-Week Syllabus Mapping</a></li>
+        <li><a href="playground.html">Interactive Demo Playground</a></li>
+      </ul>
+      <h3>Chapters</h3>
+      <ul>
+      <li><a href="01-web-architecture-and-semantic-html5.html">Ch 1: Web Architecture &amp; HTML5</a></li>
+      <li><a href="02-modern-css3-responsive-design.html">Ch 2: Modern CSS3 &amp; Responsive UI</a></li>
+      <li><a href="03-javascript-es6-dom-client-storage.html">Ch 3: ES2025+ JS, DOM &amp; Storage</a></li>
+      <li><a href="04-asynchronous-js-json-fetch.html">Ch 4: Async JS, JSON &amp; Fetch</a></li>
+      <li><a href="05-react-fundamentals-vite-components.html">Ch 5: React 19 &amp; Vite 8</a></li>
+      <li><a href="06-react-hooks-routing-styling.html">Ch 6: Hooks, Actions &amp; Router</a></li>
+      <li><a href="07-advanced-react-ux-accessibility.html">Ch 7: Context, Hooks &amp; WCAG 2.2</a></li>
+      <li><a href="08-nodejs-runtime-modules-http.html">Ch 8: Node.js 26 LTS &amp; HTTP</a></li>
+      <li><a href="09-restful-apis-expressjs-and-hapijs.html">Ch 9: Express 5 &amp; Hapi 21 APIs</a></li>
+      <li><a href="10-api-validation-security-cors.html">Ch 10: Joi, Auth, Security &amp; CORS</a></li>
+      <li><a href="11-relational-databases-mysql-mariadb.html">Ch 11: MySQL 8.4 &amp; MariaDB</a></li>
+      <li><a href="12-nosql-databases-mongodb-mongoose.html">Ch 12: MongoDB 8/9 &amp; Mongoose 9</a></li>
+      <li><a href="13-fullstack-integration-testing-typescript.html">Ch 13: Full-Stack, Testing &amp; TS</a></li>
+      <li><a href="14-production-hosting-lemp-nginx-cloud.html">Ch 14: LEMP, Nginx &amp; Cloud Hosting</a></li>
+      </ul>
+      <h3>Hands-On Lab Manual</h3>
+      <ul>
+      <li><a href="labs/week-01-lab.html">Week 1 Lab</a></li>
+      <li><a href="labs/week-02-lab.html">Week 2 Lab</a></li>
+      <li><a href="labs/week-03-lab.html">Week 3 Lab</a></li>
+      <li><a href="labs/week-04-lab.html">Week 4 Lab</a></li>
+      <li><a href="labs/week-05-lab.html">Week 5 Lab</a></li>
+      <li><a href="labs/week-06-lab.html">Week 6 Lab</a></li>
+      <li><a href="labs/week-07-lab.html">Week 7 Lab</a></li>
+      <li><a href="labs/week-09-lab.html">Week 9 Lab</a></li>
+      <li><a href="labs/week-10-lab.html">Week 10 Lab</a></li>
+      <li><a href="labs/week-11-lab.html">Week 11 Lab</a></li>
+      <li><a href="labs/week-12-lab.html">Week 12 Lab</a></li>
+      <li><a href="labs/week-13-lab.html">Week 13 Lab</a></li>
+      <li><a href="labs/week-14-lab.html">Week 14 Lab</a></li>
+      <li><a href="labs/week-15-lab.html">Week 15 Lab</a></li>
+      </ul>
+      <h3>Reference</h3>
+      <ul>
+        <li><a href="diagrams-index.html">Diagrams &amp; Figures</a></li>
+        <li><a href="appendix-a.html">Appendix A: Toolchain &amp; LEMP</a></li>
+        <li><a href="glossary.html">Glossary</a></li>
+        <li><a href="references.html">References</a></li>
+      </ul>
+    </nav>
+  <main>
+<h1>Chapter 7: Advanced React Patterns, State Architecture, and Interface Accessibility</h1>
+<h2>Learning Objectives</h2>
+<ul>
+<li>Eliminate deep prop drilling by combining the React Context API with <code>useReducer</code> for predictable state transitions.</li>
+<li>Encapsulate reusable stateful logic inside custom hooks (<code>useLocalStorage</code>, <code>useDebouncedValue</code>).</li>
+<li>Audit interactive React interfaces against WCAG 2.2 keyboard navigation, focus management, and ARIA live-region criteria.</li>
+<li>Optimize perceived and measured frontend performance against Core Web Vitals (<code>LCP</code>, <code>INP</code>, <code>CLS</code>).</li>
+</ul>
+<h2>7.1 Centralized State with Context and <code>useReducer</code></h2>
+<p>Passing theme preferences, authenticated user profiles, or shopping cart state through four or five intermediate components creates brittle &quot;prop drilling.&quot; Pairing <strong>React Context</strong> with <strong><code>useReducer</code></strong> centralizes state transitions in a pure, unit-testable reducer function while letting any descendant subscribe directly.</p>
+<pre><code class="lang-jsx">import { createContext, useContext, useReducer } from &quot;react&quot;;
+
+const CartContext = createContext(null);
+
+function cartReducer(state, action) {
+  switch (action.type) {
+    case &quot;ADD_ITEM&quot;:
+      return { ...state, items: [...state.items, action.payload] };
+    case &quot;REMOVE_ITEM&quot;:
+      return { ...state, items: state.items.filter((i) =&gt; i.id !== action.payload) };
+    case &quot;CLEAR&quot;:
+      return { ...state, items: [] };
+    default:
+      return state;
+  }
+}
+
+export function CartProvider({ children }) {
+  const [state, dispatch] = useReducer(cartReducer, { items: [] });
+  return &lt;CartContext value={{ state, dispatch }}&gt;{children}&lt;/CartContext&gt;;
+}
+
+export function useCart() {
+  const ctx = useContext(CartContext);
+  if (!ctx) throw new Error(&quot;useCart must be used within a CartProvider&quot;);
+  return ctx;
+}</code></pre>
+<p>Note that React 19 allows rendering <code>&lt;CartContext value={...}&gt;</code> directly as a provider without the legacy <code>.Provider</code> suffix.</p>
+<p><figure class="diagram"><img src="diagrams/charts/fig-07-01-react-context-reducer-architecture.svg" alt="Figure 7.1: Context API, useReducer, and Custom Hook Architecture" loading="lazy"/></figure></p>
+<p><em>Figure 7.1: Context API, useReducer, and Custom Hook Architecture</em></p>
+<h2>7.2 Custom Hooks for Reusable Logic</h2>
+<p>A custom hook is any function starting with <code>use</code> that composes built-in React hooks. Custom hooks separate stateful behavior (persistence, debouncing, keyboard shortcuts) from visual markup:</p>
+<pre><code class="lang-jsx">import { useEffect, useState } from &quot;react&quot;;
+
+export function useLocalStorage(key, initialValue) {
+  const [value, setValue] = useState(() =&gt; {
+    try {
+      const stored = window.localStorage.getItem(key);
+      return stored ? JSON.parse(stored) : initialValue;
+    } catch {
+      return initialValue;
+    }
+  });
+
+  useEffect(() =&gt; {
+    try {
+      window.localStorage.setItem(key, JSON.stringify(value));
+    } catch {
+      // Ignore storage quota or private-mode errors
+    }
+  }, [key, value]);
+
+  return [value, setValue];
+}</code></pre>
+<h2>7.3 Interface Accessibility (WCAG 2.2) and Core Web Vitals</h2>
+<p>High-craft web interfaces must remain operable for keyboard-only and screen-reader users:</p>
+<ul>
+<li><strong>Native Controls First:</strong> Use <code>&lt;button&gt;</code> for actions and <code>&lt;a href&gt;</code> for navigation rather than clickable <code>&lt;div&gt;</code> elements.</li>
+<li><strong>Modal Focus Management:</strong> Trap keyboard focus inside open dialogs, close on <code>Escape</code>, and restore focus to the triggering button upon close.</li>
+<li><strong>ARIA Live Regions:</strong> Announce asynchronous status messages (<code>Saved</code>, <code>3 results found</code>, validation errors) with <code>role=&quot;status&quot;</code> or <code>aria-live=&quot;polite&quot;</code>.</li>
+<li><strong>Core Web Vitals:</strong> Target Largest Contentful Paint (<code>LCP &lt; 2.5s</code>), Interaction to Next Paint (<code>INP &lt; 200ms</code>), and Cumulative Layout Shift (<code>CLS &lt; 0.1</code>) by specifying explicit image dimensions and lazy-loading secondary routes with <code>React.lazy</code>.</li>
+</ul>
+<h2>7.4 Error Boundaries and Code Splitting with <code>React.lazy</code></h2>
+<p>Runtime rendering errors in a single widget (such as a chart or third-party embed) should never blank the entire application. Wrap route subtrees in an <strong>Error Boundary</strong> paired with <code>&lt;Suspense&gt;</code> and <code>React.lazy()</code> so heavy routes download only when navigated to:</p>
+<pre><code class="lang-jsx">import { lazy, Suspense } from &quot;react&quot;;
+
+const AnalyticsDashboard = lazy(() =&gt; import(&quot;./pages/AnalyticsDashboard&quot;));
+
+export function AppRoutes() {
+  return (
+    &lt;Suspense fallback={&lt;p role=&quot;status&quot;&gt;Loading view...&lt;/p&gt;}&gt;
+      &lt;AnalyticsDashboard /&gt;
+    &lt;/Suspense&gt;
+  );
+}</code></pre>
+<h2>7.5 Accessibility Audit Workflow</h2>
+<p>Before shipping any interface milestone, run a four-step accessibility pass:</p>
+<ol>
+<li><strong>Keyboard-Only Traversal:</strong> Unplug the mouse and navigate every link, form control, tab panel, and modal using <code>Tab</code>, <code>Shift+Tab</code>, <code>Enter</code>, <code>Space</code>, and <code>Escape</code>.</li>
+<li><strong>Heading Hierarchy:</strong> Verify a single <code>&lt;h1&gt;</code> per view followed by sequential <code>&lt;h2&gt;</code> and <code>&lt;h3&gt;</code> headings with no skipped levels.</li>
+<li><strong>Color &amp; Zoom:</strong> Confirm readability at 200% browser zoom and check all text/control contrasts against WCAG 2.2 AA thresholds.</li>
+<li><strong>Automated Baseline:</strong> Run Lighthouse Accessibility and <code>axe</code> DevTools, recognizing that automated tools catch ~35–45% of issues and must be paired with manual keyboard testing.</li>
+</ol>
+<h2>7.6 Custom Debounce Hook and Accessible Modal Dialogs</h2>
+<p>Pairing a custom <code>useDebouncedValue</code> hook with native HTML <code>&lt;dialog&gt;</code> (which supplies built-in top-layer backdrop, Escape key dismissal, and focus restoration) eliminates fragile third-party modal libraries while cutting redundant API traffic:</p>
+<pre><code class="lang-jsx">import { useEffect, useState } from &quot;react&quot;;
+
+export function useDebouncedValue(value, delayMs = 250) {
+  const [debounced, setDebounced] = useState(value);
+
+  useEffect(() =&gt; {
+    const id = setTimeout(() =&gt; setDebounced(value), delayMs);
+    return () =&gt; clearTimeout(id);
+  }, [value, delayMs]);
+
+  return debounced;
+}</code></pre>
+<p>When building interactive tables, tabs, or dialogs, always verify that every control announces its state (<code>aria-expanded</code>, <code>aria-selected</code>, <code>aria-invalid</code>) and maintains a visible <code>:focus-visible</code> indicator across both light and dark themes.</p>
+<p><figure class="diagram"><img src="diagrams/charts/fig-07-02-react-lazy-error-boundary-wcag-audit.svg" alt="Figure 7.2: Code Splitting, Error Boundaries, and Core Web Vitals" loading="lazy"/></figure></p>
+<p><em>Figure 7.2: Code Splitting, Error Boundaries, and Core Web Vitals</em></p>
+<p>Figure 7.2 summarizes how production React applications protect both runtime stability and user experience. <code>React.lazy()</code> and <code>&lt;Suspense&gt;</code> keep the initial JavaScript bundle small for fast Largest Contentful Paint (<code>LCP &lt; 2.5s</code>), Error Boundaries isolate crashes to individual widgets instead of blanking the whole screen, and native <code>&lt;dialog&gt;</code> plus keyboard-first WCAG 2.2 audits ensure every user can operate the interface reliably.</p>
+<h2>Review Questions</h2>
+<ol>
+<li>When does <code>useReducer</code> provide clearer maintainability than multiple independent <code>useState</code> hooks?</li>
+<li>Why should custom hook consumers throw a descriptive error when called outside their matching Context provider?</li>
+<li>What rules of hooks govern where custom hooks like <code>useLocalStorage</code> may be invoked?</li>
+<li>Why do clickable <code>&lt;div&gt;</code> elements create accessibility regressions compared to native <code>&lt;button&gt;</code> elements?</li>
+<li>Define <code>LCP</code>, <code>INP</code>, and <code>CLS</code>, and name one concrete engineering technique that improves each metric.</li>
+</ol>
+<div style="display:flex;justify-content:space-between;margin-top:2.5rem;padding-top:1rem;border-top:1px solid var(--border);"><a href="06-react-hooks-routing-styling.html">&larr; Ch 6: Hooks, Actions &amp; Router</a><a href="08-nodejs-runtime-modules-http.html">Ch 8: Node.js 26 LTS &amp; HTTP &rarr;</a></div>
+    <footer class="site-footer">Copyright &copy; 2026 Yau Ka Cheung. All rights reserved.</footer>
+  </main>
+  <script src="assets/search.js"></script>
+</body>
+</html>

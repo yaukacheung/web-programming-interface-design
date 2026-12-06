@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 520" width="960" height="520" role="img" aria-label="Figure 5.2: Lifting State Up &amp; React Fiber Key Reconciliation">
+  <defs>
+    <linearGradient id="bgGrad" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#0b132b"/>
+      <stop offset="100%" stop-color="#1e293b"/>
+    </linearGradient>
+    <marker id="arrowCyan" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 1 L 10 5 L 0 9 z" fill="#38bdf8"/></marker>
+    <marker id="arrowAmber" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 1 L 10 5 L 0 9 z" fill="#f59e0b"/></marker>
+    <marker id="arrowGreen" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 1 L 10 5 L 0 9 z" fill="#34d399"/></marker>
+    <marker id="arrowPurple" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 1 L 10 5 L 0 9 z" fill="#a78bfa"/></marker>
+  </defs>
+  <rect width="960" height="520" rx="12" fill="url(#bgGrad)"/>
+  <text x="36" y="42" fill="#f8fafc" font-family="system-ui, -apple-system, sans-serif" font-size="21" font-weight="700">Figure 5.2: Lifting State Up &amp; React Fiber Key Reconciliation</text>
+  <text x="36" y="66" fill="#94a3b8" font-family="system-ui, -apple-system, sans-serif" font-size="13">Keeping sibling components synchronized through a single source of truth and stable entity keys</text>
+  <line x1="36" y1="80" x2="924" y2="80" stroke="#334155" stroke-width="1"/>
+  <rect x="310" y="100" width="340" height="115" rx="10" fill="#1e293b" stroke="#38bdf8" stroke-width="2"/>
+  <text x="324" y="126" fill="#e2e8f0" font-family="system-ui, -apple-system, sans-serif" font-size="14" font-weight="700">CourseCatalog (Single Source of Truth)</text>
+  <text x="324" y="148" fill="#cbd5e1" font-family="ui-monospace, Menlo, monospace" font-size="12">state: query = 'react'</text>
+  <text x="324" y="168" fill="#cbd5e1" font-family="ui-monospace, Menlo, monospace" font-size="12">derived: visible = courses.filter(...)</text>
+  <text x="324" y="188" fill="#cbd5e1" font-family="ui-monospace, Menlo, monospace" font-size="12">Passes query down + setQuery callback</text>
+  <rect x="50" y="255" width="390" height="110" rx="10" fill="#1e293b" stroke="#f59e0b" stroke-width="2"/>
+  <text x="64" y="281" fill="#e2e8f0" font-family="system-ui, -apple-system, sans-serif" font-size="14" font-weight="700">SearchInput (Controlled Child)</text>
+  <text x="64" y="303" fill="#cbd5e1" font-family="ui-monospace, Menlo, monospace" font-size="12">value={query}</text>
+  <text x="64" y="323" fill="#cbd5e1" font-family="ui-monospace, Menlo, monospace" font-size="12">onChange={e =&gt; setQuery(e.target.value)}</text>
+  <text x="64" y="343" fill="#cbd5e1" font-family="ui-monospace, Menlo, monospace" font-size="12">Never duplicates filter state locally</text>
+  <rect x="520" y="255" width="390" height="110" rx="10" fill="#1e293b" stroke="#34d399" stroke-width="2"/>
+  <text x="534" y="281" fill="#e2e8f0" font-family="system-ui, -apple-system, sans-serif" font-size="14" font-weight="700">CourseGrid (Derived Render Child)</text>
+  <text x="534" y="303" fill="#cbd5e1" font-family="ui-monospace, Menlo, monospace" font-size="12">visible.map(c =&gt; &lt;CourseCard key={c.id}/&gt;)</text>
+  <text x="534" y="323" fill="#cbd5e1" font-family="ui-monospace, Menlo, monospace" font-size="12">Stable DB id preserves DOM focus/state</text>
+  <text x="534" y="343" fill="#cbd5e1" font-family="ui-monospace, Menlo, monospace" font-size="12">Never uses array index as key!</text>
+  <line x1="420" y1="215" x2="245" y2="255" stroke="#38bdf8" stroke-width="2.5" marker-end="url(#arrowCyan)"/>
+  <line x1="540" y1="215" x2="715" y2="255" stroke="#38bdf8" stroke-width="2.5" marker-end="url(#arrowCyan)"/>
+  <line x1="280" y1="255" x2="450" y2="215" stroke="#f59e0b" stroke-width="2" stroke-dasharray="4,3" marker-end="url(#arrowAmber)"/>
+  <rect x="40" y="395" width="880" height="95" rx="10" fill="#172033" stroke="#a78bfa" stroke-width="2"/>
+  <text x="54" y="421" fill="#e2e8f0" font-family="system-ui, -apple-system, sans-serif" font-size="14" font-weight="700">React 19 Composition &amp; StrictMode Discipline</text>
+  <text x="54" y="443" fill="#cbd5e1" font-family="ui-monospace, Menlo, monospace" font-size="12">Use children &amp; slot props instead of boolean-flag explosion; keep render pure so StrictMode double-invokes cleanly.</text>
+</svg>

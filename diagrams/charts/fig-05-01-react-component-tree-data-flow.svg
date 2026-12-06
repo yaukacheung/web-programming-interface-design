@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 520" width="960" height="520" role="img" aria-label="Figure 5.1: React 19 Component Tree &amp; Unidirectional Data Flow">
+  <defs>
+    <linearGradient id="bgGrad" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#0f172a"/>
+      <stop offset="100%" stop-color="#1e293b"/>
+    </linearGradient>
+    <marker id="arrowCyan" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 1 L 10 5 L 0 9 z" fill="#38bdf8"/></marker>
+    <marker id="arrowAmber" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 1 L 10 5 L 0 9 z" fill="#f59e0b"/></marker>
+    <marker id="arrowGreen" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 1 L 10 5 L 0 9 z" fill="#34d399"/></marker>
+    <marker id="arrowPurple" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 1 L 10 5 L 0 9 z" fill="#a78bfa"/></marker>
+  </defs>
+  <rect width="960" height="520" rx="12" fill="url(#bgGrad)"/>
+  <text x="36" y="42" fill="#f8fafc" font-family="system-ui, -apple-system, sans-serif" font-size="22" font-weight="700">Figure 5.1: React 19 Component Tree &amp; Unidirectional Data Flow</text>
+  <text x="36" y="66" fill="#94a3b8" font-family="system-ui, -apple-system, sans-serif" font-size="13">Vite 8 dev pipeline, declarative JSX composition, top-down props, and bottom-up callback events</text>
+  <line x1="36" y1="80" x2="924" y2="80" stroke="#334155" stroke-width="1"/>
+  <rect x="340" y="100" width="280" height="95" rx="10" fill="#1e293b" stroke="#38bdf8" stroke-width="2"/>
+  <text x="354" y="126" fill="#e2e8f0" font-family="system-ui, -apple-system, sans-serif" font-size="14" font-weight="700">App (Root Component)</text>
+  <text x="354" y="148" fill="#cbd5e1" font-family="ui-monospace, Menlo, monospace" font-size="12">State: courses[], query</text>
+  <text x="354" y="168" fill="#cbd5e1" font-family="ui-monospace, Menlo, monospace" font-size="12">Passes props down -&gt;</text>
+  <rect x="60" y="245" width="250" height="105" rx="10" fill="#1e293b" stroke="#34d399" stroke-width="2"/>
+  <text x="74" y="271" fill="#e2e8f0" font-family="system-ui, -apple-system, sans-serif" font-size="14" font-weight="700">Navbar</text>
+  <text x="74" y="293" fill="#cbd5e1" font-family="ui-monospace, Menlo, monospace" font-size="12">props: { title, count }</text>
+  <text x="74" y="313" fill="#cbd5e1" font-family="ui-monospace, Menlo, monospace" font-size="12">Pure presentation</text>
+  <text x="74" y="333" fill="#cbd5e1" font-family="ui-monospace, Menlo, monospace" font-size="12">Semantic &lt;nav&gt;</text>
+  <rect x="355" y="245" width="250" height="105" rx="10" fill="#1e293b" stroke="#f59e0b" stroke-width="2"/>
+  <text x="369" y="271" fill="#e2e8f0" font-family="system-ui, -apple-system, sans-serif" font-size="14" font-weight="700">SearchBar</text>
+  <text x="369" y="293" fill="#cbd5e1" font-family="ui-monospace, Menlo, monospace" font-size="12">props: { query, onChange }</text>
+  <text x="369" y="313" fill="#cbd5e1" font-family="ui-monospace, Menlo, monospace" font-size="12">Calls onChange(val) up</text>
+  <text x="369" y="333" fill="#cbd5e1" font-family="ui-monospace, Menlo, monospace" font-size="12">Controlled input</text>
+  <rect x="650" y="245" width="250" height="105" rx="10" fill="#1e293b" stroke="#a78bfa" stroke-width="2"/>
+  <text x="664" y="271" fill="#e2e8f0" font-family="system-ui, -apple-system, sans-serif" font-size="14" font-weight="700">CourseGrid</text>
+  <text x="664" y="293" fill="#cbd5e1" font-family="ui-monospace, Menlo, monospace" font-size="12">props: { items }</text>
+  <text x="664" y="313" fill="#cbd5e1" font-family="ui-monospace, Menlo, monospace" font-size="12">items.map(c =&gt;</text>
+  <text x="664" y="333" fill="#cbd5e1" font-family="ui-monospace, Menlo, monospace" font-size="12">  &lt;CourseCard key={c.id}/&gt;)</text>
+  <line x1="420" y1="195" x2="185" y2="245" stroke="#38bdf8" stroke-width="2" marker-end="url(#arrowCyan)"/>
+  <line x1="480" y1="195" x2="480" y2="245" stroke="#38bdf8" stroke-width="2" marker-end="url(#arrowCyan)"/>
+  <line x1="540" y1="195" x2="775" y2="245" stroke="#38bdf8" stroke-width="2" marker-end="url(#arrowCyan)"/>
+  <line x1="510" y1="245" x2="510" y2="195" stroke="#f59e0b" stroke-width="2" stroke-dasharray="4,3" marker-end="url(#arrowAmber)"/>
+  <rect x="40" y="385" width="880" height="100" rx="10" fill="#172033" stroke="#38bdf8" stroke-width="2"/>
+  <text x="54" y="411" fill="#e2e8f0" font-family="system-ui, -apple-system, sans-serif" font-size="14" font-weight="700">React 19.3 + Vite 8 Build Pipeline</text>
+  <text x="54" y="433" fill="#cbd5e1" font-family="ui-monospace, Menlo, monospace" font-size="12">JSX / TSX -&gt; Vite ESM HMR (&lt;50ms dev updates) -&gt; React Fiber Reconciliation -&gt; Minimal DOM Commits</text>
+  <text x="54" y="453" fill="#cbd5e1" font-family="ui-monospace, Menlo, monospace" font-size="12">React 19.3 highlights: Actions, use() API, ref as prop, stable &lt;ViewTransition&gt;, Fragment Refs</text>
+</svg>

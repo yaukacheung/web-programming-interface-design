@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Ch 5: React 19 &amp; Vite 8 — Web Programming and Interface Design</title>
+  <link rel="stylesheet" href="assets/style.css"/>
+</head>
+<body data-prefix="">
+
+    <nav class="sidebar" aria-label="Book Navigation">
+      <div class="brand"><a href="index.html">Web Programming &amp; Interface Design</a></div>
+      <input type="search" id="search-box" placeholder="Search chapters &amp; labs..." aria-label="Search site"/>
+      <div id="search-results" class="search-results"></div>
+      <h3>Front Matter</h3>
+      <ul>
+        <li><a href="index.html">Overview</a></li>
+        <li><a href="preface.html">Preface</a></li>
+        <li><a href="syllabus-mapping.html">16-Week Syllabus Mapping</a></li>
+        <li><a href="playground.html">Interactive Demo Playground</a></li>
+      </ul>
+      <h3>Chapters</h3>
+      <ul>
+      <li><a href="01-web-architecture-and-semantic-html5.html">Ch 1: Web Architecture &amp; HTML5</a></li>
+      <li><a href="02-modern-css3-responsive-design.html">Ch 2: Modern CSS3 &amp; Responsive UI</a></li>
+      <li><a href="03-javascript-es6-dom-client-storage.html">Ch 3: ES2025+ JS, DOM &amp; Storage</a></li>
+      <li><a href="04-asynchronous-js-json-fetch.html">Ch 4: Async JS, JSON &amp; Fetch</a></li>
+      <li><a href="05-react-fundamentals-vite-components.html">Ch 5: React 19 &amp; Vite 8</a></li>
+      <li><a href="06-react-hooks-routing-styling.html">Ch 6: Hooks, Actions &amp; Router</a></li>
+      <li><a href="07-advanced-react-ux-accessibility.html">Ch 7: Context, Hooks &amp; WCAG 2.2</a></li>
+      <li><a href="08-nodejs-runtime-modules-http.html">Ch 8: Node.js 26 LTS &amp; HTTP</a></li>
+      <li><a href="09-restful-apis-expressjs-and-hapijs.html">Ch 9: Express 5 &amp; Hapi 21 APIs</a></li>
+      <li><a href="10-api-validation-security-cors.html">Ch 10: Joi, Auth, Security &amp; CORS</a></li>
+      <li><a href="11-relational-databases-mysql-mariadb.html">Ch 11: MySQL 8.4 &amp; MariaDB</a></li>
+      <li><a href="12-nosql-databases-mongodb-mongoose.html">Ch 12: MongoDB 8/9 &amp; Mongoose 9</a></li>
+      <li><a href="13-fullstack-integration-testing-typescript.html">Ch 13: Full-Stack, Testing &amp; TS</a></li>
+      <li><a href="14-production-hosting-lemp-nginx-cloud.html">Ch 14: LEMP, Nginx &amp; Cloud Hosting</a></li>
+      </ul>
+      <h3>Hands-On Lab Manual</h3>
+      <ul>
+      <li><a href="labs/week-01-lab.html">Week 1 Lab</a></li>
+      <li><a href="labs/week-02-lab.html">Week 2 Lab</a></li>
+      <li><a href="labs/week-03-lab.html">Week 3 Lab</a></li>
+      <li><a href="labs/week-04-lab.html">Week 4 Lab</a></li>
+      <li><a href="labs/week-05-lab.html">Week 5 Lab</a></li>
+      <li><a href="labs/week-06-lab.html">Week 6 Lab</a></li>
+      <li><a href="labs/week-07-lab.html">Week 7 Lab</a></li>
+      <li><a href="labs/week-09-lab.html">Week 9 Lab</a></li>
+      <li><a href="labs/week-10-lab.html">Week 10 Lab</a></li>
+      <li><a href="labs/week-11-lab.html">Week 11 Lab</a></li>
+      <li><a href="labs/week-12-lab.html">Week 12 Lab</a></li>
+      <li><a href="labs/week-13-lab.html">Week 13 Lab</a></li>
+      <li><a href="labs/week-14-lab.html">Week 14 Lab</a></li>
+      <li><a href="labs/week-15-lab.html">Week 15 Lab</a></li>
+      </ul>
+      <h3>Reference</h3>
+      <ul>
+        <li><a href="diagrams-index.html">Diagrams &amp; Figures</a></li>
+        <li><a href="appendix-a.html">Appendix A: Toolchain &amp; LEMP</a></li>
+        <li><a href="glossary.html">Glossary</a></li>
+        <li><a href="references.html">References</a></li>
+      </ul>
+    </nav>
+  <main>
+<h1>Chapter 5: React 19 Fundamentals: Vite, JSX, Components, and Props</h1>
+<h2>Learning Objectives</h2>
+<ul>
+<li>Scaffold and run a modern React 19.3 application using Vite 8 with native ES module Hot Module Replacement (HMR).</li>
+<li>Author declarative user interfaces with JSX, functional components, props, <code>children</code>, and stable list <code>key</code> attributes.</li>
+<li>Explain unidirectional data flow, React Fiber reconciliation, and how the React Compiler optimizes re-renders.</li>
+<li>Decompose complex pages into reusable, pure presentational and container components.</li>
+</ul>
+<h2>5.1 React 19 Architecture and Vite 8 Tooling</h2>
+<p>React is a declarative UI library that models the interface as a pure function of state: <code>UI = f(state)</code>. Rather than manually mutating DOM nodes when data changes, developers describe the desired component tree in JSX. React&#x27;s Fiber reconciler diffs the previous and next trees in memory and commits only the minimal DOM updates required.</p>
+<p>Modern React projects scaffold with <strong>Vite 8</strong> (<code>npm create vite@latest my-app -- --template react-ts</code> or <code>--template react</code>) instead of the deprecated Create React App toolchain. Vite serves source files over native browser ES modules during development for sub-50ms HMR updates and bundles production assets cleanly into <code>dist/</code> via Rollup/Rolldown.</p>
+<h3>5.1.1 What Changed in React 19 (Through 19.3)</h3>
+<p>React 19 established a new baseline for modern frontend architecture:</p>
+<ul>
+<li><strong>React 19.0–19.2:</strong> Introduced Actions for async form transitions (<code>useActionState</code>, <code>useOptimistic</code>), the <code>use()</code> API for reading Promises and Context during render, <code>ref</code> passed as a normal prop (removing <code>forwardRef</code> boilerplate), native document metadata tags, <code>&lt;Activity&gt;</code>, <code>useEffectEvent</code>, and the production React Compiler 1.0.</li>
+<li><strong>React 19.3 (2026):</strong> Stabilized <code>&lt;ViewTransition&gt;</code> for browser-native animated state transitions, Fragment Refs, and Trusted Types support in React DOM.</li>
+</ul>
+<p><figure class="diagram"><img src="diagrams/charts/fig-05-01-react-component-tree-data-flow.svg" alt="Figure 5.1: React 19 Component Tree and Unidirectional Data Flow" loading="lazy"/></figure></p>
+<p><em>Figure 5.1: React 19 Component Tree and Unidirectional Data Flow</em></p>
+<h2>5.2 Functional Components, Props, and List Keys</h2>
+<p>Components are JavaScript functions whose names start with a capital letter and return JSX. Data flows strictly top-down through read-only <strong>props</strong>, while child components notify parents of user events via callback props (<code>onSelect</code>, <code>onSearch</code>).</p>
+<pre><code class="lang-jsx">export function CourseCard({ code, title, credits, onEnroll }) {
+  return (
+    &lt;article className=&quot;course-card&quot;&gt;
+      &lt;header&gt;
+        &lt;span className=&quot;badge&quot;&gt;{code}&lt;/span&gt;
+        &lt;h3&gt;{title}&lt;/h3&gt;
+      &lt;/header&gt;
+      &lt;p&gt;{credits} credit hours&lt;/p&gt;
+      &lt;button type=&quot;button&quot; onClick={() =&gt; onEnroll(code)}&gt;
+        View Details
+      &lt;/button&gt;
+    &lt;/article&gt;
+  );
+}
+
+export function CourseGrid({ courses, onEnroll }) {
+  if (courses.length === 0) {
+    return &lt;p role=&quot;status&quot;&gt;No matching courses found.&lt;/p&gt;;
+  }
+
+  return (
+    &lt;div className=&quot;card-grid&quot;&gt;
+      {courses.map((course) =&gt; (
+        &lt;CourseCard
+          key={course.id}
+          code={course.code}
+          title={course.title}
+          credits={course.credits}
+          onEnroll={onEnroll}
+        /&gt;
+      ))}
+    &lt;/div&gt;
+  );
+}</code></pre>
+<h3>5.2.1 Why Array Index Keys Cause Bugs</h3>
+<p>React uses the <code>key</code> prop to match list elements across renders. Using the array index (<code>key={index}</code>) breaks component state whenever items are filtered, reordered, or deleted from the middle of a list. Always pass a stable, unique identifier such as a database primary key (<code>course.id</code> or <code>product._id</code>).</p>
+<h2>5.3 Composition Patterns: <code>children</code>, Slots, and Derived State</h2>
+<p>Rather than building monolithic components with twenty boolean props, compose interfaces with <code>children</code> and named JSX slot props (<code>header</code>, <code>footer</code>, <code>emptyState</code>). Equally important, compute derived values (filtered lists, totals, formatted counts) directly during render instead of duplicating them in separate state variables:</p>
+<pre><code class="lang-jsx">export function Panel({ title, actions, children }) {
+  return (
+    &lt;section className=&quot;panel&quot;&gt;
+      &lt;header className=&quot;panel-header&quot;&gt;
+        &lt;h2&gt;{title}&lt;/h2&gt;
+        &lt;div&gt;{actions}&lt;/div&gt;
+      &lt;/header&gt;
+      &lt;div className=&quot;panel-body&quot;&gt;{children}&lt;/div&gt;
+    &lt;/section&gt;
+  );
+}</code></pre>
+<h3>5.3.1 Pure Rendering and Strict Mode Verification</h3>
+<p>During development, <code>&lt;StrictMode&gt;</code> intentionally invokes component functions and effects twice to surface impure side effects (such as mutating props, pushing into outer arrays during render, or forgetting effect cleanups). Fixing Strict Mode warnings early prevents subtle concurrency bugs under React 19 transitions.</p>
+<h2>5.4 React 19 <code>ref</code> as a Prop and Document Metadata</h2>
+<p>In React 19, functional components accept <code>ref</code> directly as a standard prop without <code>React.forwardRef</code>, and can render <code>&lt;title&gt;</code> and <code>&lt;meta&gt;</code> tags directly inside page components—React automatically hoists them into <code>&lt;head&gt;</code>:</p>
+<pre><code class="lang-jsx">export function SearchInput({ label, ref, ...props }) {
+  return (
+    &lt;label&gt;
+      &lt;span&gt;{label}&lt;/span&gt;
+      &lt;input ref={ref} {...props} /&gt;
+    &lt;/label&gt;
+  );
+}</code></pre>
+<h2>5.5 Conditional Rendering, Lifting State Up, and Controlled Search</h2>
+<p>When sibling components (such as a <code>SearchBar</code> and a <code>CourseGrid</code>) need to stay synchronized, <strong>lift the shared state up</strong> to their nearest common ancestor (<code>App</code>). Keep filter state minimal and derive the visible array on render rather than duplicating filtered arrays in state:</p>
+<pre><code class="lang-jsx">import { useState } from &quot;react&quot;;
+import { CourseGrid } from &quot;./CourseGrid&quot;;
+
+export function CourseCatalog({ initialCourses }) {
+  const [query, setQuery] = useState(&quot;&quot;);
+  const normalized = query.trim().toLowerCase();
+  const visible = initialCourses.filter(
+    (c) =&gt; c.title.toLowerCase().includes(normalized) || c.code.toLowerCase().includes(normalized)
+  );
+
+  return (
+    &lt;section aria-label=&quot;Course Catalog&quot;&gt;
+      &lt;label htmlFor=&quot;course-search&quot;&gt;Filter Courses&lt;/label&gt;
+      &lt;input
+        id=&quot;course-search&quot;
+        type=&quot;search&quot;
+        value={query}
+        onChange={(e) =&gt; setQuery(e.target.value)}
+        placeholder=&quot;Search by code or title...&quot;
+      /&gt;
+      &lt;CourseGrid courses={visible} onEnroll={(code) =&gt; console.log(&quot;Selected:&quot;, code)} /&gt;
+    &lt;/section&gt;
+  );
+}</code></pre>
+<p><figure class="diagram"><img src="diagrams/charts/fig-05-02-react-lifting-state-reconciliation-keys.svg" alt="Figure 5.2: Lifting State Up &amp; React Fiber Key Reconciliation" loading="lazy"/></figure></p>
+<p><em>Figure 5.2: Lifting State Up &amp; React Fiber Key Reconciliation</em></p>
+<p>Figure 5.2 demonstrates the canonical React state architecture for sibling coordination. Rather than storing duplicate copies of the filtered catalog in both <code>SearchInput</code> and <code>CourseGrid</code>, the parent <code>CourseCatalog</code> owns only the minimal <code>query</code> string and computes <code>visible</code> during render. Stable entity IDs (<code>key={c.id}</code>) allow React Fiber to reconcile filtered lists without losing input focus or scrambling child state.</p>
+<h2>Review Questions</h2>
+<ol>
+<li>Why did the React ecosystem migrate from Create React App to Vite for client-side application scaffolding?</li>
+<li>Explain unidirectional data flow in React and how child components communicate changes back to parent components.</li>
+<li>Why must component props be treated as immutable read-only inputs?</li>
+<li>What bugs occur when developers use array indexes instead of stable entity IDs as React <code>key</code> props?</li>
+<li>Name three headline capabilities introduced across the React 19.0–19.3 release line.</li>
+</ol>
+<div style="display:flex;justify-content:space-between;margin-top:2.5rem;padding-top:1rem;border-top:1px solid var(--border);"><a href="04-asynchronous-js-json-fetch.html">&larr; Ch 4: Async JS, JSON &amp; Fetch</a><a href="06-react-hooks-routing-styling.html">Ch 6: Hooks, Actions &amp; Router &rarr;</a></div>
+    <footer class="site-footer">Copyright &copy; 2026 Yau Ka Cheung. All rights reserved.</footer>
+  </main>
+  <script src="assets/search.js"></script>
+</body>
+</html>

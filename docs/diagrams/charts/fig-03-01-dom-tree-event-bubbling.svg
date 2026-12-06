@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 520" width="960" height="520" role="img" aria-label="Figure 3.1: DOM Tree, Event Delegation, and Client Storage">
+  <defs>
+    <linearGradient id="bgGrad" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#0f172a"/>
+      <stop offset="100%" stop-color="#1e293b"/>
+    </linearGradient>
+    <marker id="arrowCyan" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 1 L 10 5 L 0 9 z" fill="#38bdf8"/></marker>
+    <marker id="arrowAmber" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 1 L 10 5 L 0 9 z" fill="#f59e0b"/></marker>
+    <marker id="arrowGreen" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 1 L 10 5 L 0 9 z" fill="#34d399"/></marker>
+    <marker id="arrowPurple" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 1 L 10 5 L 0 9 z" fill="#a78bfa"/></marker>
+  </defs>
+  <rect width="960" height="520" rx="12" fill="url(#bgGrad)"/>
+  <text x="36" y="42" fill="#f8fafc" font-family="system-ui, -apple-system, sans-serif" font-size="22" font-weight="700">Figure 3.1: DOM Tree, Event Delegation, and Client Storage</text>
+  <text x="36" y="66" fill="#94a3b8" font-family="system-ui, -apple-system, sans-serif" font-size="13">Capture/bubble event propagation, safe textContent updates, and Web Storage persistence</text>
+  <line x1="36" y1="80" x2="924" y2="80" stroke="#334155" stroke-width="1"/>
+  <rect x="40" y="110" width="420" height="370" rx="10" fill="#1e293b" stroke="#38bdf8" stroke-width="2"/>
+  <text x="54" y="136" fill="#e2e8f0" font-family="system-ui, -apple-system, sans-serif" font-size="14" font-weight="700">DOM Tree &amp; Event Delegation</text>
+  <text x="54" y="158" fill="#cbd5e1" font-family="ui-monospace, Menlo, monospace" font-size="12">document</text>
+  <text x="54" y="178" fill="#cbd5e1" font-family="ui-monospace, Menlo, monospace" font-size="12">  +-- &lt;main id='app'&gt;</text>
+  <text x="54" y="198" fill="#cbd5e1" font-family="ui-monospace, Menlo, monospace" font-size="12">        +-- &lt;ul id='task-list'&gt;  &lt;-- Single Listener</text>
+  <text x="54" y="218" fill="#cbd5e1" font-family="ui-monospace, Menlo, monospace" font-size="12">              |-- &lt;li data-id='1'&gt; [Delete]</text>
+  <text x="54" y="238" fill="#cbd5e1" font-family="ui-monospace, Menlo, monospace" font-size="12">              |-- &lt;li data-id='2'&gt; [Delete]</text>
+  <text x="54" y="258" fill="#cbd5e1" font-family="ui-monospace, Menlo, monospace" font-size="12">              +-- &lt;li data-id='3'&gt; [Delete]</text>
+  <text x="54" y="278" fill="#cbd5e1" font-family="ui-monospace, Menlo, monospace" font-size="12"></text>
+  <text x="54" y="298" fill="#cbd5e1" font-family="ui-monospace, Menlo, monospace" font-size="12">1. Capture Phase: document -&gt; ul -&gt; button</text>
+  <text x="54" y="318" fill="#cbd5e1" font-family="ui-monospace, Menlo, monospace" font-size="12">2. Target Phase : button receives click</text>
+  <text x="54" y="338" fill="#cbd5e1" font-family="ui-monospace, Menlo, monospace" font-size="12">3. Bubble Phase : button -&gt; ul handles e.target</text>
+  <text x="54" y="358" fill="#cbd5e1" font-family="ui-monospace, Menlo, monospace" font-size="12"></text>
+  <text x="54" y="378" fill="#cbd5e1" font-family="ui-monospace, Menlo, monospace" font-size="12">Safe DOM Rule: Use element.textContent instead</text>
+  <text x="54" y="398" fill="#cbd5e1" font-family="ui-monospace, Menlo, monospace" font-size="12">of raw innerHTML for user-supplied strings.</text>
+  <rect x="500" y="110" width="420" height="175" rx="10" fill="#1e293b" stroke="#34d399" stroke-width="2"/>
+  <text x="514" y="136" fill="#e2e8f0" font-family="system-ui, -apple-system, sans-serif" font-size="14" font-weight="700">ES2025+ Data Pipeline</text>
+  <text x="514" y="158" fill="#cbd5e1" font-family="ui-monospace, Menlo, monospace" font-size="12">const active = tasks</text>
+  <text x="514" y="178" fill="#cbd5e1" font-family="ui-monospace, Menlo, monospace" font-size="12">  .filter(t =&gt; !t.done)</text>
+  <text x="514" y="198" fill="#cbd5e1" font-family="ui-monospace, Menlo, monospace" font-size="12">  .map(({ id, title }) =&gt; ({ id, title }));</text>
+  <text x="514" y="218" fill="#cbd5e1" font-family="ui-monospace, Menlo, monospace" font-size="12"></text>
+  <text x="514" y="238" fill="#cbd5e1" font-family="ui-monospace, Menlo, monospace" font-size="12">Immutability: spread [...tasks, newTask]</text>
+  <text x="514" y="258" fill="#cbd5e1" font-family="ui-monospace, Menlo, monospace" font-size="12">Strict equality: === and !== everywhere</text>
+  <rect x="500" y="305" width="420" height="175" rx="10" fill="#1e293b" stroke="#f59e0b" stroke-width="2"/>
+  <text x="514" y="331" fill="#e2e8f0" font-family="system-ui, -apple-system, sans-serif" font-size="14" font-weight="700">Browser Web Storage</text>
+  <text x="514" y="353" fill="#cbd5e1" font-family="ui-monospace, Menlo, monospace" font-size="12">localStorage   : Persists across browser restarts</text>
+  <text x="514" y="373" fill="#cbd5e1" font-family="ui-monospace, Menlo, monospace" font-size="12">sessionStorage : Cleared when tab closes</text>
+  <text x="514" y="393" fill="#cbd5e1" font-family="ui-monospace, Menlo, monospace" font-size="12">JSON.stringify / JSON.parse serialization</text>
+  <text x="514" y="413" fill="#cbd5e1" font-family="ui-monospace, Menlo, monospace" font-size="12">Limit ~5 MB per origin; keep sensitive session</text>
+  <text x="514" y="433" fill="#cbd5e1" font-family="ui-monospace, Menlo, monospace" font-size="12">tokens in HttpOnly cookies when possible.</text>
+</svg>

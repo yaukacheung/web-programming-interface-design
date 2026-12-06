@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Ch 2: Modern CSS3 &amp; Responsive UI — Web Programming and Interface Design</title>
+  <link rel="stylesheet" href="assets/style.css"/>
+</head>
+<body data-prefix="">
+
+    <nav class="sidebar" aria-label="Book Navigation">
+      <div class="brand"><a href="index.html">Web Programming &amp; Interface Design</a></div>
+      <input type="search" id="search-box" placeholder="Search chapters &amp; labs..." aria-label="Search site"/>
+      <div id="search-results" class="search-results"></div>
+      <h3>Front Matter</h3>
+      <ul>
+        <li><a href="index.html">Overview</a></li>
+        <li><a href="preface.html">Preface</a></li>
+        <li><a href="syllabus-mapping.html">16-Week Syllabus Mapping</a></li>
+        <li><a href="playground.html">Interactive Demo Playground</a></li>
+      </ul>
+      <h3>Chapters</h3>
+      <ul>
+      <li><a href="01-web-architecture-and-semantic-html5.html">Ch 1: Web Architecture &amp; HTML5</a></li>
+      <li><a href="02-modern-css3-responsive-design.html">Ch 2: Modern CSS3 &amp; Responsive UI</a></li>
+      <li><a href="03-javascript-es6-dom-client-storage.html">Ch 3: ES2025+ JS, DOM &amp; Storage</a></li>
+      <li><a href="04-asynchronous-js-json-fetch.html">Ch 4: Async JS, JSON &amp; Fetch</a></li>
+      <li><a href="05-react-fundamentals-vite-components.html">Ch 5: React 19 &amp; Vite 8</a></li>
+      <li><a href="06-react-hooks-routing-styling.html">Ch 6: Hooks, Actions &amp; Router</a></li>
+      <li><a href="07-advanced-react-ux-accessibility.html">Ch 7: Context, Hooks &amp; WCAG 2.2</a></li>
+      <li><a href="08-nodejs-runtime-modules-http.html">Ch 8: Node.js 26 LTS &amp; HTTP</a></li>
+      <li><a href="09-restful-apis-expressjs-and-hapijs.html">Ch 9: Express 5 &amp; Hapi 21 APIs</a></li>
+      <li><a href="10-api-validation-security-cors.html">Ch 10: Joi, Auth, Security &amp; CORS</a></li>
+      <li><a href="11-relational-databases-mysql-mariadb.html">Ch 11: MySQL 8.4 &amp; MariaDB</a></li>
+      <li><a href="12-nosql-databases-mongodb-mongoose.html">Ch 12: MongoDB 8/9 &amp; Mongoose 9</a></li>
+      <li><a href="13-fullstack-integration-testing-typescript.html">Ch 13: Full-Stack, Testing &amp; TS</a></li>
+      <li><a href="14-production-hosting-lemp-nginx-cloud.html">Ch 14: LEMP, Nginx &amp; Cloud Hosting</a></li>
+      </ul>
+      <h3>Hands-On Lab Manual</h3>
+      <ul>
+      <li><a href="labs/week-01-lab.html">Week 1 Lab</a></li>
+      <li><a href="labs/week-02-lab.html">Week 2 Lab</a></li>
+      <li><a href="labs/week-03-lab.html">Week 3 Lab</a></li>
+      <li><a href="labs/week-04-lab.html">Week 4 Lab</a></li>
+      <li><a href="labs/week-05-lab.html">Week 5 Lab</a></li>
+      <li><a href="labs/week-06-lab.html">Week 6 Lab</a></li>
+      <li><a href="labs/week-07-lab.html">Week 7 Lab</a></li>
+      <li><a href="labs/week-09-lab.html">Week 9 Lab</a></li>
+      <li><a href="labs/week-10-lab.html">Week 10 Lab</a></li>
+      <li><a href="labs/week-11-lab.html">Week 11 Lab</a></li>
+      <li><a href="labs/week-12-lab.html">Week 12 Lab</a></li>
+      <li><a href="labs/week-13-lab.html">Week 13 Lab</a></li>
+      <li><a href="labs/week-14-lab.html">Week 14 Lab</a></li>
+      <li><a href="labs/week-15-lab.html">Week 15 Lab</a></li>
+      </ul>
+      <h3>Reference</h3>
+      <ul>
+        <li><a href="diagrams-index.html">Diagrams &amp; Figures</a></li>
+        <li><a href="appendix-a.html">Appendix A: Toolchain &amp; LEMP</a></li>
+        <li><a href="glossary.html">Glossary</a></li>
+        <li><a href="references.html">References</a></li>
+      </ul>
+    </nav>
+  <main>
+<h1>Chapter 2: Modern CSS3, Layout Systems, and Responsive Interface Design</h1>
+<h2>Learning Objectives</h2>
+<ul>
+<li>Predict CSS rule precedence using cascade layers, selector specificity, inheritance, and source order.</li>
+<li>Control element geometry reliably with <code>box-sizing: border-box</code> and relative typography/spacing units (<code>rem</code>, <code>em</code>, <code>%</code>, <code>vw</code>).</li>
+<li>Architect adaptive interfaces combining 1D Flexbox, 2D CSS Grid, media queries, and CSS container queries.</li>
+<li>Apply WCAG 2.2 accessibility standards for color contrast, focus visibility, and reduced motion preferences.</li>
+</ul>
+<h2>2.1 The Cascade, Specificity, and the Box Model</h2>
+<p>CSS resolves conflicting declarations through a deterministic algorithm: origin and <code>!important</code>, cascade layers (<code>@layer</code>), selector specificity, and finally source order. Specificity is calculated as a three-column tuple <code>(ID, Class/Attribute/Pseudo-class, Element/Pseudo-element)</code>. An inline <code>style</code> attribute outranks author stylesheet selectors, while a class selector <code>(0, 1, 0)</code> outranks any number of element selectors <code>(0, 0, N)</code>.</p>
+<h3>2.1.1 Border-Box Sizing and Design Tokens</h3>
+<p>By default, CSS applies <code>box-sizing: content-box</code>, where <code>padding</code> and <code>border</code> expand an element beyond its declared <code>width</code>. Modern stylesheets normalize all elements to <code>border-box</code> and centralize colors, spacing, and typography in CSS custom properties (<code>:root</code> variables).</p>
+<pre><code class="lang-css">:root {
+  --color-bg: #0f172a;
+  --color-surface: #1e293b;
+  --color-text: #f8fafc;
+  --color-accent: #38bdf8;
+  --radius-md: 0.75rem;
+  --space-md: 1rem;
+}
+
+*, *::before, *::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: system-ui, -apple-system, sans-serif;
+  line-height: 1.6;
+  background: var(--color-bg);
+  color: var(--color-text);
+}</code></pre>
+<p><figure class="diagram"><img src="diagrams/charts/fig-02-01-css-box-flexbox-grid-layout.svg" alt="Figure 2.1: CSS Box Model, Flexbox, and CSS Grid Architecture" loading="lazy"/></figure></p>
+<p><em>Figure 2.1: CSS Box Model, Flexbox, and CSS Grid Architecture</em></p>
+<h2>2.2 Flexbox and CSS Grid Layouts</h2>
+<p>Choosing the right layout engine eliminates fragile floats and magic-number positioning:</p>
+<ul>
+<li><strong>Flexbox (<code>display: flex</code>)</strong> governs one-dimensional alignment along a primary axis (<code>row</code> or <code>column</code>). Use it for navigation bars, button groups, media objects, and vertical centering.</li>
+<li><strong>CSS Grid (<code>display: grid</code>)</strong> governs two-dimensional rows and columns simultaneously. Use it for overall page shells, dashboards, and responsive card catalogs.</li>
+</ul>
+<h3>2.2.1 Responsive Auto-Fit Grids and Container Queries</h3>
+<p>CSS Grid paired with <code>repeat(auto-fit, minmax(260px, 1fr))</code> adapts column counts fluidly without writing brittle breakpoints for every screen width. For reusable components embedded in sidebars or wide panels, <code>@container</code> queries respond to the parent container&#x27;s width rather than the global viewport.</p>
+<pre><code class="lang-css">.navbar {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: var(--space-md);
+  padding: var(--space-md) 1.5rem;
+}
+
+.card-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 1.5rem;
+  padding: 1.5rem;
+}
+
+.card-wrapper {
+  container-type: inline-size;
+}
+
+@container (min-width: 420px) {
+  .card {
+    display: grid;
+    grid-template-columns: 120px 1fr;
+    gap: 1rem;
+  }
+}</code></pre>
+<h2>2.3 Responsive Design and WCAG 2.2 Accessibility</h2>
+<p>Mobile-first design starts with a clean single-column baseline and layers enhancements via <code>@media (min-width: 768px)</code> and <code>@media (min-width: 1024px)</code>. Accessible interfaces also enforce three baseline WCAG 2.2 AA rules:</p>
+<ol>
+<li><strong>Color Contrast:</strong> Maintain at least <code>4.5:1</code> contrast for normal body text and <code>3:1</code> for large headings (18pt+ or 14pt+ bold) and UI boundaries.</li>
+<li><strong>Visible Keyboard Focus:</strong> Never remove focus outlines with <code>outline: none</code> without providing a high-contrast <code>:focus-visible</code> indicator.</li>
+<li><strong>Motion Sensitivity:</strong> Wrap non-essential animations inside <code>@media (prefers-reduced-motion: no-preference)</code>.</li>
+</ol>
+<h2>2.4 Modern CSS Architecture: Cascade Layers, Subgrid, and Fluid Typography</h2>
+<p>Large stylesheets often suffer from specificity wars where overrides escalate to <code>!important</code>. CSS <strong>Cascade Layers (<code>@layer</code>)</strong> establish explicit priority tiers regardless of selector specificity inside lower layers:</p>
+<pre><code class="lang-css">@layer reset, tokens, layout, components, utilities;
+
+@layer reset {
+  *, *::before, *::after { box-sizing: border-box; }
+}
+
+@layer utilities {
+  .sr-only {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+  }
+}</code></pre>
+<h3>2.4.1 Fluid Typography with <code>clamp()</code> and Logical Properties</h3>
+<p>Instead of jumping font sizes abruptly across three breakpoints, <code>clamp(min, preferred, max)</code> scales typography smoothly with viewport width while respecting user browser zoom:</p>
+<pre><code class="lang-css">h1 {
+  font-size: clamp(1.75rem, 2.5vw + 1rem, 3rem);
+  margin-block-end: 1rem;
+  padding-inline: 0.5rem;
+}</code></pre>
+<p>Using CSS logical properties (<code>margin-block</code>, <code>padding-inline</code>, <code>inset-inline-start</code>) also ensures layouts mirror gracefully for right-to-left (RTL) languages.</p>
+<h2>2.5 Debugging Layout Overflow and Contrast</h2>
+<p>When an interface exhibits unexpected horizontal scrollbars on mobile viewports, inspect computed box widths in DevTools and check for fixed-width <code>px</code> containers, long unbroken <code>&lt;code&gt;</code> strings (<code>overflow-wrap: anywhere</code>), or missing <code>min-width: 0</code> on Grid/Flex children. Validate theme pairs (light and dark modes) with the DevTools contrast ratio inspector to guarantee WCAG 2.2 AA compliance across every interactive state (<code>:hover</code>, <code>:focus-visible</code>, <code>:disabled</code>).</p>
+<h2>2.6 Selectors, Combinators, Pseudo-Classes, and CSS Nesting</h2>
+<p>Mastering CSS selectors eliminates redundant utility classes and keeps HTML clean. Modern CSS supports six core selector families:</p>
+<div class="table-wrap"><table>
+<tr><th>Selector Type</th><th>Example</th><th>Matches</th></tr>
+<tr><td>Attribute</td><td><code>input[type=&quot;email&quot;]</code>, <code>[data-status^=&quot;err&quot;]</code></td><td>Elements by attribute value or prefix</td></tr>
+<tr><td>Combinators</td><td><code>nav &gt; a</code>, <code>h2 + p</code>, <code>h2 ~ p</code></td><td>Direct child, adjacent sibling, general sibling</td></tr>
+<tr><td>Structural Pseudo-Class</td><td><code>li:nth-child(2n)</code>, <code>tr:last-child</code></td><td>Elements by tree position</td></tr>
+<tr><td>State Pseudo-Class</td><td><code>button:hover</code>, <code>input:focus-visible</code>, <code>:disabled</code></td><td>Interactive user states</td></tr>
+<tr><td>Relational <code>:has()</code></td><td><code>.card:has(.badge-sale)</code></td><td>Parent container matching a descendant condition</td></tr>
+<tr><td>Pseudo-Elements</td><td><code>.quote::before</code>, <code>p::first-line</code></td><td>Virtual sub-elements for decorative styling</td></tr>
+</table></div>
+<p>Native <strong>CSS Nesting</strong> also allows grouping child and state rules inside their parent selector without a Sass preprocessor:</p>
+<pre><code class="lang-css">.card {
+  background: var(--color-surface);
+  border-radius: var(--radius-md);
+  &amp;:hover {
+    border-color: var(--color-accent);
+  }
+  &amp;:has(.badge-alert) {
+    border-left: 4px solid #fb7185;
+  }
+}</code></pre>
+<h2>2.7 Positioning, Gradients, Transforms, and Keyframe Animations</h2>
+<p>CSS positioning controls how elements participate in or break out of normal document flow:</p>
+<ul>
+<li><strong><code>relative</code>:</strong> Offsets an element relative to itself while establishing a positioning anchor for <code>absolute</code> children.</li>
+<li><strong><code>absolute</code>:</strong> Removes an element from normal flow and anchors it to the nearest positioned ancestor (useful for badges and tooltips).</li>
+<li><strong><code>fixed</code> &amp; <code>sticky</code>:</strong> Pins headers, navigation bars, or table headings relative to the viewport or scrolling container (<code>z-index</code> governs stacking order within a stacking context).</li>
+</ul>
+<p>Combine <code>linear-gradient()</code>, hardware-accelerated <code>transform</code> (<code>translateY</code>, <code>scale</code>, <code>rotate</code>), <code>transition</code>, and <code>@keyframes</code> for smooth micro-interactions—always respecting <code>@media (prefers-reduced-motion: reduce)</code>:</p>
+<pre><code class="lang-css">.hero-banner {
+  background: linear-gradient(135deg, #0f172a 0%, #1e3a5f 60%, #0e7490 100%);
+}
+
+.action-btn {
+  transition: transform 180ms ease, box-shadow 180ms ease;
+}
+
+.action-btn:hover {
+  transform: translateY(-2px);
+}
+
+@keyframes pulseGlow {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.65; }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .status-dot { animation: pulseGlow 2s infinite; }
+}</code></pre>
+<h2>2.8 CSS Custom Properties for Dynamic Theming and Responsive Architecture</h2>
+<p>CSS custom properties (<code>--var</code>) inherit down the DOM tree and can be updated at runtime by toggling a single <code>data-theme</code> attribute on <code>&lt;html&gt;</code>, eliminating duplicate stylesheet bundles:</p>
+<pre><code class="lang-css">:root {
+  --surface-bg: #ffffff;
+  --surface-card: #f8fafc;
+  --ink-primary: #0f172a;
+  --ink-muted: #475569;
+  --brand: #0284c7;
+}
+
+:root[data-theme=&quot;dark&quot;] {
+  --surface-bg: #0f172a;
+  --surface-card: #1e293b;
+  --ink-primary: #f8fafc;
+  --ink-muted: #94a3b8;
+  --brand: #38bdf8;
+}
+
+.layout-shell {
+  display: grid;
+  grid-template-columns: minmax(220px, 280px) minmax(0, 1fr);
+  min-height: 100dvh;
+  background: var(--surface-bg);
+  color: var(--ink-primary);
+}
+
+@media (max-width: 820px) {
+  .layout-shell {
+    grid-template-columns: 1fr;
+  }
+}</code></pre>
+<p>Notice <code>minmax(0, 1fr)</code> on the main track: without <code>0</code> as the minimum track size, wide <code>&lt;pre&gt;</code> code blocks or tables inside CSS Grid expand the column beyond <code>100vw</code> and break mobile responsiveness.</p>
+<p><figure class="diagram"><img src="diagrams/charts/fig-02-02-css-cascade-layers-selectors-positioning.svg" alt="Figure 2.2: CSS Cascade Layers, Specificity, and Positioning Contexts" loading="lazy"/></figure></p>
+<p><em>Figure 2.2: CSS Cascade Layers, Specificity, and Positioning Contexts</em></p>
+<p>Figure 2.2 maps the two-stage decision pipeline the browser CSS engine evaluates for every element. First, <code>@layer</code> order establishes broad architectural precedence (reset → tokens → layout → components → utilities) regardless of individual selector length. Within the winning layer, the <code>(ID, Class/Attribute, Element)</code> specificity tuple resolves conflicts, while positioning contexts (<code>relative</code>, <code>absolute</code>, <code>sticky</code>, <code>fixed</code>) and <code>z-index</code> determine visual layering on screen.</p>
+<h2>Review Questions</h2>
+<ol>
+<li>Given selectors <code>#nav .link</code>, <code>.nav .item a:hover</code>, and <code>header nav ul li a</code>, rank them from highest to lowest specificity.</li>
+<li>Why does <code>box-sizing: border-box</code> prevent horizontal overflow bugs when combining percentage widths with padding?</li>
+<li>When should an engineer choose CSS Grid over Flexbox, and when do the two complement each other?</li>
+<li>How do CSS <code>@container</code> queries improve component reusability compared to viewport <code>@media</code> queries?</li>
+<li>What minimum WCAG 2.2 AA contrast ratios apply to standard body copy versus large display headings?</li>
+</ol>
+<div style="display:flex;justify-content:space-between;margin-top:2.5rem;padding-top:1rem;border-top:1px solid var(--border);"><a href="01-web-architecture-and-semantic-html5.html">&larr; Ch 1: Web Architecture &amp; HTML5</a><a href="03-javascript-es6-dom-client-storage.html">Ch 3: ES2025+ JS, DOM &amp; Storage &rarr;</a></div>
+    <footer class="site-footer">Copyright &copy; 2026 Yau Ka Cheung. All rights reserved.</footer>
+  </main>
+  <script src="assets/search.js"></script>
+</body>
+</html>

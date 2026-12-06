@@ -1,0 +1,12 @@
+{
+  "name": "wpid-interactive-demo",
+  "version": "1.0.0",
+  "type": "module",
+  "description": "Interactive Web Programming and Interface Design Demo (Component Editor, Live CSS Sandbox, Express 5 / Hapi 21 REST API Explorer)",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "engines": {
+    "node": ">=22.0.0"
+  }
+}

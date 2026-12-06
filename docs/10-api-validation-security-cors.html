@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Ch 10: Joi, Auth, Security &amp; CORS — Web Programming and Interface Design</title>
+  <link rel="stylesheet" href="assets/style.css"/>
+</head>
+<body data-prefix="">
+
+    <nav class="sidebar" aria-label="Book Navigation">
+      <div class="brand"><a href="index.html">Web Programming &amp; Interface Design</a></div>
+      <input type="search" id="search-box" placeholder="Search chapters &amp; labs..." aria-label="Search site"/>
+      <div id="search-results" class="search-results"></div>
+      <h3>Front Matter</h3>
+      <ul>
+        <li><a href="index.html">Overview</a></li>
+        <li><a href="preface.html">Preface</a></li>
+        <li><a href="syllabus-mapping.html">16-Week Syllabus Mapping</a></li>
+        <li><a href="playground.html">Interactive Demo Playground</a></li>
+      </ul>
+      <h3>Chapters</h3>
+      <ul>
+      <li><a href="01-web-architecture-and-semantic-html5.html">Ch 1: Web Architecture &amp; HTML5</a></li>
+      <li><a href="02-modern-css3-responsive-design.html">Ch 2: Modern CSS3 &amp; Responsive UI</a></li>
+      <li><a href="03-javascript-es6-dom-client-storage.html">Ch 3: ES2025+ JS, DOM &amp; Storage</a></li>
+      <li><a href="04-asynchronous-js-json-fetch.html">Ch 4: Async JS, JSON &amp; Fetch</a></li>
+      <li><a href="05-react-fundamentals-vite-components.html">Ch 5: React 19 &amp; Vite 8</a></li>
+      <li><a href="06-react-hooks-routing-styling.html">Ch 6: Hooks, Actions &amp; Router</a></li>
+      <li><a href="07-advanced-react-ux-accessibility.html">Ch 7: Context, Hooks &amp; WCAG 2.2</a></li>
+      <li><a href="08-nodejs-runtime-modules-http.html">Ch 8: Node.js 26 LTS &amp; HTTP</a></li>
+      <li><a href="09-restful-apis-expressjs-and-hapijs.html">Ch 9: Express 5 &amp; Hapi 21 APIs</a></li>
+      <li><a href="10-api-validation-security-cors.html">Ch 10: Joi, Auth, Security &amp; CORS</a></li>
+      <li><a href="11-relational-databases-mysql-mariadb.html">Ch 11: MySQL 8.4 &amp; MariaDB</a></li>
+      <li><a href="12-nosql-databases-mongodb-mongoose.html">Ch 12: MongoDB 8/9 &amp; Mongoose 9</a></li>
+      <li><a href="13-fullstack-integration-testing-typescript.html">Ch 13: Full-Stack, Testing &amp; TS</a></li>
+      <li><a href="14-production-hosting-lemp-nginx-cloud.html">Ch 14: LEMP, Nginx &amp; Cloud Hosting</a></li>
+      </ul>
+      <h3>Hands-On Lab Manual</h3>
+      <ul>
+      <li><a href="labs/week-01-lab.html">Week 1 Lab</a></li>
+      <li><a href="labs/week-02-lab.html">Week 2 Lab</a></li>
+      <li><a href="labs/week-03-lab.html">Week 3 Lab</a></li>
+      <li><a href="labs/week-04-lab.html">Week 4 Lab</a></li>
+      <li><a href="labs/week-05-lab.html">Week 5 Lab</a></li>
+      <li><a href="labs/week-06-lab.html">Week 6 Lab</a></li>
+      <li><a href="labs/week-07-lab.html">Week 7 Lab</a></li>
+      <li><a href="labs/week-09-lab.html">Week 9 Lab</a></li>
+      <li><a href="labs/week-10-lab.html">Week 10 Lab</a></li>
+      <li><a href="labs/week-11-lab.html">Week 11 Lab</a></li>
+      <li><a href="labs/week-12-lab.html">Week 12 Lab</a></li>
+      <li><a href="labs/week-13-lab.html">Week 13 Lab</a></li>
+      <li><a href="labs/week-14-lab.html">Week 14 Lab</a></li>
+      <li><a href="labs/week-15-lab.html">Week 15 Lab</a></li>
+      </ul>
+      <h3>Reference</h3>
+      <ul>
+        <li><a href="diagrams-index.html">Diagrams &amp; Figures</a></li>
+        <li><a href="appendix-a.html">Appendix A: Toolchain &amp; LEMP</a></li>
+        <li><a href="glossary.html">Glossary</a></li>
+        <li><a href="references.html">References</a></li>
+      </ul>
+    </nav>
+  <main>
+<h1>Chapter 10: API Validation, Authentication, Security Hardening, and CORS</h1>
+<h2>Learning Objectives</h2>
+<ul>
+<li>Enforce strict schema validation on route parameters, query strings, and JSON payloads using <strong>Joi</strong> in both Hapi.js and Express.js.</li>
+<li>Return consistent, non-leaking HTTP error responses using <code>@hapi/boom</code> and centralized Express error middleware.</li>
+<li>Configure production-safe CORS origin allowlists, security headers (Helmet), and request rate limiting.</li>
+<li>Implement credential hashing with Argon2id/bcrypt and stateless JWT authentication with role-based access control (RBAC).</li>
+</ul>
+<h2>10.1 Schema Validation with Joi</h2>
+<p>Never trust client-supplied JSON, URL parameters, or query strings—even when the frontend performs form validation. <strong>Joi</strong> defines declarative schemas that coerce, trim, strip unknown properties, and reject malformed input with HTTP <code>400 Bad Request</code> before controller or database code ever runs.</p>
+<h3>10.1.1 Native Joi Validation in Hapi.js 21</h3>
+<pre><code class="lang-javascript">import Joi from &quot;joi&quot;;
+import Boom from &quot;@hapi/boom&quot;;
+
+const createProductSchema = Joi.object({
+  sku: Joi.string().alphanum().min(4).max(24).required(),
+  name: Joi.string().trim().min(2).max(160).required(),
+  priceCents: Joi.number().integer().min(1).required(),
+});
+
+export const createProductRoute = {
+  method: &quot;POST&quot;,
+  path: &quot;/api/v1/products&quot;,
+  options: {
+    validate: {
+      payload: createProductSchema,
+      options: { stripUnknown: true, abortEarly: false },
+      failAction: (_request, _h, err) =&gt; {
+        throw Boom.badRequest(err.message);
+      },
+    },
+  },
+  handler: async (request, h) =&gt; {
+    const record = await saveProduct(request.payload);
+    return h.response({ data: record }).code(201);
+  },
+};</code></pre>
+<h3>10.1.2 Reusable Joi Middleware in Express.js 5</h3>
+<pre><code class="lang-javascript">export function validateBody(schema) {
+  return (req, res, next) =&gt; {
+    const { error, value } = schema.validate(req.body, {
+      stripUnknown: true,
+      abortEarly: false,
+    });
+    if (error) {
+      return res.status(400).json({
+        error: &quot;Validation Error&quot;,
+        details: error.details.map((d) =&gt; d.message),
+      });
+    }
+    req.body = value;
+    next();
+  };
+}</code></pre>
+<p><figure class="diagram"><img src="diagrams/charts/fig-10-01-api-security-validation-pipeline.svg" alt="Figure 10.1: API Validation, Authentication, and Defense-in-Depth" loading="lazy"/></figure></p>
+<p><em>Figure 10.1: API Validation, Authentication, and Defense-in-Depth</em></p>
+<h2>10.2 Authentication, Credential Hashing, and Authorization</h2>
+<ol>
+<li><strong>Password Storage:</strong> Never store plaintext or fast-hashed (MD5/SHA-256) passwords. Hash credentials with <strong>Argon2id</strong> or <strong>bcrypt</strong> (cost factor <code>&gt;= 12</code>), which apply unique random salts and memory/CPU work factors.</li>
+<li><strong>JWT Authentication:</strong> Issue short-lived signed JSON Web Tokens (<code>exp: &quot;15m&quot;</code>) verified via middleware or Hapi auth strategies (<code>@hapi/jwt</code>). For browser SPAs, prefer <code>HttpOnly; Secure; SameSite=Lax</code> cookies over <code>localStorage</code>.</li>
+<li><strong>Object-Level Authorization (Preventing BOLA/IDOR):</strong> Authenticating a user only proves identity. Every route operating on a specific resource (<code>/api/v1/orders/:id</code>) must verify that the authenticated <code>userId</code> owns the record or holds an <code>admin</code> role.</li>
+</ol>
+<h2>10.3 CORS Allowlists, Headers, and Error Masking</h2>
+<p>Production APIs must replace wildcard CORS (<code>origin: &quot;*&quot;</code>) with an explicit allowlist drawn from environment configuration (<code>process.env.ALLOWED_ORIGINS.split(&quot;,&quot;)</code>). Combine CORS with <strong>Helmet</strong> security headers (in Express) or Hapi&#x27;s <code>routes.security: true</code>, apply rate limiting on authentication endpoints, and log full error stacks server-side while returning generic <code>500 Internal Server Error</code> payloads to clients.</p>
+<h2>10.4 Structured Error Envelopes and Rate Limiting</h2>
+<p>Consistent error responses simplify frontend error handling and prevent information disclosure. Standardize every <code>4xx</code>/<code>5xx</code> payload into a predictable JSON shape (<code>statusCode</code>, <code>error</code>, <code>message</code>, <code>requestId</code>):</p>
+<pre><code class="lang-json">{
+  &quot;statusCode&quot;: 400,
+  &quot;error&quot;: &quot;Bad Request&quot;,
+  &quot;message&quot;: &quot;priceCents must be greater than or equal to 1&quot;,
+  &quot;requestId&quot;: &quot;req_9a82f1c4&quot;
+}</code></pre>
+<h3>10.4.1 Protecting Authentication Endpoints Against Brute Force</h3>
+<p>Apply stricter sliding-window rate limits on <code>/api/v1/auth/login</code> and <code>/api/v1/auth/register</code> (for example, 10 attempts per 15 minutes per IP/account) alongside general API throttling. Return <code>429 Too Many Requests</code> with a <code>Retry-After</code> header so well-behaved clients back off automatically.</p>
+<h2>10.5 Security Headers and Dependency Hygiene</h2>
+<p>Enforce baseline HTTP response hardening (<code>Strict-Transport-Security</code>, <code>X-Content-Type-Options: nosniff</code>, <code>Content-Security-Policy</code>, <code>Referrer-Policy</code>) via <code>helmet()</code> in Express 5 or <code>routes: { security: true }</code> in Hapi 21, and run <code>npm audit --omit=dev</code> in CI to catch vulnerable transitive dependencies before deployment.</p>
+<h2>10.6 Complete Authentication Flow: Register, Hash, Login, and Guard Middleware</h2>
+<p>Combining Joi validation, Argon2id/bcrypt password hashing, and signed JWT verification creates a complete, defense-in-depth authentication lifecycle:</p>
+<pre><code class="lang-javascript">import bcrypt from &quot;bcrypt&quot;;
+import jwt from &quot;jsonwebtoken&quot;;
+
+const SALT_ROUNDS = 12;
+
+export async function registerUser({ email, password }) {
+  const passwordHash = await bcrypt.hash(password, SALT_ROUNDS);
+  return saveUserRecord({ email: email.toLowerCase(), passwordHash, role: &quot;user&quot; });
+}
+
+export async function authenticateUser({ email, password }) {
+  const user = await findUserByEmail(email.toLowerCase());
+  if (!user) return null;
+  const valid = await bcrypt.compare(password, user.passwordHash);
+  if (!valid) return null;
+  return jwt.sign({ sub: user.id, role: user.role }, process.env.JWT_SECRET, {
+    expiresIn: &quot;15m&quot;,
+    algorithm: &quot;HS256&quot;,
+  });
+}
+
+export function requireRole(allowedRoles) {
+  return (req, res, next) =&gt; {
+    const auth = req.get(&quot;Authorization&quot;) || &quot;&quot;;
+    const token = auth.startsWith(&quot;Bearer &quot;) ? auth.slice(7) : &quot;&quot;;
+    if (!token) return res.status(401).json({ error: &quot;Missing bearer token&quot; });
+    try {
+      const claims = jwt.verify(token, process.env.JWT_SECRET, { algorithms: [&quot;HS256&quot;] });
+      if (!allowedRoles.includes(claims.role)) {
+        return res.status(403).json({ error: &quot;Insufficient permissions&quot; });
+      }
+      req.user = claims;
+      next();
+    } catch {
+      return res.status(401).json({ error: &quot;Invalid or expired token&quot; });
+    }
+  };
+}</code></pre>
+<p>Always return the exact same <code>401 Invalid email or password</code> message whether the email is unknown or the password is wrong so attackers cannot enumerate registered accounts.</p>
+<p><figure class="diagram"><img src="diagrams/charts/fig-10-02-jwt-bcrypt-rbac-auth-lifecycle.svg" alt="Figure 10.2: Authentication, Salted Hashing, JWT &amp; RBAC Lifecycle" loading="lazy"/></figure></p>
+<p><em>Figure 10.2: Authentication, Salted Hashing, JWT &amp; RBAC Lifecycle</em></p>
+<p>Figure 10.2 traces the complete authentication and authorization lifecycle. During registration, Joi validates input before <code>bcrypt</code>/Argon2id generates a salted digest. At login, rate limiting protects against brute-force attacks and a uniform <code>401</code> prevents account enumeration before issuing a short-lived signed JWT. On every protected route, middleware verifies both the token signature and record ownership (<code>record.userId === claims.sub</code>) to block Broken Object Level Authorization (BOLA/IDOR).</p>
+<h2>Review Questions</h2>
+<ol>
+<li>Why is server-side Joi validation mandatory even when a React frontend validates all form fields?</li>
+<li>What does <code>stripUnknown: true</code> protect against in REST API <code>POST</code> and <code>PATCH</code> endpoints?</li>
+<li>Why are Argon2id and bcrypt preferred over SHA-256 for storing user passwords?</li>
+<li>What is Broken Object Level Authorization (BOLA/IDOR), and how do API handlers prevent it?</li>
+<li>Why do browsers reject a CORS response that combines <code>Access-Control-Allow-Origin: *</code> with <code>credentials: true</code>?</li>
+</ol>
+<div style="display:flex;justify-content:space-between;margin-top:2.5rem;padding-top:1rem;border-top:1px solid var(--border);"><a href="09-restful-apis-expressjs-and-hapijs.html">&larr; Ch 9: Express 5 &amp; Hapi 21 APIs</a><a href="11-relational-databases-mysql-mariadb.html">Ch 11: MySQL 8.4 &amp; MariaDB &rarr;</a></div>
+    <footer class="site-footer">Copyright &copy; 2026 Yau Ka Cheung. All rights reserved.</footer>
+  </main>
+  <script src="assets/search.js"></script>
+</body>
+</html>

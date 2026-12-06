@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Ch 13: Full-Stack, Testing &amp; TS — Web Programming and Interface Design</title>
+  <link rel="stylesheet" href="assets/style.css"/>
+</head>
+<body data-prefix="">
+
+    <nav class="sidebar" aria-label="Book Navigation">
+      <div class="brand"><a href="index.html">Web Programming &amp; Interface Design</a></div>
+      <input type="search" id="search-box" placeholder="Search chapters &amp; labs..." aria-label="Search site"/>
+      <div id="search-results" class="search-results"></div>
+      <h3>Front Matter</h3>
+      <ul>
+        <li><a href="index.html">Overview</a></li>
+        <li><a href="preface.html">Preface</a></li>
+        <li><a href="syllabus-mapping.html">16-Week Syllabus Mapping</a></li>
+        <li><a href="playground.html">Interactive Demo Playground</a></li>
+      </ul>
+      <h3>Chapters</h3>
+      <ul>
+      <li><a href="01-web-architecture-and-semantic-html5.html">Ch 1: Web Architecture &amp; HTML5</a></li>
+      <li><a href="02-modern-css3-responsive-design.html">Ch 2: Modern CSS3 &amp; Responsive UI</a></li>
+      <li><a href="03-javascript-es6-dom-client-storage.html">Ch 3: ES2025+ JS, DOM &amp; Storage</a></li>
+      <li><a href="04-asynchronous-js-json-fetch.html">Ch 4: Async JS, JSON &amp; Fetch</a></li>
+      <li><a href="05-react-fundamentals-vite-components.html">Ch 5: React 19 &amp; Vite 8</a></li>
+      <li><a href="06-react-hooks-routing-styling.html">Ch 6: Hooks, Actions &amp; Router</a></li>
+      <li><a href="07-advanced-react-ux-accessibility.html">Ch 7: Context, Hooks &amp; WCAG 2.2</a></li>
+      <li><a href="08-nodejs-runtime-modules-http.html">Ch 8: Node.js 26 LTS &amp; HTTP</a></li>
+      <li><a href="09-restful-apis-expressjs-and-hapijs.html">Ch 9: Express 5 &amp; Hapi 21 APIs</a></li>
+      <li><a href="10-api-validation-security-cors.html">Ch 10: Joi, Auth, Security &amp; CORS</a></li>
+      <li><a href="11-relational-databases-mysql-mariadb.html">Ch 11: MySQL 8.4 &amp; MariaDB</a></li>
+      <li><a href="12-nosql-databases-mongodb-mongoose.html">Ch 12: MongoDB 8/9 &amp; Mongoose 9</a></li>
+      <li><a href="13-fullstack-integration-testing-typescript.html">Ch 13: Full-Stack, Testing &amp; TS</a></li>
+      <li><a href="14-production-hosting-lemp-nginx-cloud.html">Ch 14: LEMP, Nginx &amp; Cloud Hosting</a></li>
+      </ul>
+      <h3>Hands-On Lab Manual</h3>
+      <ul>
+      <li><a href="labs/week-01-lab.html">Week 1 Lab</a></li>
+      <li><a href="labs/week-02-lab.html">Week 2 Lab</a></li>
+      <li><a href="labs/week-03-lab.html">Week 3 Lab</a></li>
+      <li><a href="labs/week-04-lab.html">Week 4 Lab</a></li>
+      <li><a href="labs/week-05-lab.html">Week 5 Lab</a></li>
+      <li><a href="labs/week-06-lab.html">Week 6 Lab</a></li>
+      <li><a href="labs/week-07-lab.html">Week 7 Lab</a></li>
+      <li><a href="labs/week-09-lab.html">Week 9 Lab</a></li>
+      <li><a href="labs/week-10-lab.html">Week 10 Lab</a></li>
+      <li><a href="labs/week-11-lab.html">Week 11 Lab</a></li>
+      <li><a href="labs/week-12-lab.html">Week 12 Lab</a></li>
+      <li><a href="labs/week-13-lab.html">Week 13 Lab</a></li>
+      <li><a href="labs/week-14-lab.html">Week 14 Lab</a></li>
+      <li><a href="labs/week-15-lab.html">Week 15 Lab</a></li>
+      </ul>
+      <h3>Reference</h3>
+      <ul>
+        <li><a href="diagrams-index.html">Diagrams &amp; Figures</a></li>
+        <li><a href="appendix-a.html">Appendix A: Toolchain &amp; LEMP</a></li>
+        <li><a href="glossary.html">Glossary</a></li>
+        <li><a href="references.html">References</a></li>
+      </ul>
+    </nav>
+  <main>
+<h1>Chapter 13: Full-Stack React Integration, Automated Testing, and TypeScript</h1>
+<h2>Learning Objectives</h2>
+<ul>
+<li>Connect a React 19 frontend to Express.js 5 or Hapi.js 21 backends using Fetch/Axios, Vite dev proxies, and typed DTO contracts.</li>
+<li>Write fast automated API integration tests using Hapi <code>server.inject()</code>, Supertest (for Express), and Node&#x27;s built-in <code>node:test</code> runner.</li>
+<li>Test React user flows and accessibility semantics with Vitest and React Testing Library (RTL).</li>
+<li>Share TypeScript interfaces across frontend and backend boundaries to catch contract drift at compile time.</li>
+</ul>
+<h2>13.1 Full-Stack Client-Server Integration</h2>
+<p>In local development, configuring a Vite proxy (<code>vite.config.ts</code>) forwards <code>/api</code> requests seamlessly to the local Express or Hapi server so browser requests stay same-origin without fighting development CORS errors:</p>
+<pre><code class="lang-typescript">import { defineConfig } from &quot;vite&quot;;
+import react from &quot;@vitejs/plugin-react&quot;;
+
+export default defineConfig({
+  plugins: [react()],
+  server: {
+    proxy: {
+      &quot;/api&quot;: {
+        target: &quot;http://localhost:4000&quot;,
+        changeOrigin: true,
+      },
+    },
+  },
+});</code></pre>
+<h3>13.1.1 Shared TypeScript Data Transfer Objects (DTOs)</h3>
+<p>Defining shared TypeScript interfaces ensures that field names (<code>priceCents</code>, <code>createdAt</code>) match identically between the React UI, API serializer, and database layer:</p>
+<pre><code class="lang-typescript">export interface ProductDTO {
+  id: string;
+  sku: string;
+  name: string;
+  priceCents: number;
+}
+
+export async function fetchProducts(): Promise&lt;ProductDTO[]&gt; {
+  const res = await fetch(&quot;/api/v1/products&quot;);
+  if (!res.ok) throw new Error(`API error: ${res.status}`);
+  const body: { data: ProductDTO[] } = await res.json();
+  return body.data;
+}</code></pre>
+<p><figure class="diagram"><img src="diagrams/charts/fig-13-01-fullstack-react-api-db-dataflow.svg" alt="Figure 13.1: Full-Stack React + API + Database and Test Pyramid" loading="lazy"/></figure></p>
+<p><em>Figure 13.1: Full-Stack React + API + Database and Test Pyramid</em></p>
+<h2>13.2 Automated API Testing (<code>server.inject()</code> and <code>node:test</code>)</h2>
+<p>Hapi.js ships with <code>server.inject()</code>, which dispatches synthetic HTTP requests directly through the full Hapi lifecycle (routing, auth, Joi validation, handler, Boom errors) in memory without binding a network port:</p>
+<pre><code class="lang-javascript">import { describe, it, before, after } from &quot;node:test&quot;;
+import assert from &quot;node:assert/strict&quot;;
+import { createServer } from &quot;../src/server.js&quot;;
+
+describe(&quot;Products API&quot;, () =&gt; {
+  let server;
+
+  before(async () =&gt; {
+    server = await createServer();
+    await server.initialize();
+  });
+
+  after(async () =&gt; {
+    await server.stop();
+  });
+
+  it(&quot;returns 200 OK with product list&quot;, async () =&gt; {
+    const res = await server.inject({ method: &quot;GET&quot;, url: &quot;/api/v1/products&quot; });
+    assert.equal(res.statusCode, 200);
+    const body = JSON.parse(res.payload);
+    assert.ok(Array.isArray(body.data));
+  });
+
+  it(&quot;rejects invalid payloads with 400 Bad Request&quot;, async () =&gt; {
+    const res = await server.inject({
+      method: &quot;POST&quot;,
+      url: &quot;/api/v1/products&quot;,
+      payload: { name: &quot;&quot; },
+    });
+    assert.equal(res.statusCode, 400);
+  });
+});</code></pre>
+<p>For Express.js 5 APIs, pair <code>node:test</code> or Vitest with <strong>Supertest</strong> (<code>request(app).get(&quot;/api/v1/products&quot;).expect(200)</code>), and for React components, test observable user behavior (<code>screen.getByRole(&quot;button&quot;, { name: /submit/i })</code>) using <strong>Vitest</strong> and <strong>React Testing Library</strong>.</p>
+<h2>13.3 React Component Testing with Vitest and React Testing Library</h2>
+<p>Testing implementation details (internal state names or CSS classes) makes tests brittle during refactors. Instead, query elements the same way users and screen readers do (<code>getByRole</code>, <code>getByLabelText</code>, <code>findByText</code>) and mock network boundaries cleanly:</p>
+<pre><code class="lang-tsx">import { render, screen } from &quot;@testing-library/react&quot;;
+import userEvent from &quot;@testing-library/user-event&quot;;
+import { describe, it, expect, vi } from &quot;vitest&quot;;
+import { FeedbackForm } from &quot;./FeedbackForm&quot;;
+
+describe(&quot;FeedbackForm&quot;, () =&gt; {
+  it(&quot;validates short input before posting&quot;, async () =&gt; {
+    const user = userEvent.setup();
+    const fetchSpy = vi.spyOn(globalThis, &quot;fetch&quot;);
+
+    render(&lt;FeedbackForm /&gt;);
+    await user.type(screen.getByLabelText(/feedback/i), &quot;hi&quot;);
+    await user.click(screen.getByRole(&quot;button&quot;, { name: /submit/i }));
+
+    expect(await screen.findByRole(&quot;status&quot;)).toHaveTextContent(/at least 5 characters/i);
+    expect(fetchSpy).not.toHaveBeenCalled();
+  });
+});</code></pre>
+<h2>13.4 Continuous Integration (CI) Quality Gate</h2>
+<p>Automate a four-stage CI pipeline (for example, GitHub Actions) on every push and pull request:</p>
+<ol>
+<li><strong>Static Analysis:</strong> <code>npm run lint</code> and <code>npx tsc --noEmit</code> across both <code>client/</code> and <code>server/</code>.</li>
+<li><strong>Backend Tests:</strong> <code>node --test</code> executing Hapi <code>server.inject()</code> / Express Supertest suites against an ephemeral test database.</li>
+<li><strong>Frontend Tests &amp; Build:</strong> <code>npx vitest run</code> followed by <code>npm run build</code> to verify Vite bundle generation with zero unresolved imports.</li>
+<li><strong>Dependency Audit:</strong> <code>npm audit --audit-level=high --omit=dev</code>.</li>
+</ol>
+<h2>13.5 End-to-End Environment Separation and Contract Verification</h2>
+<p>Full-stack deployments fail most often when frontend and backend environments drift apart. Keep configuration cleanly separated across three stages:</p>
+<div class="table-wrap"><table>
+<tr><th>Environment</th><th>Frontend Origin</th><th>API Base URL</th><th>Database Target</th></tr>
+<tr><td><strong>Local Dev</strong></td><td><code>http://localhost:5173</code> (Vite)</td><td><code>/api</code> via Vite <code>server.proxy</code></td><td>Local MySQL / MongoDB container</td></tr>
+<tr><td><strong>CI Test</strong></td><td>Vitest JSDOM / <code>server.inject()</code></td><td>In-memory dispatch (no open port)</td><td>Ephemeral isolated test database</td></tr>
+<tr><td><strong>Production</strong></td><td><code>https://example.com</code> (Nginx <code>dist/</code>)</td><td><code>/api</code> via Nginx <code>proxy_pass</code></td><td>Hardened localhost DB or Atlas VPC</td></tr>
+</table></div>
+<p>Verify both TypeScript compilation (<code>npx tsc --noEmit</code>) and production bundle output (<code>npm run build</code>) inside CI before pushing artifacts to the Ubuntu LEMP server.</p>
+<p><figure class="diagram"><img src="diagrams/charts/fig-13-02-ci-quality-gate-dev-ci-prod-environments.svg" alt="Figure 13.2: Four-Stage CI Quality Gate &amp; Environment Parity" loading="lazy"/></figure></p>
+<p><em>Figure 13.2: Four-Stage CI Quality Gate &amp; Environment Parity</em></p>
+<p>Figure 13.2 outlines the four automated quality gates that run on every pull request before production deployment. Static TypeScript checking (<code>tsc --noEmit</code>) catches client-server DTO mismatches immediately, <code>server.inject()</code> / Supertest verifies backend HTTP contracts against an isolated database, Vitest + React Testing Library validates user-visible accessibility behavior, and <code>npm run build</code> + <code>npm audit</code> confirm a clean production bundle.</p>
+<h2>Review Questions</h2>
+<ol>
+<li>How does configuring <code>server.proxy</code> in <code>vite.config.ts</code> simplify local full-stack development?</li>
+<li>Why is <code>server.inject()</code> in Hapi.js faster and less flaky in CI pipelines than spawning a live TCP listener?</li>
+<li>What advantage does React Testing Library&#x27;s <code>getByRole()</code> query provide over querying CSS class names?</li>
+<li>How do shared TypeScript interfaces reduce integration bugs between frontend and backend developers?</li>
+<li>Why should automated integration tests run against an isolated test database rather than a shared development database?</li>
+</ol>
+<div style="display:flex;justify-content:space-between;margin-top:2.5rem;padding-top:1rem;border-top:1px solid var(--border);"><a href="12-nosql-databases-mongodb-mongoose.html">&larr; Ch 12: MongoDB 8/9 &amp; Mongoose 9</a><a href="14-production-hosting-lemp-nginx-cloud.html">Ch 14: LEMP, Nginx &amp; Cloud Hosting &rarr;</a></div>
+    <footer class="site-footer">Copyright &copy; 2026 Yau Ka Cheung. All rights reserved.</footer>
+  </main>
+  <script src="assets/search.js"></script>
+</body>
+</html>

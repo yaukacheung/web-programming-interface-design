@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 520" width="960" height="520" role="img" aria-label="Figure 12.2: MongoDB Aggregation Pipeline &amp; Cursor-Based Pagination">
+  <defs>
+    <linearGradient id="bgGrad" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#0b132b"/>
+      <stop offset="100%" stop-color="#1e293b"/>
+    </linearGradient>
+    <marker id="arrowCyan" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 1 L 10 5 L 0 9 z" fill="#38bdf8"/></marker>
+    <marker id="arrowAmber" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 1 L 10 5 L 0 9 z" fill="#f59e0b"/></marker>
+    <marker id="arrowGreen" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 1 L 10 5 L 0 9 z" fill="#34d399"/></marker>
+    <marker id="arrowPurple" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 1 L 10 5 L 0 9 z" fill="#a78bfa"/></marker>
+  </defs>
+  <rect width="960" height="520" rx="12" fill="url(#bgGrad)"/>
+  <text x="36" y="42" fill="#f8fafc" font-family="system-ui, -apple-system, sans-serif" font-size="21" font-weight="700">Figure 12.2: MongoDB Aggregation Pipeline &amp; Cursor-Based Pagination</text>
+  <text x="36" y="66" fill="#94a3b8" font-family="system-ui, -apple-system, sans-serif" font-size="13">In-database analytics stages ($match/$group/$sort) and constant-time keyset pagination</text>
+  <line x1="36" y1="80" x2="924" y2="80" stroke="#334155" stroke-width="1"/>
+  <rect x="35" y="110" width="190" height="185" rx="10" fill="#1e293b" stroke="#38bdf8" stroke-width="2"/>
+  <text x="49" y="136" fill="#e2e8f0" font-family="system-ui, -apple-system, sans-serif" font-size="14" font-weight="700">Stage 1: $match</text>
+  <text x="49" y="158" fill="#cbd5e1" font-family="ui-monospace, Menlo, monospace" font-size="12">Filter early using</text>
+  <text x="49" y="178" fill="#cbd5e1" font-family="ui-monospace, Menlo, monospace" font-size="12">indexed fields:</text>
+  <text x="49" y="198" fill="#cbd5e1" font-family="ui-monospace, Menlo, monospace" font-size="12">{ priceCents:</text>
+  <text x="49" y="218" fill="#cbd5e1" font-family="ui-monospace, Menlo, monospace" font-size="12">  { $gt: 0 } }</text>
+  <text x="49" y="238" fill="#cbd5e1" font-family="ui-monospace, Menlo, monospace" font-size="12">Shrinks working set</text>
+  <rect x="260" y="110" width="200" height="185" rx="10" fill="#1e293b" stroke="#34d399" stroke-width="2"/>
+  <text x="274" y="136" fill="#e2e8f0" font-family="system-ui, -apple-system, sans-serif" font-size="14" font-weight="700">Stage 2: $group</text>
+  <text x="274" y="158" fill="#cbd5e1" font-family="ui-monospace, Menlo, monospace" font-size="12">Aggregate in DB:</text>
+  <text x="274" y="178" fill="#cbd5e1" font-family="ui-monospace, Menlo, monospace" font-size="12">_id: '$category'</text>
+  <text x="274" y="198" fill="#cbd5e1" font-family="ui-monospace, Menlo, monospace" font-size="12">count: { $sum: 1 }</text>
+  <text x="274" y="218" fill="#cbd5e1" font-family="ui-monospace, Menlo, monospace" font-size="12">avg: { $avg:</text>
+  <text x="274" y="238" fill="#cbd5e1" font-family="ui-monospace, Menlo, monospace" font-size="12">  '$priceCents' }</text>
+  <rect x="495" y="110" width="185" height="185" rx="10" fill="#1e293b" stroke="#f59e0b" stroke-width="2"/>
+  <text x="509" y="136" fill="#e2e8f0" font-family="system-ui, -apple-system, sans-serif" font-size="14" font-weight="700">Stage 3: $sort</text>
+  <text x="509" y="158" fill="#cbd5e1" font-family="ui-monospace, Menlo, monospace" font-size="12">Order results:</text>
+  <text x="509" y="178" fill="#cbd5e1" font-family="ui-monospace, Menlo, monospace" font-size="12">{ productCount:</text>
+  <text x="509" y="198" fill="#cbd5e1" font-family="ui-monospace, Menlo, monospace" font-size="12">  -1 }</text>
+  <text x="509" y="218" fill="#cbd5e1" font-family="ui-monospace, Menlo, monospace" font-size="12">Returns compact</text>
+  <text x="509" y="238" fill="#cbd5e1" font-family="ui-monospace, Menlo, monospace" font-size="12">summary JSON</text>
+  <rect x="715" y="110" width="210" height="185" rx="10" fill="#1e293b" stroke="#a78bfa" stroke-width="2"/>
+  <text x="729" y="136" fill="#e2e8f0" font-family="system-ui, -apple-system, sans-serif" font-size="14" font-weight="700">Cursor Pagination</text>
+  <text x="729" y="158" fill="#cbd5e1" font-family="ui-monospace, Menlo, monospace" font-size="12">Avoid .skip(50000)!</text>
+  <text x="729" y="178" fill="#cbd5e1" font-family="ui-monospace, Menlo, monospace" font-size="12">Use indexed cursor:</text>
+  <text x="729" y="198" fill="#cbd5e1" font-family="ui-monospace, Menlo, monospace" font-size="12">{ _id: { $lt:</text>
+  <text x="729" y="218" fill="#cbd5e1" font-family="ui-monospace, Menlo, monospace" font-size="12">  lastSeenId } }</text>
+  <text x="729" y="238" fill="#cbd5e1" font-family="ui-monospace, Menlo, monospace" font-size="12">O(log N) at any page</text>
+  <line x1="225" y1="200" x2="260" y2="200" stroke="#38bdf8" stroke-width="2.5" marker-end="url(#arrowCyan)"/>
+  <line x1="460" y1="200" x2="495" y2="200" stroke="#34d399" stroke-width="2.5" marker-end="url(#arrowGreen)"/>
+  <line x1="680" y1="200" x2="715" y2="200" stroke="#f59e0b" stroke-width="2.5" marker-end="url(#arrowAmber)"/>
+  <rect x="35" y="330" width="890" height="150" rx="10" fill="#172033" stroke="#34d399" stroke-width="2"/>
+  <text x="49" y="356" fill="#e2e8f0" font-family="system-ui, -apple-system, sans-serif" font-size="14" font-weight="700">Multi-Document ACID Transactions &amp; Production Security</text>
+  <text x="49" y="378" fill="#cbd5e1" font-family="ui-monospace, Menlo, monospace" font-size="12">Use mongoose.startSession() + session.withTransaction() on replica sets/Atlas for atomic transfers</text>
+  <text x="49" y="398" fill="#cbd5e1" font-family="ui-monospace, Menlo, monospace" font-size="12">Enable security.authorization: enabled, bindIp: loopback, and mongoose.set('sanitizeFilter', true).</text>
+</svg>

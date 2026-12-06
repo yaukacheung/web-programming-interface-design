@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 520" width="960" height="520" role="img" aria-label="Figure 13.1: Full-Stack React + API + Database &amp; Test Pyramid">
+  <defs>
+    <linearGradient id="bgGrad" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#0f172a"/>
+      <stop offset="100%" stop-color="#1e293b"/>
+    </linearGradient>
+    <marker id="arrowCyan" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 1 L 10 5 L 0 9 z" fill="#38bdf8"/></marker>
+    <marker id="arrowAmber" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 1 L 10 5 L 0 9 z" fill="#f59e0b"/></marker>
+    <marker id="arrowGreen" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 1 L 10 5 L 0 9 z" fill="#34d399"/></marker>
+    <marker id="arrowPurple" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 1 L 10 5 L 0 9 z" fill="#a78bfa"/></marker>
+  </defs>
+  <rect width="960" height="520" rx="12" fill="url(#bgGrad)"/>
+  <text x="36" y="42" fill="#f8fafc" font-family="system-ui, -apple-system, sans-serif" font-size="22" font-weight="700">Figure 13.1: Full-Stack React + API + Database &amp; Test Pyramid</text>
+  <text x="36" y="66" fill="#94a3b8" font-family="system-ui, -apple-system, sans-serif" font-size="13">End-to-end TypeScript contracts, Vite proxy, automated server.inject() / Vitest verification</text>
+  <line x1="36" y1="80" x2="924" y2="80" stroke="#334155" stroke-width="1"/>
+  <rect x="40" y="110" width="240" height="175" rx="10" fill="#1e293b" stroke="#38bdf8" stroke-width="2"/>
+  <text x="54" y="136" fill="#e2e8f0" font-family="system-ui, -apple-system, sans-serif" font-size="14" font-weight="700">React 19 SPA (Vite 8)</text>
+  <text x="54" y="158" fill="#cbd5e1" font-family="ui-monospace, Menlo, monospace" font-size="12">TypeScript DTOs</text>
+  <text x="54" y="178" fill="#cbd5e1" font-family="ui-monospace, Menlo, monospace" font-size="12">Fetch / Axios Client</text>
+  <text x="54" y="198" fill="#cbd5e1" font-family="ui-monospace, Menlo, monospace" font-size="12">Optimistic UI Updates</text>
+  <text x="54" y="218" fill="#cbd5e1" font-family="ui-monospace, Menlo, monospace" font-size="12">Vitest + RTL Tests</text>
+  <rect x="360" y="110" width="240" height="175" rx="10" fill="#1e293b" stroke="#34d399" stroke-width="2"/>
+  <text x="374" y="136" fill="#e2e8f0" font-family="system-ui, -apple-system, sans-serif" font-size="14" font-weight="700">API Server (Node 26)</text>
+  <text x="374" y="158" fill="#cbd5e1" font-family="ui-monospace, Menlo, monospace" font-size="12">Express 5 or Hapi 21</text>
+  <text x="374" y="178" fill="#cbd5e1" font-family="ui-monospace, Menlo, monospace" font-size="12">Joi Validation + JWT</text>
+  <text x="374" y="198" fill="#cbd5e1" font-family="ui-monospace, Menlo, monospace" font-size="12">server.inject() /</text>
+  <text x="374" y="218" fill="#cbd5e1" font-family="ui-monospace, Menlo, monospace" font-size="12">Supertest + node:test</text>
+  <rect x="680" y="110" width="240" height="175" rx="10" fill="#1e293b" stroke="#f59e0b" stroke-width="2"/>
+  <text x="694" y="136" fill="#e2e8f0" font-family="system-ui, -apple-system, sans-serif" font-size="14" font-weight="700">Persistence Layer</text>
+  <text x="694" y="158" fill="#cbd5e1" font-family="ui-monospace, Menlo, monospace" font-size="12">MySQL 8.4 / MariaDB</text>
+  <text x="694" y="178" fill="#cbd5e1" font-family="ui-monospace, Menlo, monospace" font-size="12">or MongoDB 8/9</text>
+  <text x="694" y="198" fill="#cbd5e1" font-family="ui-monospace, Menlo, monospace" font-size="12">Isolated Test DB</text>
+  <text x="694" y="218" fill="#cbd5e1" font-family="ui-monospace, Menlo, monospace" font-size="12">Automated Migrations</text>
+  <line x1="280" y1="175" x2="360" y2="175" stroke="#38bdf8" stroke-width="2.5" marker-end="url(#arrowCyan)"/>
+  <line x1="360" y1="225" x2="280" y2="225" stroke="#34d399" stroke-width="2.5" marker-end="url(#arrowGreen)"/>
+  <line x1="600" y1="175" x2="680" y2="175" stroke="#34d399" stroke-width="2.5" marker-end="url(#arrowGreen)"/>
+  <line x1="680" y1="225" x2="600" y2="225" stroke="#f59e0b" stroke-width="2.5" marker-end="url(#arrowAmber)"/>
+  <rect x="40" y="325" width="880" height="155" rx="10" fill="#172033" stroke="#a78bfa" stroke-width="2"/>
+  <text x="54" y="351" fill="#e2e8f0" font-family="system-ui, -apple-system, sans-serif" font-size="14" font-weight="700">Development vs. Production Request Routing</text>
+  <text x="54" y="373" fill="#cbd5e1" font-family="ui-monospace, Menlo, monospace" font-size="12">Local Dev : Vite server.proxy forwards /api -&gt; http://localhost:4000 (eliminates dev CORS friction)</text>
+  <text x="54" y="393" fill="#cbd5e1" font-family="ui-monospace, Menlo, monospace" font-size="12">Production: Nginx serves static React dist/ and reverse-proxies /api/ to Express/Hapi on localhost</text>
+  <text x="54" y="413" fill="#cbd5e1" font-family="ui-monospace, Menlo, monospace" font-size="12">CI Gate   : Lint -&gt; TypeScript tsc --noEmit -&gt; API integration tests -&gt; Vite production build</text>
+</svg>

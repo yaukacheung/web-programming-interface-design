@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Ch 6: Hooks, Actions &amp; Router — Web Programming and Interface Design</title>
+  <link rel="stylesheet" href="assets/style.css"/>
+</head>
+<body data-prefix="">
+
+    <nav class="sidebar" aria-label="Book Navigation">
+      <div class="brand"><a href="index.html">Web Programming &amp; Interface Design</a></div>
+      <input type="search" id="search-box" placeholder="Search chapters &amp; labs..." aria-label="Search site"/>
+      <div id="search-results" class="search-results"></div>
+      <h3>Front Matter</h3>
+      <ul>
+        <li><a href="index.html">Overview</a></li>
+        <li><a href="preface.html">Preface</a></li>
+        <li><a href="syllabus-mapping.html">16-Week Syllabus Mapping</a></li>
+        <li><a href="playground.html">Interactive Demo Playground</a></li>
+      </ul>
+      <h3>Chapters</h3>
+      <ul>
+      <li><a href="01-web-architecture-and-semantic-html5.html">Ch 1: Web Architecture &amp; HTML5</a></li>
+      <li><a href="02-modern-css3-responsive-design.html">Ch 2: Modern CSS3 &amp; Responsive UI</a></li>
+      <li><a href="03-javascript-es6-dom-client-storage.html">Ch 3: ES2025+ JS, DOM &amp; Storage</a></li>
+      <li><a href="04-asynchronous-js-json-fetch.html">Ch 4: Async JS, JSON &amp; Fetch</a></li>
+      <li><a href="05-react-fundamentals-vite-components.html">Ch 5: React 19 &amp; Vite 8</a></li>
+      <li><a href="06-react-hooks-routing-styling.html">Ch 6: Hooks, Actions &amp; Router</a></li>
+      <li><a href="07-advanced-react-ux-accessibility.html">Ch 7: Context, Hooks &amp; WCAG 2.2</a></li>
+      <li><a href="08-nodejs-runtime-modules-http.html">Ch 8: Node.js 26 LTS &amp; HTTP</a></li>
+      <li><a href="09-restful-apis-expressjs-and-hapijs.html">Ch 9: Express 5 &amp; Hapi 21 APIs</a></li>
+      <li><a href="10-api-validation-security-cors.html">Ch 10: Joi, Auth, Security &amp; CORS</a></li>
+      <li><a href="11-relational-databases-mysql-mariadb.html">Ch 11: MySQL 8.4 &amp; MariaDB</a></li>
+      <li><a href="12-nosql-databases-mongodb-mongoose.html">Ch 12: MongoDB 8/9 &amp; Mongoose 9</a></li>
+      <li><a href="13-fullstack-integration-testing-typescript.html">Ch 13: Full-Stack, Testing &amp; TS</a></li>
+      <li><a href="14-production-hosting-lemp-nginx-cloud.html">Ch 14: LEMP, Nginx &amp; Cloud Hosting</a></li>
+      </ul>
+      <h3>Hands-On Lab Manual</h3>
+      <ul>
+      <li><a href="labs/week-01-lab.html">Week 1 Lab</a></li>
+      <li><a href="labs/week-02-lab.html">Week 2 Lab</a></li>
+      <li><a href="labs/week-03-lab.html">Week 3 Lab</a></li>
+      <li><a href="labs/week-04-lab.html">Week 4 Lab</a></li>
+      <li><a href="labs/week-05-lab.html">Week 5 Lab</a></li>
+      <li><a href="labs/week-06-lab.html">Week 6 Lab</a></li>
+      <li><a href="labs/week-07-lab.html">Week 7 Lab</a></li>
+      <li><a href="labs/week-09-lab.html">Week 9 Lab</a></li>
+      <li><a href="labs/week-10-lab.html">Week 10 Lab</a></li>
+      <li><a href="labs/week-11-lab.html">Week 11 Lab</a></li>
+      <li><a href="labs/week-12-lab.html">Week 12 Lab</a></li>
+      <li><a href="labs/week-13-lab.html">Week 13 Lab</a></li>
+      <li><a href="labs/week-14-lab.html">Week 14 Lab</a></li>
+      <li><a href="labs/week-15-lab.html">Week 15 Lab</a></li>
+      </ul>
+      <h3>Reference</h3>
+      <ul>
+        <li><a href="diagrams-index.html">Diagrams &amp; Figures</a></li>
+        <li><a href="appendix-a.html">Appendix A: Toolchain &amp; LEMP</a></li>
+        <li><a href="glossary.html">Glossary</a></li>
+        <li><a href="references.html">References</a></li>
+      </ul>
+    </nav>
+  <main>
+<h1>Chapter 6: React Hooks, Lifecycle, Routing, and Modular Styling</h1>
+<h2>Learning Objectives</h2>
+<ul>
+<li>Manage local component state with <code>useState</code> using immutable updates and controlled form inputs.</li>
+<li>Synchronize components with external APIs and timers using <code>useEffect</code> dependency arrays and cleanup functions.</li>
+<li>Build asynchronous forms and smooth UI transitions using React 19 Actions (<code>useActionState</code>, <code>useOptimistic</code>) and <code>&lt;ViewTransition&gt;</code>.</li>
+<li>Implement multi-page navigation with React Router and scoped component styling with CSS Modules.</li>
+</ul>
+<h2>6.1 State Management and Controlled Forms</h2>
+<p>The <code>useState</code> hook preserves values across renders. Whenever state holds an object or array, always produce a new reference rather than mutating in place so React detects the change and schedules a re-render. Functional updates (<code>setItems(prev =&gt; [...prev, nextItem])</code>) guarantee accuracy when multiple state transitions batch together.</p>
+<h3>6.1.1 React 19 Actions and <code>useActionState</code></h3>
+<p>React 19 simplifies form submission, pending states, and error handling through Actions. Instead of manually wiring three separate <code>isLoading</code>, <code>error</code>, and <code>data</code> state variables, <code>useActionState</code> coordinates async form transitions directly:</p>
+<pre><code class="lang-jsx">import { useActionState } from &quot;react&quot;;
+
+async function submitFeedback(_prevState, formData) {
+  const message = String(formData.get(&quot;message&quot;) || &quot;&quot;).trim();
+  if (message.length &lt; 5) {
+    return { status: &quot;error&quot;, detail: &quot;Message must be at least 5 characters.&quot; };
+  }
+  const res = await fetch(&quot;/api/v1/feedback&quot;, {
+    method: &quot;POST&quot;,
+    headers: { &quot;Content-Type&quot;: &quot;application/json&quot; },
+    body: JSON.stringify({ message }),
+  });
+  if (!res.ok) return { status: &quot;error&quot;, detail: `Server returned ${res.status}` };
+  return { status: &quot;saved&quot;, detail: &quot;Feedback recorded.&quot; };
+}
+
+export function FeedbackForm() {
+  const [state, formAction, isPending] = useActionState(submitFeedback, {
+    status: &quot;idle&quot;,
+    detail: &quot;&quot;,
+  });
+
+  return (
+    &lt;form action={formAction}&gt;
+      &lt;label htmlFor=&quot;fb-msg&quot;&gt;Feedback&lt;/label&gt;
+      &lt;textarea id=&quot;fb-msg&quot; name=&quot;message&quot; required /&gt;
+      &lt;button type=&quot;submit&quot; disabled={isPending}&gt;
+        {isPending ? &quot;Saving...&quot; : &quot;Submit&quot;}
+      &lt;/button&gt;
+      {state.detail &amp;&amp; &lt;p role=&quot;status&quot;&gt;{state.detail}&lt;/p&gt;}
+    &lt;/form&gt;
+  );
+}</code></pre>
+<p><figure class="diagram"><img src="diagrams/charts/fig-06-01-react-hooks-lifecycle-router.svg" alt="Figure 6.1: React Hooks Lifecycle, Actions, and Client-Side Routing" loading="lazy"/></figure></p>
+<p><em>Figure 6.1: React Hooks Lifecycle, Actions, and Client-Side Routing</em></p>
+<h2>6.2 Effects, Cleanup, and React 19.3 View Transitions</h2>
+<p><code>useEffect</code> synchronizes a component with an external system (network subscriptions, DOM observers, WebSockets, or timers). Always list every reactive value read inside the effect in its dependency array, and return a cleanup function (such as calling <code>controller.abort()</code>) to prevent memory leaks and stale responses.</p>
+<p>In React 19.3, the stable <code>&lt;ViewTransition&gt;</code> component integrates with the browser&#x27;s View Transition API to animate elements entering, exiting, or shifting layout whenever an update runs inside <code>startTransition</code>, <code>&lt;Suspense&gt;</code>, or <code>useDeferredValue</code>.</p>
+<h2>6.3 Client-Side Routing and CSS Modules</h2>
+<p>Single-Page Applications (SPAs) use <strong>React Router</strong> (<code>&lt;BrowserRouter&gt;</code>, <code>&lt;Routes&gt;</code>, <code>&lt;Route&gt;</code>, <code>&lt;Link&gt;</code>, <code>useParams</code>, <code>useNavigate</code>) to synchronize URL paths with rendered views without full browser reloads. Remember that production web servers (such as Nginx in Chapter 14) must rewrite unknown SPA paths to <code>index.html</code> via <code>try_files $uri /index.html;</code> so direct deep-link reloads do not return <code>404</code>.</p>
+<p>To prevent global CSS class collisions across large applications, <strong>CSS Modules</strong> (<code>Navbar.module.css</code>) automatically scope class names with build-time hashes (<code>import styles from &quot;./Navbar.module.css&quot;</code>).</p>
+<h2>6.4 Data Fetching Patterns and Race-Condition Prevention</h2>
+<p>A classic React bug occurs when a user types <code>&quot;react&quot;</code> then <code>&quot;hapi&quot;</code> quickly, and the slower <code>&quot;react&quot;</code> response resolves <em>after</em> <code>&quot;hapi&quot;</code>, overwriting the screen with stale results. Always tie <code>useEffect</code> fetches to an <code>AbortController</code> and handle loading, error, and empty states explicitly:</p>
+<pre><code class="lang-jsx">import { useEffect, useState } from &quot;react&quot;;
+
+export function ProductList({ category }) {
+  const [items, setItems] = useState([]);
+  const [status, setStatus] = useState(&quot;loading&quot;);
+  const [error, setError] = useState(&quot;&quot;);
+
+  useEffect(() =&gt; {
+    const controller = new AbortController();
+    setStatus(&quot;loading&quot;);
+    setError(&quot;&quot;);
+
+    fetch(`/api/v1/products?category=${encodeURIComponent(category)}`, {
+      signal: controller.signal,
+    })
+      .then((res) =&gt; {
+        if (!res.ok) throw new Error(`HTTP ${res.status}`);
+        return res.json();
+      })
+      .then((body) =&gt; {
+        setItems(body.data);
+        setStatus(&quot;ready&quot;);
+      })
+      .catch((err) =&gt; {
+        if (err.name !== &quot;AbortError&quot;) {
+          setError(err.message);
+          setStatus(&quot;error&quot;);
+        }
+      });
+
+    return () =&gt; controller.abort();
+  }, [category]);
+
+  if (status === &quot;loading&quot;) return &lt;p role=&quot;status&quot;&gt;Loading catalog...&lt;/p&gt;;
+  if (status === &quot;error&quot;) return &lt;p role=&quot;alert&quot;&gt;Error: {error}&lt;/p&gt;;
+  return (
+    &lt;ul&gt;
+      {items.map((p) =&gt; (
+        &lt;li key={p.id}&gt;{p.name} — ${(p.priceCents / 100).toFixed(2)}&lt;/li&gt;
+      ))}
+    &lt;/ul&gt;
+  );
+}</code></pre>
+<h2>6.5 Optimistic Updates with <code>useOptimistic</code></h2>
+<p>For high-responsiveness interactions such as toggling a bookmark or adding a comment, React 19&#x27;s <code>useOptimistic</code> displays the expected next state immediately while the <code>POST</code>/<code>PATCH</code> Action completes in the background, automatically rolling back if the server rejects the request.</p>
+<h2>6.6 Dynamic Route Parameters, Nested Layouts, and CSS Modules</h2>
+<p>Multi-page React apps share persistent chrome (<code>Navbar</code>, <code>Sidebar</code>, <code>Footer</code>) using React Router&#x27;s <code>&lt;Outlet /&gt;</code> layout route while reading URL parameters via <code>useParams()</code>:</p>
+<pre><code class="lang-jsx">import { BrowserRouter, Routes, Route, Link, Outlet, useParams } from &quot;react-router-dom&quot;;
+import styles from &quot;./Layout.module.css&quot;;
+
+function AppLayout() {
+  return (
+    &lt;div className={styles.shell}&gt;
+      &lt;nav className={styles.nav} aria-label=&quot;Primary&quot;&gt;
+        &lt;Link to=&quot;/&quot;&gt;Catalog&lt;/Link&gt;
+        &lt;Link to=&quot;/feedback&quot;&gt;Feedback&lt;/Link&gt;
+      &lt;/nav&gt;
+      &lt;main className={styles.content}&gt;
+        &lt;Outlet /&gt;
+      &lt;/main&gt;
+    &lt;/div&gt;
+  );
+}
+
+function ItemDetail() {
+  const { id } = useParams();
+  return &lt;h2&gt;Product Detail #{id}&lt;/h2&gt;;
+}
+
+export function App() {
+  return (
+    &lt;BrowserRouter&gt;
+      &lt;Routes&gt;
+        &lt;Route element={&lt;AppLayout /&gt;}&gt;
+          &lt;Route index element={&lt;h2&gt;All Products&lt;/h2&gt;} /&gt;
+          &lt;Route path=&quot;items/:id&quot; element={&lt;ItemDetail /&gt;} /&gt;
+          &lt;Route path=&quot;*&quot; element={&lt;p&gt;Page not found.&lt;/p&gt;} /&gt;
+        &lt;/Route&gt;
+      &lt;/Routes&gt;
+    &lt;/BrowserRouter&gt;
+  );
+}</code></pre>
+<p><figure class="diagram"><img src="diagrams/charts/fig-06-02-react-router-outlet-actionstate-flow.svg" alt="Figure 6.2: React Router Nested Layouts &amp; React 19 Action Lifecycle" loading="lazy"/></figure></p>
+<p><em>Figure 6.2: React Router Nested Layouts &amp; React 19 Action Lifecycle</em></p>
+<p>Figure 6.2 pairs client-side routing architecture with React 19&#x27;s modern form Action lifecycle. Using a shared <code>&lt;AppLayout&gt;</code> route with <code>&lt;Outlet /&gt;</code> keeps navigation chrome mounted across page transitions while <code>useParams()</code> extracts dynamic route IDs. On the right, <code>useActionState</code> and <code>useOptimistic</code> automate pending flags, optimistic updates, and error rollbacks without manual boolean boilerplate.</p>
+<h2>Review Questions</h2>
+<ol>
+<li>Why must React state arrays and objects be updated immutably instead of using <code>Array.prototype.push()</code> directly?</li>
+<li>What happens if a <code>useEffect</code> hook fetches data without returning an <code>AbortController</code> cleanup function?</li>
+<li>How does <code>useActionState</code> in React 19 reduce boilerplate compared to manual <code>useState</code> loading/error flags?</li>
+<li>Why does a React Router SPA require server-side fallback routing (<code>try_files $uri /index.html</code>) in production?</li>
+<li>How do CSS Modules prevent accidental style overrides between unrelated components?</li>
+</ol>
+<div style="display:flex;justify-content:space-between;margin-top:2.5rem;padding-top:1rem;border-top:1px solid var(--border);"><a href="05-react-fundamentals-vite-components.html">&larr; Ch 5: React 19 &amp; Vite 8</a><a href="07-advanced-react-ux-accessibility.html">Ch 7: Context, Hooks &amp; WCAG 2.2 &rarr;</a></div>
+    <footer class="site-footer">Copyright &copy; 2026 Yau Ka Cheung. All rights reserved.</footer>
+  </main>
+  <script src="assets/search.js"></script>
+</body>
+</html>

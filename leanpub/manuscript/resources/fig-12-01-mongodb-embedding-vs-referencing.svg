@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 520" width="960" height="520" role="img" aria-label="Figure 12.1: MongoDB 8/9 Document Modeling: Embedding vs. Referencing">
+  <defs>
+    <linearGradient id="bgGrad" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#0f172a"/>
+      <stop offset="100%" stop-color="#1e293b"/>
+    </linearGradient>
+    <marker id="arrowCyan" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 1 L 10 5 L 0 9 z" fill="#38bdf8"/></marker>
+    <marker id="arrowAmber" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 1 L 10 5 L 0 9 z" fill="#f59e0b"/></marker>
+    <marker id="arrowGreen" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 1 L 10 5 L 0 9 z" fill="#34d399"/></marker>
+    <marker id="arrowPurple" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 1 L 10 5 L 0 9 z" fill="#a78bfa"/></marker>
+  </defs>
+  <rect width="960" height="520" rx="12" fill="url(#bgGrad)"/>
+  <text x="36" y="42" fill="#f8fafc" font-family="system-ui, -apple-system, sans-serif" font-size="22" font-weight="700">Figure 12.1: MongoDB 8/9 Document Modeling: Embedding vs. Referencing</text>
+  <text x="36" y="66" fill="#94a3b8" font-family="system-ui, -apple-system, sans-serif" font-size="13">Choosing denormalized subdocuments vs. ObjectId references with Mongoose 9 .populate()</text>
+  <line x1="36" y1="80" x2="924" y2="80" stroke="#334155" stroke-width="1"/>
+  <rect x="40" y="105" width="420" height="240" rx="10" fill="#1e293b" stroke="#34d399" stroke-width="2"/>
+  <text x="54" y="131" fill="#e2e8f0" font-family="system-ui, -apple-system, sans-serif" font-size="14" font-weight="700">Embedded Subdocuments (1:Few)</text>
+  <text x="54" y="153" fill="#cbd5e1" font-family="ui-monospace, Menlo, monospace" font-size="12">{</text>
+  <text x="54" y="173" fill="#cbd5e1" font-family="ui-monospace, Menlo, monospace" font-size="12">  _id: ObjectId('67a...'),</text>
+  <text x="54" y="193" fill="#cbd5e1" font-family="ui-monospace, Menlo, monospace" font-size="12">  name: 'Ada Lovelace',</text>
+  <text x="54" y="213" fill="#cbd5e1" font-family="ui-monospace, Menlo, monospace" font-size="12">  addresses: [</text>
+  <text x="54" y="233" fill="#cbd5e1" font-family="ui-monospace, Menlo, monospace" font-size="12">    { city: 'Commerce', state: 'TX' }</text>
+  <text x="54" y="253" fill="#cbd5e1" font-family="ui-monospace, Menlo, monospace" font-size="12">  ]</text>
+  <text x="54" y="273" fill="#cbd5e1" font-family="ui-monospace, Menlo, monospace" font-size="12">}</text>
+  <text x="54" y="293" fill="#cbd5e1" font-family="ui-monospace, Menlo, monospace" font-size="12">Fast single-read locality; atomic doc updates</text>
+  <rect x="500" y="105" width="420" height="240" rx="10" fill="#1e293b" stroke="#38bdf8" stroke-width="2"/>
+  <text x="514" y="131" fill="#e2e8f0" font-family="system-ui, -apple-system, sans-serif" font-size="14" font-weight="700">Referenced Documents (1:Many / M:N)</text>
+  <text x="514" y="153" fill="#cbd5e1" font-family="ui-monospace, Menlo, monospace" font-size="12">Order Document:</text>
+  <text x="514" y="173" fill="#cbd5e1" font-family="ui-monospace, Menlo, monospace" font-size="12">{</text>
+  <text x="514" y="193" fill="#cbd5e1" font-family="ui-monospace, Menlo, monospace" font-size="12">  _id: ObjectId('67b...'),</text>
+  <text x="514" y="213" fill="#cbd5e1" font-family="ui-monospace, Menlo, monospace" font-size="12">  userId: ObjectId('67a...'), // ref: 'User'</text>
+  <text x="514" y="233" fill="#cbd5e1" font-family="ui-monospace, Menlo, monospace" font-size="12">  items: [{ productId: ObjectId('67c...') }]</text>
+  <text x="514" y="253" fill="#cbd5e1" font-family="ui-monospace, Menlo, monospace" font-size="12">}</text>
+  <text x="514" y="273" fill="#cbd5e1" font-family="ui-monospace, Menlo, monospace" font-size="12">Query: Order.find().populate('userId')</text>
+  <text x="514" y="293" fill="#cbd5e1" font-family="ui-monospace, Menlo, monospace" font-size="12">Avoids 16 MB BSON limit &amp; unbounded arrays</text>
+  <rect x="40" y="370" width="880" height="115" rx="10" fill="#172033" stroke="#f59e0b" stroke-width="2"/>
+  <text x="54" y="396" fill="#e2e8f0" font-family="system-ui, -apple-system, sans-serif" font-size="14" font-weight="700">Mongoose 9 Security &amp; Performance Essentials</text>
+  <text x="54" y="418" fill="#cbd5e1" font-family="ui-monospace, Menlo, monospace" font-size="12">Create compound indexes on frequent filter + sort fields | Use lean() for read-only JSON responses</text>
+  <text x="54" y="438" fill="#cbd5e1" font-family="ui-monospace, Menlo, monospace" font-size="12">Enable sanitizeFilter to strip untrusted operator keys from incoming query filters</text>
+</svg>

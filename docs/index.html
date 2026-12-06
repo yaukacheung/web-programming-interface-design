@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Overview — Web Programming and Interface Design</title>
+  <link rel="stylesheet" href="assets/style.css"/>
+</head>
+<body data-prefix="">
+
+    <nav class="sidebar" aria-label="Book Navigation">
+      <div class="brand"><a href="index.html">Web Programming &amp; Interface Design</a></div>
+      <input type="search" id="search-box" placeholder="Search chapters &amp; labs..." aria-label="Search site"/>
+      <div id="search-results" class="search-results"></div>
+      <h3>Front Matter</h3>
+      <ul>
+        <li><a href="index.html">Overview</a></li>
+        <li><a href="preface.html">Preface</a></li>
+        <li><a href="syllabus-mapping.html">16-Week Syllabus Mapping</a></li>
+        <li><a href="playground.html">Interactive Demo Playground</a></li>
+      </ul>
+      <h3>Chapters</h3>
+      <ul>
+      <li><a href="01-web-architecture-and-semantic-html5.html">Ch 1: Web Architecture &amp; HTML5</a></li>
+      <li><a href="02-modern-css3-responsive-design.html">Ch 2: Modern CSS3 &amp; Responsive UI</a></li>
+      <li><a href="03-javascript-es6-dom-client-storage.html">Ch 3: ES2025+ JS, DOM &amp; Storage</a></li>
+      <li><a href="04-asynchronous-js-json-fetch.html">Ch 4: Async JS, JSON &amp; Fetch</a></li>
+      <li><a href="05-react-fundamentals-vite-components.html">Ch 5: React 19 &amp; Vite 8</a></li>
+      <li><a href="06-react-hooks-routing-styling.html">Ch 6: Hooks, Actions &amp; Router</a></li>
+      <li><a href="07-advanced-react-ux-accessibility.html">Ch 7: Context, Hooks &amp; WCAG 2.2</a></li>
+      <li><a href="08-nodejs-runtime-modules-http.html">Ch 8: Node.js 26 LTS &amp; HTTP</a></li>
+      <li><a href="09-restful-apis-expressjs-and-hapijs.html">Ch 9: Express 5 &amp; Hapi 21 APIs</a></li>
+      <li><a href="10-api-validation-security-cors.html">Ch 10: Joi, Auth, Security &amp; CORS</a></li>
+      <li><a href="11-relational-databases-mysql-mariadb.html">Ch 11: MySQL 8.4 &amp; MariaDB</a></li>
+      <li><a href="12-nosql-databases-mongodb-mongoose.html">Ch 12: MongoDB 8/9 &amp; Mongoose 9</a></li>
+      <li><a href="13-fullstack-integration-testing-typescript.html">Ch 13: Full-Stack, Testing &amp; TS</a></li>
+      <li><a href="14-production-hosting-lemp-nginx-cloud.html">Ch 14: LEMP, Nginx &amp; Cloud Hosting</a></li>
+      </ul>
+      <h3>Hands-On Lab Manual</h3>
+      <ul>
+      <li><a href="labs/week-01-lab.html">Week 1 Lab</a></li>
+      <li><a href="labs/week-02-lab.html">Week 2 Lab</a></li>
+      <li><a href="labs/week-03-lab.html">Week 3 Lab</a></li>
+      <li><a href="labs/week-04-lab.html">Week 4 Lab</a></li>
+      <li><a href="labs/week-05-lab.html">Week 5 Lab</a></li>
+      <li><a href="labs/week-06-lab.html">Week 6 Lab</a></li>
+      <li><a href="labs/week-07-lab.html">Week 7 Lab</a></li>
+      <li><a href="labs/week-09-lab.html">Week 9 Lab</a></li>
+      <li><a href="labs/week-10-lab.html">Week 10 Lab</a></li>
+      <li><a href="labs/week-11-lab.html">Week 11 Lab</a></li>
+      <li><a href="labs/week-12-lab.html">Week 12 Lab</a></li>
+      <li><a href="labs/week-13-lab.html">Week 13 Lab</a></li>
+      <li><a href="labs/week-14-lab.html">Week 14 Lab</a></li>
+      <li><a href="labs/week-15-lab.html">Week 15 Lab</a></li>
+      </ul>
+      <h3>Reference</h3>
+      <ul>
+        <li><a href="diagrams-index.html">Diagrams &amp; Figures</a></li>
+        <li><a href="appendix-a.html">Appendix A: Toolchain &amp; LEMP</a></li>
+        <li><a href="glossary.html">Glossary</a></li>
+        <li><a href="references.html">References</a></li>
+      </ul>
+    </nav>
+  <main>
+<h1>Web Programming and Interface Design</h1>
+<p><strong>Full-Stack Architecture with React, Express, Hapi, MySQL, MongoDB, and LEMP</strong></p>
+<p><strong>Author:</strong> Yau Ka Cheung</p>
+<p><strong>Copyright:</strong> Copyright © 2026 Yau Ka Cheung. All rights reserved.</p>
+<p>This repository is the single-source publishing workspace for <em>Web Programming and Interface Design</em>, powering three synchronized editions:</p>
+<ol>
+<li><strong>Online Course Edition (<code>docs/</code>):</strong> Prebuilt GitHub Pages HTML site with client-side search, 14 canonical chapters, original vector SVG diagrams, 16-week syllabus mapping, and 14 weekly hands-on lab guides with companion slide decks.</li>
+<li><strong>Standalone Leanpub &amp; Print Edition (<code>leanpub/</code>):</strong> Commercial practitioner edition (EPUB 3.0, single-file Print HTML for PDF export, Markua <code>manuscript/</code>, and JPEG cover) with all course, semester, and syllabus dependencies stripped at build time.</li>
+<li><strong>16-Week Course Portal (<code>student/</code> &amp; <code>instructor/</code>):</strong> Solution-free student repository (<code>student/</code>) paired with private instructor solutions, grading rubrics, and LMS CSV exam banks (<code>instructor/</code>, excluded via <code>.gitignore</code>).</li>
+</ol>
+<h2>Book Structure</h2>
+<div class="table-wrap"><table>
+<tr><th>Chapter</th><th>Title</th><th>Core Technologies</th></tr>
+<tr><td><a href="01-web-architecture-and-semantic-html5.html">Chapter 1</a></td><td>Web Architecture, HTTP, and Semantic HTML5</td><td>DNS, TCP/UDP, HTTP/2–3, HTML5, W3C Validation</td></tr>
+<tr><td><a href="02-modern-css3-responsive-design.html">Chapter 2</a></td><td>Modern CSS3, Layout Systems, and Responsive Interface Design</td><td>Cascade, Box Model, Flexbox, Grid, Container Queries, WCAG 2.2</td></tr>
+<tr><td><a href="03-javascript-es6-dom-client-storage.html">Chapter 3</a></td><td>Modern JavaScript (ES2025+), DOM Manipulation, and Client Storage</td><td>ES2025+, Event Delegation, Safe DOM, Web Storage</td></tr>
+<tr><td><a href="04-asynchronous-js-json-fetch.html">Chapter 4</a></td><td>Asynchronous JavaScript, JSON, AJAX, and the Fetch API</td><td>Event Loop, Promises, <code>async</code>/<code>await</code>, Fetch, CORS</td></tr>
+<tr><td><a href="05-react-fundamentals-vite-components.html">Chapter 5</a></td><td>React 19 Fundamentals: Vite, JSX, Components, and Props</td><td>React 19.3, Vite 8, JSX, Components, Props, Keys</td></tr>
+<tr><td><a href="06-react-hooks-routing-styling.html">Chapter 6</a></td><td>React Hooks, Lifecycle, Routing, and Modular Styling</td><td><code>useState</code>, <code>useEffect</code>, Actions, <code>&lt;ViewTransition&gt;</code>, React Router, CSS Modules</td></tr>
+<tr><td><a href="07-advanced-react-ux-accessibility.html">Chapter 7</a></td><td>Advanced React Patterns, State Architecture, and Interface Accessibility</td><td>Context, <code>useReducer</code>, Custom Hooks, WCAG 2.2, Core Web Vitals</td></tr>
+<tr><td><a href="08-nodejs-runtime-modules-http.html">Chapter 8</a></td><td>Node.js 26 LTS Runtime, Modules, Asynchronous I/O, and HTTP</td><td>V8, libuv, ESM, <code>node:fs/promises</code>, <code>node:http</code>, <code>Temporal</code></td></tr>
+<tr><td><a href="09-restful-apis-expressjs-and-hapijs.html">Chapter 9</a></td><td>RESTful API Architecture with Express.js 5 and Hapi.js 21</td><td>REST, Express.js 5, Hapi.js 21, Lifecycle &amp; Routing</td></tr>
+<tr><td><a href="10-api-validation-security-cors.html">Chapter 10</a></td><td>API Validation, Authentication, Security Hardening, and CORS</td><td>Joi, <code>@hapi/boom</code>, Argon2id/bcrypt, JWT, CORS, Helmet</td></tr>
+<tr><td><a href="11-relational-databases-mysql-mariadb.html">Chapter 11</a></td><td>Relational Databases: Entity-Relationship Modeling, MySQL 8.4, and MariaDB</td><td>ER Modeling, 3NF, MySQL 8.4, MariaDB 11.8, <code>mysql2/promise</code>, ACID</td></tr>
+<tr><td><a href="12-nosql-databases-mongodb-mongoose.html">Chapter 12</a></td><td>NoSQL Document Databases: MongoDB 8/9 and Mongoose 9</td><td>BSON, Embedding vs Referencing, Mongoose 9, <code>sanitizeFilter</code></td></tr>
+<tr><td><a href="13-fullstack-integration-testing-typescript.html">Chapter 13</a></td><td>Full-Stack React Integration, Automated Testing, and TypeScript</td><td>Vite Proxy, TypeScript DTOs, <code>server.inject()</code>, Supertest, Vitest</td></tr>
+<tr><td><a href="14-production-hosting-lemp-nginx-cloud.html">Chapter 14</a></td><td>Production Server Hosting: LEMP Stack, Nginx Reverse Proxy, PHP-FPM, and Cloud Deployment</td><td>Ubuntu 24.04/26.04 LTS, Nginx, MySQL/MariaDB/MongoDB, PHP-FPM, PM2, Certbot, AWS EC2</td></tr>
+</table></div>
+<h2>Repository Guides &amp; Interactive Demo</h2>
+<ul>
+<li><a href="preface.html">Preface</a></li>
+<li><a href="syllabus-mapping.html">16-Week Syllabus Mapping</a></li>
+<li><a href="diagrams-index.html">Diagrams and Figures Index</a></li>
+<li><a href="appendix-a.html">Appendix A: Developer Toolchain and LEMP Reference</a></li>
+<li><a href="glossary.html">Glossary</a></li>
+<li><a href="references.html">References</a></li>
+</ul>
+<p>The repository also includes a 5-tab <strong>Interactive Demo Playground</strong> (<code>demo-project/</code>, compiled into <code>docs/playground.html</code>) for experimenting live with React 19 component props, CSS Grid/Flexbox/selectors/animations, ES2025+ JavaScript, Node.js core modules, and Express 5 / Hapi 21 + MySQL / MongoDB API requests.</p>
+<p>Build scripts live in <code>scripts/</code>, standalone Leanpub and Print artifacts in <code>leanpub/</code>, public student course packages in <code>student/</code>, and private instructor keys in <code>instructor/</code>.</p>
+    <footer class="site-footer">Copyright &copy; 2026 Yau Ka Cheung. All rights reserved.</footer>
+  </main>
+  <script src="assets/search.js"></script>
+</body>
+</html>

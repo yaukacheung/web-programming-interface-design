@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 520" width="960" height="520" role="img" aria-label="Figure 7.2: Code Splitting, Error Boundaries, and Core Web Vitals">
+  <defs>
+    <linearGradient id="bgGrad" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#0b132b"/>
+      <stop offset="100%" stop-color="#1e293b"/>
+    </linearGradient>
+    <marker id="arrowCyan" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 1 L 10 5 L 0 9 z" fill="#38bdf8"/></marker>
+    <marker id="arrowAmber" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 1 L 10 5 L 0 9 z" fill="#f59e0b"/></marker>
+    <marker id="arrowGreen" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 1 L 10 5 L 0 9 z" fill="#34d399"/></marker>
+    <marker id="arrowPurple" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 1 L 10 5 L 0 9 z" fill="#a78bfa"/></marker>
+  </defs>
+  <rect width="960" height="520" rx="12" fill="url(#bgGrad)"/>
+  <text x="36" y="42" fill="#f8fafc" font-family="system-ui, -apple-system, sans-serif" font-size="21" font-weight="700">Figure 7.2: Code Splitting, Error Boundaries, and Core Web Vitals</text>
+  <text x="36" y="66" fill="#94a3b8" font-family="system-ui, -apple-system, sans-serif" font-size="13">Isolating runtime faults, lazy-loading secondary routes, and meeting WCAG 2.2 + Web Vitals targets</text>
+  <line x1="36" y1="80" x2="924" y2="80" stroke="#334155" stroke-width="1"/>
+  <rect x="40" y="105" width="275" height="215" rx="10" fill="#1e293b" stroke="#38bdf8" stroke-width="2"/>
+  <text x="54" y="131" fill="#e2e8f0" font-family="system-ui, -apple-system, sans-serif" font-size="14" font-weight="700">1. Route Code Splitting</text>
+  <text x="54" y="153" fill="#cbd5e1" font-family="ui-monospace, Menlo, monospace" font-size="12">Initial Bundle: Core UI</text>
+  <text x="54" y="173" fill="#cbd5e1" font-family="ui-monospace, Menlo, monospace" font-size="12">React.lazy(() =&gt; import</text>
+  <text x="54" y="193" fill="#cbd5e1" font-family="ui-monospace, Menlo, monospace" font-size="12">  ('./Analytics'))</text>
+  <text x="54" y="213" fill="#cbd5e1" font-family="ui-monospace, Menlo, monospace" font-size="12">&lt;Suspense fallback={...}&gt;</text>
+  <text x="54" y="233" fill="#cbd5e1" font-family="ui-monospace, Menlo, monospace" font-size="12">Downloads chunk only</text>
+  <text x="54" y="253" fill="#cbd5e1" font-family="ui-monospace, Menlo, monospace" font-size="12">when user navigates</text>
+  <rect x="345" y="105" width="275" height="215" rx="10" fill="#1e293b" stroke="#f59e0b" stroke-width="2"/>
+  <text x="359" y="131" fill="#e2e8f0" font-family="system-ui, -apple-system, sans-serif" font-size="14" font-weight="700">2. Error Boundaries</text>
+  <text x="359" y="153" fill="#cbd5e1" font-family="ui-monospace, Menlo, monospace" font-size="12">Wraps route / widget</text>
+  <text x="359" y="173" fill="#cbd5e1" font-family="ui-monospace, Menlo, monospace" font-size="12">Catches render throw</text>
+  <text x="359" y="193" fill="#cbd5e1" font-family="ui-monospace, Menlo, monospace" font-size="12">Displays safe fallback</text>
+  <text x="359" y="213" fill="#cbd5e1" font-family="ui-monospace, Menlo, monospace" font-size="12">Prevents white-screen</text>
+  <text x="359" y="233" fill="#cbd5e1" font-family="ui-monospace, Menlo, monospace" font-size="12">crash of entire app</text>
+  <text x="359" y="253" fill="#cbd5e1" font-family="ui-monospace, Menlo, monospace" font-size="12">Logs error telemetry</text>
+  <rect x="650" y="105" width="270" height="215" rx="10" fill="#1e293b" stroke="#34d399" stroke-width="2"/>
+  <text x="664" y="131" fill="#e2e8f0" font-family="system-ui, -apple-system, sans-serif" font-size="14" font-weight="700">3. Core Web Vitals</text>
+  <text x="664" y="153" fill="#cbd5e1" font-family="ui-monospace, Menlo, monospace" font-size="12">LCP &lt; 2.5s (Loading)</text>
+  <text x="664" y="173" fill="#cbd5e1" font-family="ui-monospace, Menlo, monospace" font-size="12">INP &lt; 200ms (Input)</text>
+  <text x="664" y="193" fill="#cbd5e1" font-family="ui-monospace, Menlo, monospace" font-size="12">CLS &lt; 0.1 (Stability)</text>
+  <text x="664" y="213" fill="#cbd5e1" font-family="ui-monospace, Menlo, monospace" font-size="12">Explicit img dimensions</text>
+  <text x="664" y="233" fill="#cbd5e1" font-family="ui-monospace, Menlo, monospace" font-size="12">Native &lt;dialog&gt; focus</text>
+  <text x="664" y="253" fill="#cbd5e1" font-family="ui-monospace, Menlo, monospace" font-size="12">Keyboard Tab/Escape</text>
+  <line x1="315" y1="210" x2="345" y2="210" stroke="#38bdf8" stroke-width="2.5" marker-end="url(#arrowCyan)"/>
+  <line x1="620" y1="210" x2="650" y2="210" stroke="#f59e0b" stroke-width="2.5" marker-end="url(#arrowAmber)"/>
+  <rect x="40" y="350" width="880" height="135" rx="10" fill="#172033" stroke="#a78bfa" stroke-width="2"/>
+  <text x="54" y="376" fill="#e2e8f0" font-family="system-ui, -apple-system, sans-serif" font-size="14" font-weight="700">Four-Step Interface Accessibility Audit</text>
+  <text x="54" y="398" fill="#cbd5e1" font-family="ui-monospace, Menlo, monospace" font-size="12">1. Keyboard-only traversal (Tab/Shift+Tab/Enter/Esc) | 2. Sequential H1-&gt;H2-&gt;H3 heading hierarchy</text>
+  <text x="54" y="418" fill="#cbd5e1" font-family="ui-monospace, Menlo, monospace" font-size="12">3. 200% zoom &amp; WCAG 2.2 AA contrast (&gt;= 4.5:1)      | 4. Lighthouse + axe automated baseline checks</text>
+</svg>

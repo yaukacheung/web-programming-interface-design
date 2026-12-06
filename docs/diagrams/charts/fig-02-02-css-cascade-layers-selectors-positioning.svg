@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 520" width="960" height="520" role="img" aria-label="Figure 2.2: CSS Cascade Layers, Specificity, and Positioning Contexts">
+  <defs>
+    <linearGradient id="bgGrad" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#0b132b"/>
+      <stop offset="100%" stop-color="#1e293b"/>
+    </linearGradient>
+    <marker id="arrowCyan" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 1 L 10 5 L 0 9 z" fill="#38bdf8"/></marker>
+    <marker id="arrowAmber" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 1 L 10 5 L 0 9 z" fill="#f59e0b"/></marker>
+    <marker id="arrowGreen" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 1 L 10 5 L 0 9 z" fill="#34d399"/></marker>
+    <marker id="arrowPurple" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 1 L 10 5 L 0 9 z" fill="#a78bfa"/></marker>
+  </defs>
+  <rect width="960" height="520" rx="12" fill="url(#bgGrad)"/>
+  <text x="36" y="42" fill="#f8fafc" font-family="system-ui, -apple-system, sans-serif" font-size="21" font-weight="700">Figure 2.2: CSS Cascade Layers, Specificity, and Positioning Contexts</text>
+  <text x="36" y="66" fill="#94a3b8" font-family="system-ui, -apple-system, sans-serif" font-size="13">Deterministic rule resolution from @layer priority through specificity tuples and stacking contexts</text>
+  <line x1="36" y1="80" x2="924" y2="80" stroke="#334155" stroke-width="1"/>
+  <rect x="40" y="105" width="275" height="220" rx="10" fill="#1e293b" stroke="#38bdf8" stroke-width="2"/>
+  <text x="54" y="131" fill="#e2e8f0" font-family="system-ui, -apple-system, sans-serif" font-size="14" font-weight="700">1. @layer Priority Order</text>
+  <text x="54" y="153" fill="#cbd5e1" font-family="ui-monospace, Menlo, monospace" font-size="12">@layer reset (lowest)</text>
+  <text x="54" y="173" fill="#cbd5e1" font-family="ui-monospace, Menlo, monospace" font-size="12">@layer tokens</text>
+  <text x="54" y="193" fill="#cbd5e1" font-family="ui-monospace, Menlo, monospace" font-size="12">@layer layout</text>
+  <text x="54" y="213" fill="#cbd5e1" font-family="ui-monospace, Menlo, monospace" font-size="12">@layer components</text>
+  <text x="54" y="233" fill="#cbd5e1" font-family="ui-monospace, Menlo, monospace" font-size="12">@layer utilities (highest)</text>
+  <text x="54" y="253" fill="#cbd5e1" font-family="ui-monospace, Menlo, monospace" font-size="12">Unlayered author CSS</text>
+  <text x="54" y="273" fill="#cbd5e1" font-family="ui-monospace, Menlo, monospace" font-size="12">wins over layered CSS</text>
+  <rect x="345" y="105" width="275" height="220" rx="10" fill="#1e293b" stroke="#34d399" stroke-width="2"/>
+  <text x="359" y="131" fill="#e2e8f0" font-family="system-ui, -apple-system, sans-serif" font-size="14" font-weight="700">2. Specificity Tuple</text>
+  <text x="359" y="153" fill="#cbd5e1" font-family="ui-monospace, Menlo, monospace" font-size="12">(ID, Class/Attr, Element)</text>
+  <text x="359" y="173" fill="#cbd5e1" font-family="ui-monospace, Menlo, monospace" font-size="12">#nav .link  -&gt; (1,1,0)</text>
+  <text x="359" y="193" fill="#cbd5e1" font-family="ui-monospace, Menlo, monospace" font-size="12">.card:has(.hot) -&gt; (0,2,0)</text>
+  <text x="359" y="213" fill="#cbd5e1" font-family="ui-monospace, Menlo, monospace" font-size="12">nav &gt; a:hover -&gt; (0,1,2)</text>
+  <text x="359" y="233" fill="#cbd5e1" font-family="ui-monospace, Menlo, monospace" font-size="12">Tie-breaker: Last rule</text>
+  <text x="359" y="253" fill="#cbd5e1" font-family="ui-monospace, Menlo, monospace" font-size="12">in source order wins</text>
+  <rect x="650" y="105" width="270" height="220" rx="10" fill="#1e293b" stroke="#f59e0b" stroke-width="2"/>
+  <text x="664" y="131" fill="#e2e8f0" font-family="system-ui, -apple-system, sans-serif" font-size="14" font-weight="700">3. Positioning &amp; Motion</text>
+  <text x="664" y="153" fill="#cbd5e1" font-family="ui-monospace, Menlo, monospace" font-size="12">relative: anchor parent</text>
+  <text x="664" y="173" fill="#cbd5e1" font-family="ui-monospace, Menlo, monospace" font-size="12">absolute: pinned badge</text>
+  <text x="664" y="193" fill="#cbd5e1" font-family="ui-monospace, Menlo, monospace" font-size="12">sticky: pinned header</text>
+  <text x="664" y="213" fill="#cbd5e1" font-family="ui-monospace, Menlo, monospace" font-size="12">fixed: viewport bar</text>
+  <text x="664" y="233" fill="#cbd5e1" font-family="ui-monospace, Menlo, monospace" font-size="12">z-index stacking context</text>
+  <text x="664" y="253" fill="#cbd5e1" font-family="ui-monospace, Menlo, monospace" font-size="12">prefers-reduced-motion</text>
+  <line x1="315" y1="210" x2="345" y2="210" stroke="#38bdf8" stroke-width="2.5" marker-end="url(#arrowCyan)"/>
+  <line x1="620" y1="210" x2="650" y2="210" stroke="#34d399" stroke-width="2.5" marker-end="url(#arrowGreen)"/>
+  <rect x="40" y="355" width="880" height="130" rx="10" fill="#172033" stroke="#a78bfa" stroke-width="2"/>
+  <text x="54" y="381" fill="#e2e8f0" font-family="system-ui, -apple-system, sans-serif" font-size="14" font-weight="700">Why Cascade Layers Eliminate !important Wars</text>
+  <text x="54" y="403" fill="#cbd5e1" font-family="ui-monospace, Menlo, monospace" font-size="12">Declaring @layer order once at the top of a stylesheet guarantees utility classes override component</text>
+  <text x="54" y="423" fill="#cbd5e1" font-family="ui-monospace, Menlo, monospace" font-size="12">styles cleanly without inflating selector specificity or scattering fragile !important overrides.</text>
+</svg>

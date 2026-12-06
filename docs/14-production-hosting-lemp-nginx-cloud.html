@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Ch 14: LEMP, Nginx &amp; Cloud Hosting — Web Programming and Interface Design</title>
+  <link rel="stylesheet" href="assets/style.css"/>
+</head>
+<body data-prefix="">
+
+    <nav class="sidebar" aria-label="Book Navigation">
+      <div class="brand"><a href="index.html">Web Programming &amp; Interface Design</a></div>
+      <input type="search" id="search-box" placeholder="Search chapters &amp; labs..." aria-label="Search site"/>
+      <div id="search-results" class="search-results"></div>
+      <h3>Front Matter</h3>
+      <ul>
+        <li><a href="index.html">Overview</a></li>
+        <li><a href="preface.html">Preface</a></li>
+        <li><a href="syllabus-mapping.html">16-Week Syllabus Mapping</a></li>
+        <li><a href="playground.html">Interactive Demo Playground</a></li>
+      </ul>
+      <h3>Chapters</h3>
+      <ul>
+      <li><a href="01-web-architecture-and-semantic-html5.html">Ch 1: Web Architecture &amp; HTML5</a></li>
+      <li><a href="02-modern-css3-responsive-design.html">Ch 2: Modern CSS3 &amp; Responsive UI</a></li>
+      <li><a href="03-javascript-es6-dom-client-storage.html">Ch 3: ES2025+ JS, DOM &amp; Storage</a></li>
+      <li><a href="04-asynchronous-js-json-fetch.html">Ch 4: Async JS, JSON &amp; Fetch</a></li>
+      <li><a href="05-react-fundamentals-vite-components.html">Ch 5: React 19 &amp; Vite 8</a></li>
+      <li><a href="06-react-hooks-routing-styling.html">Ch 6: Hooks, Actions &amp; Router</a></li>
+      <li><a href="07-advanced-react-ux-accessibility.html">Ch 7: Context, Hooks &amp; WCAG 2.2</a></li>
+      <li><a href="08-nodejs-runtime-modules-http.html">Ch 8: Node.js 26 LTS &amp; HTTP</a></li>
+      <li><a href="09-restful-apis-expressjs-and-hapijs.html">Ch 9: Express 5 &amp; Hapi 21 APIs</a></li>
+      <li><a href="10-api-validation-security-cors.html">Ch 10: Joi, Auth, Security &amp; CORS</a></li>
+      <li><a href="11-relational-databases-mysql-mariadb.html">Ch 11: MySQL 8.4 &amp; MariaDB</a></li>
+      <li><a href="12-nosql-databases-mongodb-mongoose.html">Ch 12: MongoDB 8/9 &amp; Mongoose 9</a></li>
+      <li><a href="13-fullstack-integration-testing-typescript.html">Ch 13: Full-Stack, Testing &amp; TS</a></li>
+      <li><a href="14-production-hosting-lemp-nginx-cloud.html">Ch 14: LEMP, Nginx &amp; Cloud Hosting</a></li>
+      </ul>
+      <h3>Hands-On Lab Manual</h3>
+      <ul>
+      <li><a href="labs/week-01-lab.html">Week 1 Lab</a></li>
+      <li><a href="labs/week-02-lab.html">Week 2 Lab</a></li>
+      <li><a href="labs/week-03-lab.html">Week 3 Lab</a></li>
+      <li><a href="labs/week-04-lab.html">Week 4 Lab</a></li>
+      <li><a href="labs/week-05-lab.html">Week 5 Lab</a></li>
+      <li><a href="labs/week-06-lab.html">Week 6 Lab</a></li>
+      <li><a href="labs/week-07-lab.html">Week 7 Lab</a></li>
+      <li><a href="labs/week-09-lab.html">Week 9 Lab</a></li>
+      <li><a href="labs/week-10-lab.html">Week 10 Lab</a></li>
+      <li><a href="labs/week-11-lab.html">Week 11 Lab</a></li>
+      <li><a href="labs/week-12-lab.html">Week 12 Lab</a></li>
+      <li><a href="labs/week-13-lab.html">Week 13 Lab</a></li>
+      <li><a href="labs/week-14-lab.html">Week 14 Lab</a></li>
+      <li><a href="labs/week-15-lab.html">Week 15 Lab</a></li>
+      </ul>
+      <h3>Reference</h3>
+      <ul>
+        <li><a href="diagrams-index.html">Diagrams &amp; Figures</a></li>
+        <li><a href="appendix-a.html">Appendix A: Toolchain &amp; LEMP</a></li>
+        <li><a href="glossary.html">Glossary</a></li>
+        <li><a href="references.html">References</a></li>
+      </ul>
+    </nav>
+  <main>
+<h1>Chapter 14: Production Server Hosting: LEMP Stack, Nginx Reverse Proxy, PHP-FPM, and Cloud Deployment</h1>
+<h2>Learning Objectives</h2>
+<ul>
+<li>Provision and harden an <strong>Ubuntu 24.04 / 26.04 LTS</strong> Linux server on <strong>AWS EC2</strong> with SSH key authentication and UFW firewall rules.</li>
+<li>Install and configure the <strong>LEMP stack</strong>: <strong>Linux</strong> (Ubuntu LTS), <strong>Nginx</strong> (&quot;Engine-X&quot;), <strong>MySQL 8.4 / MariaDB 11.8</strong> (or <strong>MongoDB 8/9</strong>), and <strong>PHP 8.4/8.5 with PHP-FPM</strong>.</li>
+<li>Deploy a production <strong>React</strong> Vite build behind <strong>Nginx</strong> with SPA fallback routing (<code>try_files $uri /index.html</code>) and reverse-proxy <code>/api/</code> traffic to <strong>Express.js 5 / Hapi.js 21</strong> managed by <strong>PM2</strong>.</li>
+<li>Automate free TLS certificates with <strong>Certbot (Let&#x27;s Encrypt)</strong> and establish logging, process supervision, and database backup routines.</li>
+</ul>
+<h2>14.1 Cloud Provisioning and Linux Server Hardening</h2>
+<p>Hosting a web application in production begins with provisioning a virtual machine (such as an <strong>AWS EC2</strong> instance running <strong>Ubuntu Server 24.04 LTS</strong> or <strong>26.04 LTS</strong>). Configure the cloud <strong>Security Group</strong> with least-privilege inbound rules:</p>
+<div class="table-wrap"><table>
+<tr><th>Port</th><th>Protocol</th><th>Source</th><th>Purpose</th></tr>
+<tr><td><code>22</code></td><td>TCP</td><td>Admin IP only</td><td>SSH key-based administration (<code>chmod 400 key.pem</code>)</td></tr>
+<tr><td><code>80</code></td><td>TCP</td><td><code>0.0.0.0/0</code></td><td>HTTP (redirected to HTTPS + Certbot ACME challenge)</td></tr>
+<tr><td><code>443</code></td><td>TCP</td><td><code>0.0.0.0/0</code></td><td>Production HTTPS (TLS 1.3)</td></tr>
+<tr><td><code>3306</code> / <code>27017</code></td><td>—</td><td><strong>Blocked publicly</strong></td><td>MySQL/MariaDB and MongoDB bound strictly to localhost</td></tr>
+</table></div>
+<p>After connecting via SSH (<code>ssh -i key.pem ubuntu@&lt;public-ip&gt;</code>), update packages and enable the host firewall:</p>
+<pre><code class="lang-bash">sudo apt update &amp;&amp; sudo apt upgrade -y
+sudo apt install -y nginx ufw gnupg curl
+sudo ufw allow OpenSSH
+sudo ufw allow &#x27;Nginx Full&#x27;
+sudo ufw enable</code></pre>
+<p><figure class="diagram"><img src="diagrams/charts/fig-14-01-lemp-nginx-reverse-proxy-architecture.svg" alt="Figure 14.1: Production LEMP + Node.js/React Hosting on Ubuntu LTS" loading="lazy"/></figure></p>
+<p><em>Figure 14.1: Production LEMP + Node.js/React Hosting on Ubuntu LTS</em></p>
+<h2>14.2 Installing the LEMP Stack (Nginx, Database, and PHP-FPM)</h2>
+<p>Unlike Apache&#x27;s traditional embedded module model, <strong>Nginx</strong> uses an asynchronous, event-driven architecture that serves static assets directly at high concurrency while delegating dynamic PHP requests over a local Unix domain socket to <strong>PHP-FPM</strong> (FastCGI Process Manager) and Node.js API requests over HTTP <code>proxy_pass</code>.</p>
+<h3>14.2.1 Databases: MySQL / MariaDB and MongoDB</h3>
+<p>Choose the relational and/or document database engines required by your application, and keep both bound to loopback:</p>
+<pre><code class="lang-bash"># Option A: Relational SQL (MariaDB 11.8 / MySQL 8.4)
+sudo apt install -y mariadb-server
+sudo mysql_secure_installation
+
+# Option B: Document NoSQL (MongoDB 8.0 Community on Ubuntu LTS)
+curl -fsSL https://www.mongodb.org/static/pgp/server-8.0.asc | \
+  sudo gpg -o /usr/share/keyrings/mongodb-server-8.0.gpg --dearmor
+echo &quot;deb [ arch=amd64,arm64 signed-by=/usr/share/keyrings/mongodb-server-8.0.gpg ] https://repo.mongodb.org/apt/ubuntu $(lsb_release -sc)/mongodb-org/8.0 multiverse&quot; | \
+  sudo tee /etc/apt/sources.list.d/mongodb-org-8.0.list
+sudo apt update &amp;&amp; sudo apt install -y mongodb-org
+sudo systemctl enable --now mongod</code></pre>
+<h3>14.2.2 PHP-FPM and Node.js 26 LTS with PM2</h3>
+<pre><code class="lang-bash"># Install PHP 8.4/8.5 with PHP-FPM and database drivers
+sudo apt install -y php-fpm php-cli php-mysql php-curl php-mbstring php-xml php-zip
+sudo systemctl status php*-fpm
+
+# Install Node.js 26 LTS and PM2 process manager
+curl -fsSL https://deb.nodesource.com/setup_26.x | sudo -E bash -
+sudo apt install -y nodejs
+sudo npm install -g pm2</code></pre>
+<h2>14.3 Unified Nginx Server Block: React SPA + Node API + PHP-FPM</h2>
+<p>Place production web roots under <code>/srv/www/example.com</code> and configure <code>/etc/nginx/sites-available/example.com</code>:</p>
+<pre><code class="lang-nginx">server {
+    listen 80;
+    server_name example.com www.example.com;
+
+    root /srv/www/example.com/client/dist;
+    index index.html index.php;
+
+    # 1. React SPA static build with client-side router fallback
+    location / {
+        try_files $uri $uri/ /index.html;
+    }
+
+    # 2. Reverse proxy to Express.js 5 / Hapi.js 21 managed by PM2
+    location /api/ {
+        proxy_pass http://localhost:4000;
+        proxy_http_version 1.1;
+        proxy_set_header Upgrade $http_upgrade;
+        proxy_set_header Connection &#x27;upgrade&#x27;;
+        proxy_set_header Host $host;
+        proxy_set_header X-Real-IP $remote_addr;
+        proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
+        proxy_set_header X-Forwarded-Proto $scheme;
+        proxy_cache_bypass $http_upgrade;
+    }
+
+    # 3. PHP-FPM FastCGI handler over Unix socket
+    location ~ \.php$ {
+        include snippets/fastcgi-php.conf;
+        fastcgi_pass unix:/run/php/php8.4-fpm.sock;
+    }
+
+    location ~ /\.ht {
+        deny all;
+    }
+
+    access_log /var/log/nginx/example.access.log;
+    error_log  /var/log/nginx/example.error.log;
+}</code></pre>
+<p>Enable the site, verify syntax, start the Node.js API under PM2, and provision HTTPS via <strong>Certbot</strong>:</p>
+<pre><code class="lang-bash">sudo ln -s /etc/nginx/sites-available/example.com /etc/nginx/sites-enabled/
+sudo nginx -t &amp;&amp; sudo systemctl reload nginx
+
+cd /srv/www/example.com/server
+pm2 start src/server.js --name api-server
+pm2 save &amp;&amp; pm2 startup systemd
+
+sudo snap install --classic certbot
+sudo ln -s /snap/bin/certbot /usr/bin/certbot
+sudo certbot --nginx -d example.com -d www.example.com</code></pre>
+<h2>14.4 Hybrid LEMP + Node.js Troubleshooting and Observability</h2>
+<p>When deploying a unified Nginx reverse proxy serving a React SPA, a PM2-managed Node.js API, and optional PHP-FPM endpoints on the same Ubuntu LTS host, diagnose production faults systematically:</p>
+<div class="table-wrap"><table>
+<tr><th>HTTP Symptom</th><th>Most Likely Cause</th><th>Diagnostic Command</th></tr>
+<tr><td><code>502 Bad Gateway</code> on <code>/api/</code></td><td>Express/Hapi crashed or listening on wrong port</td><td><code>pm2 status &amp;&amp; pm2 logs api-server --lines 40</code></td></tr>
+<tr><td><code>502 Bad Gateway</code> on <code>*.php</code></td><td>PHP-FPM service stopped or mismatched socket version</td><td><code>ls -la /run/php/ &amp;&amp; sudo systemctl status php*-fpm</code></td></tr>
+<tr><td><code>404 Not Found</code> on React route refresh</td><td>Missing SPA fallback in <code>location /</code></td><td>Verify <code>try_files $uri $uri/ /index.html;</code> + <code>sudo nginx -t</code></td></tr>
+<tr><td><code>403 Forbidden</code> on static assets</td><td>Incorrect <code>/srv/www</code> directory permissions</td><td><code>namei -l /srv/www/example.com/client/dist/index.html</code></td></tr>
+<tr><td>TLS certificate expiry warning</td><td>Certbot systemd timer inactive or port 80 blocked</td><td><code>sudo certbot renew --dry-run &amp;&amp; sudo ufw status</code></td></tr>
+</table></div>
+<h3>14.4.1 Zero-Downtime Deployments and Automated Backups</h3>
+<p>Automate releases with a repeatable deployment script (<code>git pull</code>, <code>npm ci</code>, <code>npm run build</code>, <code>pm2 reload api-server</code>) and schedule nightly cron jobs that compress <code>mysqldump</code> or <code>mongodump</code> archives to encrypted off-host object storage (such as AWS S3) while verifying restore drills periodically.</p>
+<p><figure class="diagram"><img src="diagrams/charts/fig-14-02-lemp-troubleshooting-zero-downtime-backups.svg" alt="Figure 14.2: LEMP Fault Triage, Zero-Downtime Reload &amp; Backup Pipeline" loading="lazy"/></figure></p>
+<p><em>Figure 14.2: LEMP Fault Triage, Zero-Downtime Reload &amp; Backup Pipeline</em></p>
+<p>Figure 14.2 provides an operational runbook for running hybrid LEMP + Node.js/React servers reliably after initial launch. The left panel maps the four most common production HTTP errors (<code>502</code>, <code>404</code>, <code>403</code>, TLS warnings) directly to their diagnostic commands, while the right panel shows the zero-downtime deployment sequence (<code>pm2 reload</code>, <code>nginx -t</code>, <code>systemctl reload nginx</code>) paired with automated nightly <code>mysqldump</code> / <code>mongodump</code> off-host backups.</p>
+<h2>Review Questions</h2>
+<ol>
+<li>Why does Nginx with PHP-FPM handle higher concurrent connections than legacy prefork web servers?</li>
+<li>What breaks in a React Router SPA if Nginx uses <code>try_files $uri $uri/ =404;</code> instead of <code>try_files $uri $uri/ /index.html;</code>?</li>
+<li>Why should database ports (<code>3306</code> and <code>27017</code>) never be opened to <code>0.0.0.0/0</code> in an AWS EC2 Security Group?</li>
+<li>Explain what <code>pm2 save</code> and <code>pm2 startup systemd</code> accomplish for a Node.js Express or Hapi API after a server reboot.</li>
+<li>How does Certbot automate both initial TLS certificate issuance and ongoing 90-day renewals for Nginx?</li>
+</ol>
+<div style="display:flex;justify-content:space-between;margin-top:2.5rem;padding-top:1rem;border-top:1px solid var(--border);"><a href="13-fullstack-integration-testing-typescript.html">&larr; Ch 13: Full-Stack, Testing &amp; TS</a><a href="appendix-a.html">Appendix A &rarr;</a></div>
+    <footer class="site-footer">Copyright &copy; 2026 Yau Ka Cheung. All rights reserved.</footer>
+  </main>
+  <script src="assets/search.js"></script>
+</body>
+</html>

@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Week 3 Lab — Web Programming and Interface Design</title>
+  <link rel="stylesheet" href="../assets/style.css"/>
+</head>
+<body data-prefix="../">
+
+    <nav class="sidebar" aria-label="Book Navigation">
+      <div class="brand"><a href="../index.html">Web Programming &amp; Interface Design</a></div>
+      <input type="search" id="search-box" placeholder="Search chapters &amp; labs..." aria-label="Search site"/>
+      <div id="search-results" class="search-results"></div>
+      <h3>Front Matter</h3>
+      <ul>
+        <li><a href="../index.html">Overview</a></li>
+        <li><a href="../preface.html">Preface</a></li>
+        <li><a href="../syllabus-mapping.html">16-Week Syllabus Mapping</a></li>
+        <li><a href="../playground.html">Interactive Demo Playground</a></li>
+      </ul>
+      <h3>Chapters</h3>
+      <ul>
+      <li><a href="../01-web-architecture-and-semantic-html5.html">Ch 1: Web Architecture &amp; HTML5</a></li>
+      <li><a href="../02-modern-css3-responsive-design.html">Ch 2: Modern CSS3 &amp; Responsive UI</a></li>
+      <li><a href="../03-javascript-es6-dom-client-storage.html">Ch 3: ES2025+ JS, DOM &amp; Storage</a></li>
+      <li><a href="../04-asynchronous-js-json-fetch.html">Ch 4: Async JS, JSON &amp; Fetch</a></li>
+      <li><a href="../05-react-fundamentals-vite-components.html">Ch 5: React 19 &amp; Vite 8</a></li>
+      <li><a href="../06-react-hooks-routing-styling.html">Ch 6: Hooks, Actions &amp; Router</a></li>
+      <li><a href="../07-advanced-react-ux-accessibility.html">Ch 7: Context, Hooks &amp; WCAG 2.2</a></li>
+      <li><a href="../08-nodejs-runtime-modules-http.html">Ch 8: Node.js 26 LTS &amp; HTTP</a></li>
+      <li><a href="../09-restful-apis-expressjs-and-hapijs.html">Ch 9: Express 5 &amp; Hapi 21 APIs</a></li>
+      <li><a href="../10-api-validation-security-cors.html">Ch 10: Joi, Auth, Security &amp; CORS</a></li>
+      <li><a href="../11-relational-databases-mysql-mariadb.html">Ch 11: MySQL 8.4 &amp; MariaDB</a></li>
+      <li><a href="../12-nosql-databases-mongodb-mongoose.html">Ch 12: MongoDB 8/9 &amp; Mongoose 9</a></li>
+      <li><a href="../13-fullstack-integration-testing-typescript.html">Ch 13: Full-Stack, Testing &amp; TS</a></li>
+      <li><a href="../14-production-hosting-lemp-nginx-cloud.html">Ch 14: LEMP, Nginx &amp; Cloud Hosting</a></li>
+      </ul>
+      <h3>Hands-On Lab Manual</h3>
+      <ul>
+      <li><a href="../labs/week-01-lab.html">Week 1 Lab</a></li>
+      <li><a href="../labs/week-02-lab.html">Week 2 Lab</a></li>
+      <li><a href="../labs/week-03-lab.html">Week 3 Lab</a></li>
+      <li><a href="../labs/week-04-lab.html">Week 4 Lab</a></li>
+      <li><a href="../labs/week-05-lab.html">Week 5 Lab</a></li>
+      <li><a href="../labs/week-06-lab.html">Week 6 Lab</a></li>
+      <li><a href="../labs/week-07-lab.html">Week 7 Lab</a></li>
+      <li><a href="../labs/week-09-lab.html">Week 9 Lab</a></li>
+      <li><a href="../labs/week-10-lab.html">Week 10 Lab</a></li>
+      <li><a href="../labs/week-11-lab.html">Week 11 Lab</a></li>
+      <li><a href="../labs/week-12-lab.html">Week 12 Lab</a></li>
+      <li><a href="../labs/week-13-lab.html">Week 13 Lab</a></li>
+      <li><a href="../labs/week-14-lab.html">Week 14 Lab</a></li>
+      <li><a href="../labs/week-15-lab.html">Week 15 Lab</a></li>
+      </ul>
+      <h3>Reference</h3>
+      <ul>
+        <li><a href="../diagrams-index.html">Diagrams &amp; Figures</a></li>
+        <li><a href="../appendix-a.html">Appendix A: Toolchain &amp; LEMP</a></li>
+        <li><a href="../glossary.html">Glossary</a></li>
+        <li><a href="../references.html">References</a></li>
+      </ul>
+    </nav>
+  <main>
+<h1>Week 3 Lab: Interactive DOM Task Tracker with Event Delegation</h1>
+<p><strong>Aligned Chapter:</strong> <a href="../03-javascript-es6-dom-client-storage.html">Chapter 3: Modern JavaScript (ES2025+), DOM Manipulation, and Client Storage</a></p>
+<p><strong>Companion Lecture Slides:</strong> <a href="../lectures/Week_03_Lecture.pptx">Week 3 Lecture Slides (PPTX)</a></p>
+<p><strong>Companion Lab Slides:</strong> <a href="Week_03_Lab.pptx">Week 3 Lab Slides (PPTX)</a></p>
+<h2>Learning Objectives</h2>
+<ul>
+<li>Write clean, predictable ES2025+ JavaScript using block-scoped bindings, strict equality, destructuring, spread/rest, and higher-order array methods.</li>
+<li>Query and mutate the Document Object Model (DOM) efficiently using event delegation and XSS-safe text updates.</li>
+<li>Persist client-side preferences and application state using <code>localStorage</code> and <code>sessionStorage</code> with structured JSON serialization.</li>
+<li>Explain why browser storage is unsuitable for high-sensitivity secrets compared to server-issued <code>HttpOnly</code> cookies.</li>
+</ul>
+<h2>Architecture Overview</h2>
+<ol>
+<li><strong>ES2025+ Data:</strong> const/let, === | map/filter/reduce | Object.groupBy</li>
+<li><strong>Safe DOM Tree:</strong> Event Delegation | Bubble Phase | textContent only</li>
+<li><strong>Web Storage:</strong> localStorage | JSON serialize | Try/Catch Guard</li>
+</ol>
+<h2>Hands-On Tasks</h2>
+<h3>Task 1: Workspace Setup &amp; Toolchain Check</h3>
+<p>Create a clean <code>week-03</code> project folder and run the verification baseline:</p>
+<pre><code class="lang-bash">mkdir -p week-03/src &amp;&amp; cd week-03
+listEl.addEventListener(&#x27;click&#x27;, (e) =&gt; {
+  const btn = e.target.closest(&#x27;button[data-action=&quot;delete&quot;]&#x27;);
+  if (btn) removeTask(Number(btn.closest(&#x27;li&#x27;).dataset.id));
+});</code></pre>
+<h3>Task 2: Core Implementation</h3>
+<p>Implement the primary exercise for <strong>Interactive DOM Task Tracker with Event Delegation</strong> using the worked patterns in Chapter 3: Modern JavaScript (ES2025+), DOM Manipulation, and Client Storage (reference starter code in Slide 6–8 of <code>Week_03_Lab.pptx</code>).</p>
+<h3>Task 3: Validation, Security &amp; Edge-Case Testing</h3>
+<ul>
+<li>Test invalid inputs, missing records (<code>404</code>), and empty UI states.</li>
+<li>Confirm zero uncaught exceptions in browser DevTools Console or server terminal logs.</li>
+<li>Verify keyboard accessibility (<code>Tab</code>, <code>Enter</code>, <code>Escape</code>) and WCAG 2.2 AA contrast for UI tasks.</li>
+</ul>
+<h3>Task 4: Documentation &amp; Repository Hygiene</h3>
+<ul>
+<li>Add a concise <code>README.md</code> listing setup, run, and verification commands.</li>
+<li>Confirm <code>.gitignore</code> excludes <code>node_modules/</code> and <code>.env</code> before committing.</li>
+</ul>
+    <footer class="site-footer">Copyright &copy; 2026 Yau Ka Cheung. All rights reserved.</footer>
+  </main>
+  <script src="../assets/search.js"></script>
+</body>
+</html>

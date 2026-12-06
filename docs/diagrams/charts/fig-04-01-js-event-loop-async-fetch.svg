@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 520" width="960" height="520" role="img" aria-label="Figure 4.1: JavaScript Event Loop, Promises, and Fetch API">
+  <defs>
+    <linearGradient id="bgGrad" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#0f172a"/>
+      <stop offset="100%" stop-color="#1e293b"/>
+    </linearGradient>
+    <marker id="arrowCyan" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 1 L 10 5 L 0 9 z" fill="#38bdf8"/></marker>
+    <marker id="arrowAmber" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 1 L 10 5 L 0 9 z" fill="#f59e0b"/></marker>
+    <marker id="arrowGreen" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 1 L 10 5 L 0 9 z" fill="#34d399"/></marker>
+    <marker id="arrowPurple" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 1 L 10 5 L 0 9 z" fill="#a78bfa"/></marker>
+  </defs>
+  <rect width="960" height="520" rx="12" fill="url(#bgGrad)"/>
+  <text x="36" y="42" fill="#f8fafc" font-family="system-ui, -apple-system, sans-serif" font-size="22" font-weight="700">Figure 4.1: JavaScript Event Loop, Promises, and Fetch API</text>
+  <text x="36" y="66" fill="#94a3b8" font-family="system-ui, -apple-system, sans-serif" font-size="13">Single-threaded call stack, Web APIs, microtask priority, and CORS-aware async/await requests</text>
+  <line x1="36" y1="80" x2="924" y2="80" stroke="#334155" stroke-width="1"/>
+  <rect x="40" y="110" width="220" height="170" rx="10" fill="#1e293b" stroke="#38bdf8" stroke-width="2"/>
+  <text x="54" y="136" fill="#e2e8f0" font-family="system-ui, -apple-system, sans-serif" font-size="14" font-weight="700">Call Stack (LIFO)</text>
+  <text x="54" y="158" fill="#cbd5e1" font-family="ui-monospace, Menlo, monospace" font-size="12">main()</text>
+  <text x="54" y="178" fill="#cbd5e1" font-family="ui-monospace, Menlo, monospace" font-size="12">loadUsers()</text>
+  <text x="54" y="198" fill="#cbd5e1" font-family="ui-monospace, Menlo, monospace" font-size="12">fetch('/api/users')</text>
+  <text x="54" y="218" fill="#cbd5e1" font-family="ui-monospace, Menlo, monospace" font-size="12">Synchronous frames</text>
+  <rect x="340" y="110" width="260" height="170" rx="10" fill="#1e293b" stroke="#a78bfa" stroke-width="2"/>
+  <text x="354" y="136" fill="#e2e8f0" font-family="system-ui, -apple-system, sans-serif" font-size="14" font-weight="700">Browser Web APIs</text>
+  <text x="354" y="158" fill="#cbd5e1" font-family="ui-monospace, Menlo, monospace" font-size="12">Fetch / Network I/O</text>
+  <text x="354" y="178" fill="#cbd5e1" font-family="ui-monospace, Menlo, monospace" font-size="12">setTimeout / Timers</text>
+  <text x="354" y="198" fill="#cbd5e1" font-family="ui-monospace, Menlo, monospace" font-size="12">DOM Event Listeners</text>
+  <text x="354" y="218" fill="#cbd5e1" font-family="ui-monospace, Menlo, monospace" font-size="12">Runs off main thread</text>
+  <rect x="680" y="110" width="240" height="170" rx="10" fill="#1e293b" stroke="#f59e0b" stroke-width="2"/>
+  <text x="694" y="136" fill="#e2e8f0" font-family="system-ui, -apple-system, sans-serif" font-size="14" font-weight="700">Queues (Priority)</text>
+  <text x="694" y="158" fill="#cbd5e1" font-family="ui-monospace, Menlo, monospace" font-size="12">1. Microtask Queue:</text>
+  <text x="694" y="178" fill="#cbd5e1" font-family="ui-monospace, Menlo, monospace" font-size="12">   Promise.then / await</text>
+  <text x="694" y="198" fill="#cbd5e1" font-family="ui-monospace, Menlo, monospace" font-size="12">2. Macrotask Queue:</text>
+  <text x="694" y="218" fill="#cbd5e1" font-family="ui-monospace, Menlo, monospace" font-size="12">   setTimeout / I/O</text>
+  <line x1="260" y1="185" x2="340" y2="185" stroke="#38bdf8" stroke-width="2.5" marker-end="url(#arrowCyan)"/>
+  <line x1="600" y1="185" x2="680" y2="185" stroke="#a78bfa" stroke-width="2.5" marker-end="url(#arrowPurple)"/>
+  <path d="M 800 280 L 800 320 L 150 320 L 150 280" fill="none" stroke="#34d399" stroke-width="2.5" marker-end="url(#arrowGreen)"/>
+  <text x="360" y="312" fill="#34d399" font-family="sans-serif" font-size="12" font-weight="700">Event Loop: Drain Microtasks first when Call Stack is empty</text>
+  <rect x="40" y="345" width="880" height="140" rx="10" fill="#172033" stroke="#34d399" stroke-width="2"/>
+  <text x="54" y="371" fill="#e2e8f0" font-family="system-ui, -apple-system, sans-serif" font-size="14" font-weight="700">Resilient Fetch Pattern (Always Check response.ok)</text>
+  <text x="54" y="393" fill="#cbd5e1" font-family="ui-monospace, Menlo, monospace" font-size="12">const res = await fetch(url, { signal: controller.signal });</text>
+  <text x="54" y="413" fill="#cbd5e1" font-family="ui-monospace, Menlo, monospace" font-size="12">if (!res.ok) throw new Error(`HTTP ${res.status}`);</text>
+  <text x="54" y="433" fill="#cbd5e1" font-family="ui-monospace, Menlo, monospace" font-size="12">const data = await res.json(); // CORS headers required for cross-origin APIs</text>
+</svg>

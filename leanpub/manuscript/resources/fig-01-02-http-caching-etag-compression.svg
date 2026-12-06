@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 520" width="960" height="520" role="img" aria-label="Figure 1.2: HTTP Caching, ETag Revalidation, and Compression Flow">
+  <defs>
+    <linearGradient id="bgGrad" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#0b132b"/>
+      <stop offset="100%" stop-color="#1e293b"/>
+    </linearGradient>
+    <marker id="arrowCyan" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 1 L 10 5 L 0 9 z" fill="#38bdf8"/></marker>
+    <marker id="arrowAmber" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 1 L 10 5 L 0 9 z" fill="#f59e0b"/></marker>
+    <marker id="arrowGreen" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 1 L 10 5 L 0 9 z" fill="#34d399"/></marker>
+    <marker id="arrowPurple" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 1 L 10 5 L 0 9 z" fill="#a78bfa"/></marker>
+  </defs>
+  <rect width="960" height="520" rx="12" fill="url(#bgGrad)"/>
+  <text x="36" y="42" fill="#f8fafc" font-family="system-ui, -apple-system, sans-serif" font-size="21" font-weight="700">Figure 1.2: HTTP Caching, ETag Revalidation, and Compression Flow</text>
+  <text x="36" y="66" fill="#94a3b8" font-family="system-ui, -apple-system, sans-serif" font-size="13">How Cache-Control, If-None-Match (304), and Brotli/Gzip reduce network payload overhead</text>
+  <line x1="36" y1="80" x2="924" y2="80" stroke="#334155" stroke-width="1"/>
+  <rect x="40" y="110" width="250" height="175" rx="10" fill="#1e293b" stroke="#38bdf8" stroke-width="2"/>
+  <text x="54" y="136" fill="#e2e8f0" font-family="system-ui, -apple-system, sans-serif" font-size="14" font-weight="700">1. Browser Cache</text>
+  <text x="54" y="158" fill="#cbd5e1" font-family="ui-monospace, Menlo, monospace" font-size="12">Checks Cache-Control</text>
+  <text x="54" y="178" fill="#cbd5e1" font-family="ui-monospace, Menlo, monospace" font-size="12">Fresh? Use local copy</text>
+  <text x="54" y="198" fill="#cbd5e1" font-family="ui-monospace, Menlo, monospace" font-size="12">Stale? Send ETag in</text>
+  <text x="54" y="218" fill="#cbd5e1" font-family="ui-monospace, Menlo, monospace" font-size="12">If-None-Match header</text>
+  <text x="54" y="238" fill="#cbd5e1" font-family="ui-monospace, Menlo, monospace" font-size="12">Accept-Encoding: br, gzip</text>
+  <rect x="355" y="110" width="250" height="175" rx="10" fill="#1e293b" stroke="#34d399" stroke-width="2"/>
+  <text x="369" y="136" fill="#e2e8f0" font-family="system-ui, -apple-system, sans-serif" font-size="14" font-weight="700">2. Origin / Nginx</text>
+  <text x="369" y="158" fill="#cbd5e1" font-family="ui-monospace, Menlo, monospace" font-size="12">Compare ETag hash</text>
+  <text x="369" y="178" fill="#cbd5e1" font-family="ui-monospace, Menlo, monospace" font-size="12">Match -&gt; 304 Empty</text>
+  <text x="369" y="198" fill="#cbd5e1" font-family="ui-monospace, Menlo, monospace" font-size="12">Changed -&gt; 200 OK</text>
+  <text x="369" y="218" fill="#cbd5e1" font-family="ui-monospace, Menlo, monospace" font-size="12">Compress body (br/gzip)</text>
+  <text x="369" y="238" fill="#cbd5e1" font-family="ui-monospace, Menlo, monospace" font-size="12">Emit Cache-Control</text>
+  <rect x="670" y="110" width="250" height="175" rx="10" fill="#1e293b" stroke="#f59e0b" stroke-width="2"/>
+  <text x="684" y="136" fill="#e2e8f0" font-family="system-ui, -apple-system, sans-serif" font-size="14" font-weight="700">3. Asset Policies</text>
+  <text x="684" y="158" fill="#cbd5e1" font-family="ui-monospace, Menlo, monospace" font-size="12">Hashed JS/CSS bundles:</text>
+  <text x="684" y="178" fill="#cbd5e1" font-family="ui-monospace, Menlo, monospace" font-size="12">  max-age=31536000,</text>
+  <text x="684" y="198" fill="#cbd5e1" font-family="ui-monospace, Menlo, monospace" font-size="12">  immutable</text>
+  <text x="684" y="218" fill="#cbd5e1" font-family="ui-monospace, Menlo, monospace" font-size="12">index.html / API JSON:</text>
+  <text x="684" y="238" fill="#cbd5e1" font-family="ui-monospace, Menlo, monospace" font-size="12">  no-cache + ETag</text>
+  <line x1="290" y1="165" x2="355" y2="165" stroke="#38bdf8" stroke-width="2.5" marker-end="url(#arrowCyan)"/>
+  <line x1="355" y1="225" x2="290" y2="225" stroke="#34d399" stroke-width="2.5" marker-end="url(#arrowGreen)"/>
+  <line x1="605" y1="195" x2="670" y2="195" stroke="#f59e0b" stroke-width="2.5" marker-end="url(#arrowAmber)"/>
+  <rect x="40" y="325" width="880" height="155" rx="10" fill="#172033" stroke="#a78bfa" stroke-width="2"/>
+  <text x="54" y="351" fill="#e2e8f0" font-family="system-ui, -apple-system, sans-serif" font-size="14" font-weight="700">Bandwidth &amp; Latency Impact</text>
+  <text x="54" y="373" fill="#cbd5e1" font-family="ui-monospace, Menlo, monospace" font-size="12">304 Not Modified skips transferring unchanged HTML/JSON bodies while guaranteeing freshness</text>
+  <text x="54" y="393" fill="#cbd5e1" font-family="ui-monospace, Menlo, monospace" font-size="12">Brotli (br) typically cuts text/CSS/JS payload sizes by 65-80% over uncompressed HTTP responses</text>
+  <text x="54" y="413" fill="#cbd5e1" font-family="ui-monospace, Menlo, monospace" font-size="12">Immutable fingerprinted Vite assets avoid network round-trips entirely on repeat page loads</text>
+</svg>

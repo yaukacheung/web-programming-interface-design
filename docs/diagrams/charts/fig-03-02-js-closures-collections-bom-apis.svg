@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 520" width="960" height="520" role="img" aria-label="Figure 3.2: ES2025+ Lexical Closures, Collections, and BOM Web APIs">
+  <defs>
+    <linearGradient id="bgGrad" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#0b132b"/>
+      <stop offset="100%" stop-color="#1e293b"/>
+    </linearGradient>
+    <marker id="arrowCyan" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 1 L 10 5 L 0 9 z" fill="#38bdf8"/></marker>
+    <marker id="arrowAmber" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 1 L 10 5 L 0 9 z" fill="#f59e0b"/></marker>
+    <marker id="arrowGreen" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 1 L 10 5 L 0 9 z" fill="#34d399"/></marker>
+    <marker id="arrowPurple" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 1 L 10 5 L 0 9 z" fill="#a78bfa"/></marker>
+  </defs>
+  <rect width="960" height="520" rx="12" fill="url(#bgGrad)"/>
+  <text x="36" y="42" fill="#f8fafc" font-family="system-ui, -apple-system, sans-serif" font-size="21" font-weight="700">Figure 3.2: ES2025+ Lexical Closures, Collections, and BOM Web APIs</text>
+  <text x="36" y="66" fill="#94a3b8" font-family="system-ui, -apple-system, sans-serif" font-size="13">How closures encapsulate private state alongside Map/Set algebra and browser-native Web APIs</text>
+  <line x1="36" y1="80" x2="924" y2="80" stroke="#334155" stroke-width="1"/>
+  <rect x="40" y="105" width="275" height="215" rx="10" fill="#1e293b" stroke="#38bdf8" stroke-width="2"/>
+  <text x="54" y="131" fill="#e2e8f0" font-family="system-ui, -apple-system, sans-serif" font-size="14" font-weight="700">1. Lexical Closures</text>
+  <text x="54" y="153" fill="#cbd5e1" font-family="ui-monospace, Menlo, monospace" font-size="12">Outer fn creates state</text>
+  <text x="54" y="173" fill="#cbd5e1" font-family="ui-monospace, Menlo, monospace" font-size="12">Inner fn retains ref</text>
+  <text x="54" y="193" fill="#cbd5e1" font-family="ui-monospace, Menlo, monospace" font-size="12">Powers debounce(),</text>
+  <text x="54" y="213" fill="#cbd5e1" font-family="ui-monospace, Menlo, monospace" font-size="12">memoize(), and</text>
+  <text x="54" y="233" fill="#cbd5e1" font-family="ui-monospace, Menlo, monospace" font-size="12">ES class #private fields</text>
+  <text x="54" y="253" fill="#cbd5e1" font-family="ui-monospace, Menlo, monospace" font-size="12">Zero window globals</text>
+  <rect x="345" y="105" width="275" height="215" rx="10" fill="#1e293b" stroke="#34d399" stroke-width="2"/>
+  <text x="359" y="131" fill="#e2e8f0" font-family="system-ui, -apple-system, sans-serif" font-size="14" font-weight="700">2. ES2025+ Collections</text>
+  <text x="359" y="153" fill="#cbd5e1" font-family="ui-monospace, Menlo, monospace" font-size="12">Map: O(1) any-type keys</text>
+  <text x="359" y="173" fill="#cbd5e1" font-family="ui-monospace, Menlo, monospace" font-size="12">Set: unique values +</text>
+  <text x="359" y="193" fill="#cbd5e1" font-family="ui-monospace, Menlo, monospace" font-size="12">  .union / .intersection</text>
+  <text x="359" y="213" fill="#cbd5e1" font-family="ui-monospace, Menlo, monospace" font-size="12">  .difference()</text>
+  <text x="359" y="233" fill="#cbd5e1" font-family="ui-monospace, Menlo, monospace" font-size="12">Object.groupBy(arr, fn)</text>
+  <text x="359" y="253" fill="#cbd5e1" font-family="ui-monospace, Menlo, monospace" font-size="12">structuredClone(obj)</text>
+  <rect x="650" y="105" width="270" height="215" rx="10" fill="#1e293b" stroke="#f59e0b" stroke-width="2"/>
+  <text x="664" y="131" fill="#e2e8f0" font-family="system-ui, -apple-system, sans-serif" font-size="14" font-weight="700">3. BOM &amp; Browser APIs</text>
+  <text x="664" y="153" fill="#cbd5e1" font-family="ui-monospace, Menlo, monospace" font-size="12">window.location +</text>
+  <text x="664" y="173" fill="#cbd5e1" font-family="ui-monospace, Menlo, monospace" font-size="12">  URLSearchParams</text>
+  <text x="664" y="193" fill="#cbd5e1" font-family="ui-monospace, Menlo, monospace" font-size="12">history.pushState()</text>
+  <text x="664" y="213" fill="#cbd5e1" font-family="ui-monospace, Menlo, monospace" font-size="12">Intl.NumberFormat</text>
+  <text x="664" y="233" fill="#cbd5e1" font-family="ui-monospace, Menlo, monospace" font-size="12">navigator.clipboard</text>
+  <text x="664" y="253" fill="#cbd5e1" font-family="ui-monospace, Menlo, monospace" font-size="12">IntersectionObserver</text>
+  <line x1="315" y1="210" x2="345" y2="210" stroke="#38bdf8" stroke-width="2.5" marker-end="url(#arrowCyan)"/>
+  <line x1="620" y1="210" x2="650" y2="210" stroke="#34d399" stroke-width="2.5" marker-end="url(#arrowGreen)"/>
+  <rect x="40" y="350" width="880" height="135" rx="10" fill="#172033" stroke="#a78bfa" stroke-width="2"/>
+  <text x="54" y="376" fill="#e2e8f0" font-family="system-ui, -apple-system, sans-serif" font-size="14" font-weight="700">Defensive Engineering in Browser JavaScript</text>
+  <text x="54" y="398" fill="#cbd5e1" font-family="ui-monospace, Menlo, monospace" font-size="12">Use custom Error subclasses (ValidationError) + optional chaining (?.) + nullish coalescing (??)</text>
+  <text x="54" y="418" fill="#cbd5e1" font-family="ui-monospace, Menlo, monospace" font-size="12">Load scripts with &lt;script type='module'&gt; for automatic strict mode and isolated module scope.</text>
+</svg>

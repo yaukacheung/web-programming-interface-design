@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Ch 4: Async JS, JSON &amp; Fetch — Web Programming and Interface Design</title>
+  <link rel="stylesheet" href="assets/style.css"/>
+</head>
+<body data-prefix="">
+
+    <nav class="sidebar" aria-label="Book Navigation">
+      <div class="brand"><a href="index.html">Web Programming &amp; Interface Design</a></div>
+      <input type="search" id="search-box" placeholder="Search chapters &amp; labs..." aria-label="Search site"/>
+      <div id="search-results" class="search-results"></div>
+      <h3>Front Matter</h3>
+      <ul>
+        <li><a href="index.html">Overview</a></li>
+        <li><a href="preface.html">Preface</a></li>
+        <li><a href="syllabus-mapping.html">16-Week Syllabus Mapping</a></li>
+        <li><a href="playground.html">Interactive Demo Playground</a></li>
+      </ul>
+      <h3>Chapters</h3>
+      <ul>
+      <li><a href="01-web-architecture-and-semantic-html5.html">Ch 1: Web Architecture &amp; HTML5</a></li>
+      <li><a href="02-modern-css3-responsive-design.html">Ch 2: Modern CSS3 &amp; Responsive UI</a></li>
+      <li><a href="03-javascript-es6-dom-client-storage.html">Ch 3: ES2025+ JS, DOM &amp; Storage</a></li>
+      <li><a href="04-asynchronous-js-json-fetch.html">Ch 4: Async JS, JSON &amp; Fetch</a></li>
+      <li><a href="05-react-fundamentals-vite-components.html">Ch 5: React 19 &amp; Vite 8</a></li>
+      <li><a href="06-react-hooks-routing-styling.html">Ch 6: Hooks, Actions &amp; Router</a></li>
+      <li><a href="07-advanced-react-ux-accessibility.html">Ch 7: Context, Hooks &amp; WCAG 2.2</a></li>
+      <li><a href="08-nodejs-runtime-modules-http.html">Ch 8: Node.js 26 LTS &amp; HTTP</a></li>
+      <li><a href="09-restful-apis-expressjs-and-hapijs.html">Ch 9: Express 5 &amp; Hapi 21 APIs</a></li>
+      <li><a href="10-api-validation-security-cors.html">Ch 10: Joi, Auth, Security &amp; CORS</a></li>
+      <li><a href="11-relational-databases-mysql-mariadb.html">Ch 11: MySQL 8.4 &amp; MariaDB</a></li>
+      <li><a href="12-nosql-databases-mongodb-mongoose.html">Ch 12: MongoDB 8/9 &amp; Mongoose 9</a></li>
+      <li><a href="13-fullstack-integration-testing-typescript.html">Ch 13: Full-Stack, Testing &amp; TS</a></li>
+      <li><a href="14-production-hosting-lemp-nginx-cloud.html">Ch 14: LEMP, Nginx &amp; Cloud Hosting</a></li>
+      </ul>
+      <h3>Hands-On Lab Manual</h3>
+      <ul>
+      <li><a href="labs/week-01-lab.html">Week 1 Lab</a></li>
+      <li><a href="labs/week-02-lab.html">Week 2 Lab</a></li>
+      <li><a href="labs/week-03-lab.html">Week 3 Lab</a></li>
+      <li><a href="labs/week-04-lab.html">Week 4 Lab</a></li>
+      <li><a href="labs/week-05-lab.html">Week 5 Lab</a></li>
+      <li><a href="labs/week-06-lab.html">Week 6 Lab</a></li>
+      <li><a href="labs/week-07-lab.html">Week 7 Lab</a></li>
+      <li><a href="labs/week-09-lab.html">Week 9 Lab</a></li>
+      <li><a href="labs/week-10-lab.html">Week 10 Lab</a></li>
+      <li><a href="labs/week-11-lab.html">Week 11 Lab</a></li>
+      <li><a href="labs/week-12-lab.html">Week 12 Lab</a></li>
+      <li><a href="labs/week-13-lab.html">Week 13 Lab</a></li>
+      <li><a href="labs/week-14-lab.html">Week 14 Lab</a></li>
+      <li><a href="labs/week-15-lab.html">Week 15 Lab</a></li>
+      </ul>
+      <h3>Reference</h3>
+      <ul>
+        <li><a href="diagrams-index.html">Diagrams &amp; Figures</a></li>
+        <li><a href="appendix-a.html">Appendix A: Toolchain &amp; LEMP</a></li>
+        <li><a href="glossary.html">Glossary</a></li>
+        <li><a href="references.html">References</a></li>
+      </ul>
+    </nav>
+  <main>
+<h1>Chapter 4: Asynchronous JavaScript, JSON, AJAX, and the Fetch API</h1>
+<h2>Learning Objectives</h2>
+<ul>
+<li>Trace execution order across the JavaScript call stack, Web APIs, microtask queue, and macrotask queue.</li>
+<li>Write resilient asynchronous workflows using Promises, <code>async</code>/<code>await</code>, <code>Promise.all</code>, and <code>AbortController</code>.</li>
+<li>Consume and produce JSON payloads via the Fetch API while properly handling non-2xx HTTP responses.</li>
+<li>Diagnose Cross-Origin Resource Sharing (CORS) preflight requests and browser same-origin restrictions.</li>
+</ul>
+<h2>4.1 The JavaScript Event Loop and Concurrency Model</h2>
+<p>JavaScript executes on a single main thread inside the browser. Long-running synchronous work freezes scrolling, clicks, and animations. To remain responsive, the runtime offloads network requests, timers, and I/O to browser Web APIs. When an asynchronous operation finishes, its callback is enqueued:</p>
+<ul>
+<li><strong>Microtask Queue (Higher Priority):</strong> Promise reactions (<code>.then()</code>, <code>.catch()</code>, <code>await</code> continuations) and <code>queueMicrotask()</code>. The event loop drains the entire microtask queue before painting or running the next macrotask.</li>
+<li><strong>Macrotask Queue:</strong> <code>setTimeout</code>, <code>setInterval</code>, DOM events, and I/O callbacks.</li>
+</ul>
+<p><figure class="diagram"><img src="diagrams/charts/fig-04-01-js-event-loop-async-fetch.svg" alt="Figure 4.1: JavaScript Event Loop, Promises, and Fetch API" loading="lazy"/></figure></p>
+<p><em>Figure 4.1: JavaScript Event Loop, Promises, and Fetch API</em></p>
+<h2>4.2 JSON Data Interchange and the Fetch API</h2>
+<p>JavaScript Object Notation (JSON) replaced verbose XML across most modern web APIs because it maps directly onto JavaScript primitives, arrays, and objects with lower byte overhead. Strict JSON requires double-quoted property names, disallows trailing commas, and omits functions or <code>undefined</code>.</p>
+<h3>4.2.1 Checking <code>response.ok</code> and Canceling Stale Requests</h3>
+<p>A frequent bug with <code>fetch()</code> is assuming that HTTP <code>404</code> or <code>500</code> responses reject the Promise. By specification, <code>fetch()</code> only rejects on network failures or aborted requests. Production code must always inspect <code>response.ok</code> and support cancellation via <code>AbortController</code> to prevent race conditions during live search filtering.</p>
+<pre><code class="lang-javascript">async function fetchCatalog(query, signal) {
+  const url = `/api/v1/courses?q=${encodeURIComponent(query)}`;
+  const response = await fetch(url, {
+    method: &quot;GET&quot;,
+    headers: { Accept: &quot;application/json&quot; },
+    signal,
+  });
+
+  if (!response.ok) {
+    throw new Error(`Request failed with HTTP ${response.status}`);
+  }
+
+  return response.json();
+}</code></pre>
+<h3>4.2.2 Parallel Requests with <code>Promise.all</code> and <code>Promise.allSettled</code></h3>
+<p>When two API endpoints are independent—such as loading a user profile and recent notifications—initiate both Promises concurrently rather than awaiting them sequentially:</p>
+<pre><code class="lang-javascript">const [profile, notifications] = await Promise.all([
+  fetch(&quot;/api/v1/profile&quot;).then((r) =&gt; (r.ok ? r.json() : Promise.reject(r.status))),
+  fetch(&quot;/api/v1/notifications&quot;).then((r) =&gt; (r.ok ? r.json() : Promise.reject(r.status))),
+]);</code></pre>
+<h2>4.3 Same-Origin Policy and CORS</h2>
+<p>Browsers enforce the Same-Origin Policy (SOP), where an origin is the tuple <code>(scheme, host, port)</code>. A frontend at <code>http://localhost:5173</code> requesting an API at <code>http://localhost:4000</code> is cross-origin. For requests carrying custom headers (such as <code>Authorization</code>) or JSON <code>POST</code>/<code>PUT</code>/<code>DELETE</code> bodies, the browser sends an automatic <code>OPTIONS</code> <strong>preflight</strong> request. The server must explicitly authorize the calling origin via <code>Access-Control-Allow-Origin</code> and <code>Access-Control-Allow-Methods</code> headers—a server-side configuration covered in detail in Chapter 10.</p>
+<h2>4.4 Retry Strategies, Timeouts, and <code>AbortSignal.timeout()</code></h2>
+<p>Real-world networks experience transient packet loss and upstream timeouts. Modern browsers and Node.js 26 LTS support <code>AbortSignal.timeout(ms)</code> natively, allowing clean per-request deadlines combined with exponential backoff for idempotent <code>GET</code> requests:</p>
+<pre><code class="lang-javascript">export async function fetchJsonWithRetry(url, { retries = 2, timeoutMs = 4000 } = {}) {
+  let attempt = 0;
+  while (true) {
+    try {
+      const res = await fetch(url, {
+        headers: { Accept: &quot;application/json&quot; },
+        signal: AbortSignal.timeout(timeoutMs),
+      });
+      if (!res.ok) {
+        const err = new Error(`HTTP ${res.status}`);
+        err.status = res.status;
+        throw err;
+      }
+      return await res.json();
+    } catch (err) {
+      const retryable = !err.status || err.status &gt;= 500;
+      if (!retryable || attempt &gt;= retries) throw err;
+      attempt += 1;
+      await new Promise((r) =&gt; setTimeout(r, 250 * 2 ** attempt));
+    }
+  }
+}</code></pre>
+<h2>4.5 Debugging CORS Preflight Failures</h2>
+<p>When browser DevTools logs a CORS error, open the <strong>Network</strong> tab and inspect both the <code>OPTIONS</code> preflight request and the server response headers:</p>
+<div class="table-wrap"><table>
+<tr><th>Symptom</th><th>Root Cause</th><th>Fix</th></tr>
+<tr><td>Preflight <code>OPTIONS</code> returns <code>404</code> or <code>405</code></td><td>Server lacks CORS handler for <code>OPTIONS</code></td><td>Enable Express <code>cors()</code> or Hapi <code>routes.cors</code></td></tr>
+<tr><td><code>Credentials mode is &#x27;include&#x27;</code> error</td><td>Wildcard <code>*</code> origin combined with cookies/auth</td><td>Return explicit <code>Access-Control-Allow-Origin: https://app.example.com</code> + <code>Access-Control-Allow-Credentials: true</code></td></tr>
+<tr><td>Missing custom header (<code>X-Request-Id</code>)</td><td>Header not listed in <code>Access-Control-Allow-Headers</code></td><td>Add custom header to server CORS <code>additionalHeaders</code> / <code>allowedHeaders</code></td></tr>
+</table></div>
+<h2>4.6 Async Iteration, <code>Promise.race</code>, and Real-Time Transport Patterns</h2>
+<p>When consuming paginated endpoints or streaming responses, <strong>async generators</strong> (<code>async function*</code>) paired with <code>for await...of</code> and <code>Array.fromAsync()</code> process chunks sequentially without buffering an entire dataset in memory:</p>
+<pre><code class="lang-javascript">async function* fetchPages(baseUrl, maxPages = 3) {
+  for (let page = 1; page &lt;= maxPages; page++) {
+    const res = await fetch(`${baseUrl}?page=${page}`);
+    if (!res.ok) throw new Error(`HTTP ${res.status}`);
+    const body = await res.json();
+    yield body.data;
+  }
+}
+
+const pages = await Array.fromAsync(fetchPages(&quot;/api/v1/products&quot;, 2));</code></pre>
+<h3>4.6.1 Choosing Between Fetch, SSE, and WebSockets</h3>
+<ul>
+<li><strong>Fetch (<code>GET</code>/<code>POST</code>):</strong> Standard request-response CRUD operations and cacheable reads.</li>
+<li><strong>Server-Sent Events (<code>EventSource</code> / SSE):</strong> Lightweight, unidirectional server-to-client streams over HTTP (live build logs, stock tickers, AI token streaming).</li>
+<li><strong>WebSockets (<code>new WebSocket()</code>):</strong> Full-duplex bidirectional messaging for collaborative editors, multiplayer games, and real-time chat.</li>
+</ul>
+<h2>4.7 Structured API Client Wrapper with Interceptors and Error Normalization</h2>
+<p>Rather than repeating <code>fetch()</code>, JSON headers, <code>response.ok</code> checks, and timeout logic across dozens of UI components, centralize HTTP transport in a dedicated <code>apiClient.js</code> module:</p>
+<pre><code class="lang-javascript">export class HttpError extends Error {
+  constructor(status, message, details = null) {
+    super(message);
+    this.name = &quot;HttpError&quot;;
+    this.status = status;
+    this.details = details;
+  }
+}
+
+export async function apiRequest(path, { method = &quot;GET&quot;, body, token, timeoutMs = 8000 } = {}) {
+  const headers = { Accept: &quot;application/json&quot; };
+  if (body !== undefined) headers[&quot;Content-Type&quot;] = &quot;application/json&quot;;
+  if (token) headers.Authorization = `Bearer ${token}`;
+
+  const res = await fetch(path, {
+    method,
+    headers,
+    body: body !== undefined ? JSON.stringify(body) : undefined,
+    signal: AbortSignal.timeout(timeoutMs),
+  });
+
+  if (res.status === 204) return null;
+  const payload = await res.json().catch(() =&gt; ({}));
+  if (!res.ok) {
+    throw new HttpError(res.status, payload.message || `HTTP ${res.status}`, payload.details);
+  }
+  return payload;
+}</code></pre>
+<p><figure class="diagram"><img src="diagrams/charts/fig-04-02-cors-preflight-retry-realtime-transports.svg" alt="Figure 4.2: CORS Preflight Handshake &amp; Real-Time Transport Selection" loading="lazy"/></figure></p>
+<p><em>Figure 4.2: CORS Preflight Handshake &amp; Real-Time Transport Selection</em></p>
+<p>Figure 4.2 breaks down two essential asynchronous networking mechanics. On the left, the CORS preflight handshake shows why cross-origin <code>POST</code>/<code>PUT</code>/<code>DELETE</code> requests trigger an automatic <code>OPTIONS</code> probe that the API server must answer with an explicit origin allowlist before the browser transmits the payload. On the right, the transport comparison clarifies when to use standard Fetch CRUD, unidirectional Server-Sent Events (SSE), or full-duplex WebSockets.</p>
+<h2>Review Questions</h2>
+<ol>
+<li>In what order do synchronous logs, <code>setTimeout(..., 0)</code>, and resolved <code>Promise.resolve().then(...)</code> callbacks execute, and why?</li>
+<li>Why does <code>fetch()</code> not enter a <code>catch</code> block automatically when an API returns <code>404 Not Found</code>?</li>
+<li>How does <code>AbortController</code> eliminate out-of-order UI updates in a live search input?</li>
+<li>Compare <code>Promise.all()</code> with <code>Promise.allSettled()</code> when fetching data from multiple independent microservices.</li>
+<li>What triggers a browser CORS <code>OPTIONS</code> preflight request, and which side (client or server) must grant permission?</li>
+</ol>
+<div style="display:flex;justify-content:space-between;margin-top:2.5rem;padding-top:1rem;border-top:1px solid var(--border);"><a href="03-javascript-es6-dom-client-storage.html">&larr; Ch 3: ES2025+ JS, DOM &amp; Storage</a><a href="05-react-fundamentals-vite-components.html">Ch 5: React 19 &amp; Vite 8 &rarr;</a></div>
+    <footer class="site-footer">Copyright &copy; 2026 Yau Ka Cheung. All rights reserved.</footer>
+  </main>
+  <script src="assets/search.js"></script>
+</body>
+</html>

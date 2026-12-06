@@ -1,0 +1,60 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 520" width="960" height="520" role="img" aria-label="Figure 14.1: Production LEMP + Node.js/React Hosting on Ubuntu LTS">
+  <defs>
+    <linearGradient id="bgGrad" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#0f172a"/>
+      <stop offset="100%" stop-color="#1e293b"/>
+    </linearGradient>
+    <marker id="arrowCyan" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 1 L 10 5 L 0 9 z" fill="#38bdf8"/></marker>
+    <marker id="arrowAmber" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 1 L 10 5 L 0 9 z" fill="#f59e0b"/></marker>
+    <marker id="arrowGreen" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 1 L 10 5 L 0 9 z" fill="#34d399"/></marker>
+    <marker id="arrowPurple" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 1 L 10 5 L 0 9 z" fill="#a78bfa"/></marker>
+  </defs>
+  <rect width="960" height="520" rx="12" fill="url(#bgGrad)"/>
+  <text x="36" y="42" fill="#f8fafc" font-family="system-ui, -apple-system, sans-serif" font-size="22" font-weight="700">Figure 14.1: Production LEMP + Node.js/React Hosting on Ubuntu LTS</text>
+  <text x="36" y="66" fill="#94a3b8" font-family="system-ui, -apple-system, sans-serif" font-size="13">AWS EC2 + UFW + Nginx TLS/Certbot routing static React, PHP-FPM Unix sockets, and PM2 Node APIs</text>
+  <line x1="36" y1="80" x2="924" y2="80" stroke="#334155" stroke-width="1"/>
+  <rect x="35" y="115" width="175" height="195" rx="10" fill="#1e293b" stroke="#38bdf8" stroke-width="2"/>
+  <text x="49" y="141" fill="#e2e8f0" font-family="system-ui, -apple-system, sans-serif" font-size="14" font-weight="700">Internet &amp; TLS</text>
+  <text x="49" y="163" fill="#cbd5e1" font-family="ui-monospace, Menlo, monospace" font-size="12">HTTPS :443</text>
+  <text x="49" y="183" fill="#cbd5e1" font-family="ui-monospace, Menlo, monospace" font-size="12">HTTP :80 -&gt; 301</text>
+  <text x="49" y="203" fill="#cbd5e1" font-family="ui-monospace, Menlo, monospace" font-size="12">Certbot Let's</text>
+  <text x="49" y="223" fill="#cbd5e1" font-family="ui-monospace, Menlo, monospace" font-size="12">Encrypt Auto-TLS</text>
+  <text x="49" y="243" fill="#cbd5e1" font-family="ui-monospace, Menlo, monospace" font-size="12">EC2 Security Grp</text>
+  <text x="49" y="263" fill="#cbd5e1" font-family="ui-monospace, Menlo, monospace" font-size="12">UFW Firewall</text>
+  <rect x="245" y="115" width="225" height="195" rx="10" fill="#1e293b" stroke="#34d399" stroke-width="2"/>
+  <text x="259" y="141" fill="#e2e8f0" font-family="system-ui, -apple-system, sans-serif" font-size="14" font-weight="700">Nginx Web Server</text>
+  <text x="259" y="163" fill="#cbd5e1" font-family="ui-monospace, Menlo, monospace" font-size="12">/ -&gt; /srv/www/dist</text>
+  <text x="259" y="183" fill="#cbd5e1" font-family="ui-monospace, Menlo, monospace" font-size="12">  try_files $uri</text>
+  <text x="259" y="203" fill="#cbd5e1" font-family="ui-monospace, Menlo, monospace" font-size="12">  /index.html</text>
+  <text x="259" y="223" fill="#cbd5e1" font-family="ui-monospace, Menlo, monospace" font-size="12">/api/ -&gt; proxy_pass</text>
+  <text x="259" y="243" fill="#cbd5e1" font-family="ui-monospace, Menlo, monospace" font-size="12">  localhost:4000</text>
+  <text x="259" y="263" fill="#cbd5e1" font-family="ui-monospace, Menlo, monospace" font-size="12">*.php -&gt; FastCGI sock</text>
+  <rect x="510" y="100" width="195" height="100" rx="10" fill="#1e293b" stroke="#f59e0b" stroke-width="2"/>
+  <text x="524" y="126" fill="#e2e8f0" font-family="system-ui, -apple-system, sans-serif" font-size="14" font-weight="700">PM2 Node API</text>
+  <text x="524" y="148" fill="#cbd5e1" font-family="ui-monospace, Menlo, monospace" font-size="12">Express 5 / Hapi 21</text>
+  <text x="524" y="168" fill="#cbd5e1" font-family="ui-monospace, Menlo, monospace" font-size="12">localhost:4000</text>
+  <text x="524" y="188" fill="#cbd5e1" font-family="ui-monospace, Menlo, monospace" font-size="12">systemd auto-start</text>
+  <rect x="510" y="220" width="195" height="100" rx="10" fill="#1e293b" stroke="#a78bfa" stroke-width="2"/>
+  <text x="524" y="246" fill="#e2e8f0" font-family="system-ui, -apple-system, sans-serif" font-size="14" font-weight="700">PHP 8.4/8.5 FPM</text>
+  <text x="524" y="268" fill="#cbd5e1" font-family="ui-monospace, Menlo, monospace" font-size="12">unix:/run/php/</text>
+  <text x="524" y="288" fill="#cbd5e1" font-family="ui-monospace, Menlo, monospace" font-size="12">php8.4-fpm.sock</text>
+  <text x="524" y="308" fill="#cbd5e1" font-family="ui-monospace, Menlo, monospace" font-size="12">Process Pool</text>
+  <rect x="740" y="115" width="190" height="195" rx="10" fill="#1e293b" stroke="#ef4444" stroke-width="2"/>
+  <text x="754" y="141" fill="#e2e8f0" font-family="system-ui, -apple-system, sans-serif" font-size="14" font-weight="700">Localhost DBs</text>
+  <text x="754" y="163" fill="#cbd5e1" font-family="ui-monospace, Menlo, monospace" font-size="12">Loopback Only!</text>
+  <text x="754" y="183" fill="#cbd5e1" font-family="ui-monospace, Menlo, monospace" font-size="12">MySQL 8.4 /</text>
+  <text x="754" y="203" fill="#cbd5e1" font-family="ui-monospace, Menlo, monospace" font-size="12">MariaDB 11.8 :3306</text>
+  <text x="754" y="223" fill="#cbd5e1" font-family="ui-monospace, Menlo, monospace" font-size="12">MongoDB 8/9 :27017</text>
+  <text x="754" y="243" fill="#cbd5e1" font-family="ui-monospace, Menlo, monospace" font-size="12">SSH Tunnel for</text>
+  <text x="754" y="263" fill="#cbd5e1" font-family="ui-monospace, Menlo, monospace" font-size="12">Remote Admin</text>
+  <line x1="210" y1="210" x2="245" y2="210" stroke="#38bdf8" stroke-width="2.5" marker-end="url(#arrowCyan)"/>
+  <line x1="470" y1="160" x2="510" y2="150" stroke="#f59e0b" stroke-width="2.5" marker-end="url(#arrowAmber)"/>
+  <line x1="470" y1="260" x2="510" y2="270" stroke="#a78bfa" stroke-width="2.5" marker-end="url(#arrowPurple)"/>
+  <line x1="705" y1="155" x2="740" y2="175" stroke="#f59e0b" stroke-width="2.5" marker-end="url(#arrowAmber)"/>
+  <line x1="705" y1="270" x2="740" y2="245" stroke="#a78bfa" stroke-width="2.5" marker-end="url(#arrowPurple)"/>
+  <rect x="35" y="345" width="895" height="135" rx="10" fill="#172033" stroke="#38bdf8" stroke-width="2"/>
+  <text x="49" y="371" fill="#e2e8f0" font-family="system-ui, -apple-system, sans-serif" font-size="14" font-weight="700">Ubuntu 24.04 / 26.04 LTS Server Hardening Rules</text>
+  <text x="49" y="393" fill="#cbd5e1" font-family="ui-monospace, Menlo, monospace" font-size="12">1. Keep database ports (3306, 27017) private to localhost; never expose them in cloud security groups</text>
+  <text x="49" y="413" fill="#cbd5e1" font-family="ui-monospace, Menlo, monospace" font-size="12">2. Use SSH key-based authentication with 0400 key permissions and automated security updates</text>
+  <text x="49" y="433" fill="#cbd5e1" font-family="ui-monospace, Menlo, monospace" font-size="12">3. Rotate Nginx access/error logs and schedule automated mysqldump / mongodump backups</text>
+</svg>

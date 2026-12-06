@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Ch 1: Web Architecture &amp; HTML5 — Web Programming and Interface Design</title>
+  <link rel="stylesheet" href="assets/style.css"/>
+</head>
+<body data-prefix="">
+
+    <nav class="sidebar" aria-label="Book Navigation">
+      <div class="brand"><a href="index.html">Web Programming &amp; Interface Design</a></div>
+      <input type="search" id="search-box" placeholder="Search chapters &amp; labs..." aria-label="Search site"/>
+      <div id="search-results" class="search-results"></div>
+      <h3>Front Matter</h3>
+      <ul>
+        <li><a href="index.html">Overview</a></li>
+        <li><a href="preface.html">Preface</a></li>
+        <li><a href="syllabus-mapping.html">16-Week Syllabus Mapping</a></li>
+        <li><a href="playground.html">Interactive Demo Playground</a></li>
+      </ul>
+      <h3>Chapters</h3>
+      <ul>
+      <li><a href="01-web-architecture-and-semantic-html5.html">Ch 1: Web Architecture &amp; HTML5</a></li>
+      <li><a href="02-modern-css3-responsive-design.html">Ch 2: Modern CSS3 &amp; Responsive UI</a></li>
+      <li><a href="03-javascript-es6-dom-client-storage.html">Ch 3: ES2025+ JS, DOM &amp; Storage</a></li>
+      <li><a href="04-asynchronous-js-json-fetch.html">Ch 4: Async JS, JSON &amp; Fetch</a></li>
+      <li><a href="05-react-fundamentals-vite-components.html">Ch 5: React 19 &amp; Vite 8</a></li>
+      <li><a href="06-react-hooks-routing-styling.html">Ch 6: Hooks, Actions &amp; Router</a></li>
+      <li><a href="07-advanced-react-ux-accessibility.html">Ch 7: Context, Hooks &amp; WCAG 2.2</a></li>
+      <li><a href="08-nodejs-runtime-modules-http.html">Ch 8: Node.js 26 LTS &amp; HTTP</a></li>
+      <li><a href="09-restful-apis-expressjs-and-hapijs.html">Ch 9: Express 5 &amp; Hapi 21 APIs</a></li>
+      <li><a href="10-api-validation-security-cors.html">Ch 10: Joi, Auth, Security &amp; CORS</a></li>
+      <li><a href="11-relational-databases-mysql-mariadb.html">Ch 11: MySQL 8.4 &amp; MariaDB</a></li>
+      <li><a href="12-nosql-databases-mongodb-mongoose.html">Ch 12: MongoDB 8/9 &amp; Mongoose 9</a></li>
+      <li><a href="13-fullstack-integration-testing-typescript.html">Ch 13: Full-Stack, Testing &amp; TS</a></li>
+      <li><a href="14-production-hosting-lemp-nginx-cloud.html">Ch 14: LEMP, Nginx &amp; Cloud Hosting</a></li>
+      </ul>
+      <h3>Hands-On Lab Manual</h3>
+      <ul>
+      <li><a href="labs/week-01-lab.html">Week 1 Lab</a></li>
+      <li><a href="labs/week-02-lab.html">Week 2 Lab</a></li>
+      <li><a href="labs/week-03-lab.html">Week 3 Lab</a></li>
+      <li><a href="labs/week-04-lab.html">Week 4 Lab</a></li>
+      <li><a href="labs/week-05-lab.html">Week 5 Lab</a></li>
+      <li><a href="labs/week-06-lab.html">Week 6 Lab</a></li>
+      <li><a href="labs/week-07-lab.html">Week 7 Lab</a></li>
+      <li><a href="labs/week-09-lab.html">Week 9 Lab</a></li>
+      <li><a href="labs/week-10-lab.html">Week 10 Lab</a></li>
+      <li><a href="labs/week-11-lab.html">Week 11 Lab</a></li>
+      <li><a href="labs/week-12-lab.html">Week 12 Lab</a></li>
+      <li><a href="labs/week-13-lab.html">Week 13 Lab</a></li>
+      <li><a href="labs/week-14-lab.html">Week 14 Lab</a></li>
+      <li><a href="labs/week-15-lab.html">Week 15 Lab</a></li>
+      </ul>
+      <h3>Reference</h3>
+      <ul>
+        <li><a href="diagrams-index.html">Diagrams &amp; Figures</a></li>
+        <li><a href="appendix-a.html">Appendix A: Toolchain &amp; LEMP</a></li>
+        <li><a href="glossary.html">Glossary</a></li>
+        <li><a href="references.html">References</a></li>
+      </ul>
+    </nav>
+  <main>
+<h1>Chapter 1: Web Architecture, HTTP, and Semantic HTML5</h1>
+<h2>Learning Objectives</h2>
+<ul>
+<li>Explain how DNS, TCP/IP, UDP/QUIC, TLS 1.3, and HTTP/1.1 through HTTP/3 cooperate to deliver web resources.</li>
+<li>Deconstruct URLs, HTTP request methods, headers, and status code classes for client-server debugging.</li>
+<li>Author valid, accessible HTML5 documents using semantic landmarks, structured forms, and W3C validation.</li>
+<li>Configure a productive modern web development environment with VS Code, Git, Node.js 26 LTS, and browser DevTools.</li>
+</ul>
+<h2>1.1 Client-Server Architecture and Network Protocols</h2>
+<p>Every web application operates as a distributed system connecting a user agent (typically a browser) to one or more remote servers over the Internet protocol suite. When a user opens a web address with a scheme, host, path, query string, and client-side fragment (<code>#schedule</code>), the browser parses each component before initiating network transport.</p>
+<h3>1.1.1 DNS Resolution and Transport Layers</h3>
+<p>Before transmitting an HTTP request, the browser resolves the domain name to an IPv4 (<code>A</code> record) or IPv6 (<code>AAAA</code> record) address via the Domain Name System (DNS). Once the IP address is resolved, the client establishes a transport connection:</p>
+<ul>
+<li><strong>TCP (Transmission Control Protocol):</strong> Provides ordered, reliable byte streams with congestion control and a three-way handshake (<code>SYN</code>, <code>SYN-ACK</code>, <code>ACK</code>). HTTP/1.1 and HTTP/2 run over TCP paired with TLS 1.3 encryption.</li>
+<li><strong>UDP and QUIC (HTTP/3):</strong> Runs over UDP with built-in TLS 1.3 and independent multiplexed streams, eliminating TCP head-of-line blocking on lossy mobile and Wi-Fi networks.</li>
+</ul>
+<p><figure class="diagram"><img src="diagrams/charts/fig-01-01-http-request-response-lifecycle.svg" alt="Figure 1.1: HTTP Request-Response Lifecycle and Web Architecture" loading="lazy"/></figure></p>
+<p><em>Figure 1.1: HTTP Request-Response Lifecycle and Web Architecture</em></p>
+<h3>1.1.2 HTTP Request and Response Framing</h3>
+<p>HTTP is a stateless application-layer protocol. Each request carries a method (<code>GET</code>, <code>POST</code>, <code>PUT</code>, <code>PATCH</code>, <code>DELETE</code>, <code>OPTIONS</code>), a target path, headers (<code>Host</code>, <code>Accept</code>, <code>Authorization</code>, <code>Content-Type</code>), and an optional body. The server responds with a numeric status code grouped into five classes:</p>
+<div class="table-wrap"><table>
+<tr><th>Class</th><th>Range</th><th>Meaning</th><th>Common Examples</th></tr>
+<tr><td>Informational</td><td>100–199</td><td>Request received; continuing</td><td><code>101 Switching Protocols</code></td></tr>
+<tr><td>Success</td><td>200–299</td><td>Request succeeded</td><td><code>200 OK</code>, <code>201 Created</code>, <code>204 No Content</code></td></tr>
+<tr><td>Redirection</td><td>300–399</td><td>Further client action needed</td><td><code>301 Moved Permanently</code>, <code>304 Not Modified</code></td></tr>
+<tr><td>Client Error</td><td>400–499</td><td>Invalid or unauthorized request</td><td><code>400 Bad Request</code>, <code>401 Unauthorized</code>, <code>403 Forbidden</code>, <code>404 Not Found</code></td></tr>
+<tr><td>Server Error</td><td>500–599</td><td>Server failed to fulfill valid request</td><td><code>500 Internal Server Error</code>, <code>502 Bad Gateway</code>, <code>503 Service Unavailable</code></td></tr>
+</table></div>
+<h2>1.2 Semantic HTML5 and Document Structure</h2>
+<p>HTML5 defines the structural meaning of content rather than its visual appearance. Choosing semantic elements over generic <code>&lt;div&gt;</code> containers directly improves screen-reader navigation, keyboard usability, search engine indexing, and maintainability.</p>
+<h3>1.2.1 Landmark Elements and Accessible Forms</h3>
+<p>A well-formed HTML5 page declares <code>&lt;!DOCTYPE html&gt;</code>, sets the document language (<code>lang=&quot;en&quot;</code>), includes a responsive viewport meta tag, and organizes content inside landmark tags (<code>&lt;header&gt;</code>, <code>&lt;nav&gt;</code>, <code>&lt;main&gt;</code>, <code>&lt;article&gt;</code>, <code>&lt;section&gt;</code>, <code>&lt;aside&gt;</code>, and <code>&lt;footer&gt;</code>).</p>
+<pre><code class="lang-html">&lt;!DOCTYPE html&gt;
+&lt;html lang=&quot;en&quot;&gt;
+&lt;head&gt;
+  &lt;meta charset=&quot;UTF-8&quot; /&gt;
+  &lt;meta name=&quot;viewport&quot; content=&quot;width=device-width, initial-scale=1.0&quot; /&gt;
+  &lt;title&gt;Developer Portfolio&lt;/title&gt;
+&lt;/head&gt;
+&lt;body&gt;
+  &lt;header&gt;
+    &lt;h1&gt;Ada Lovelace&lt;/h1&gt;
+    &lt;nav aria-label=&quot;Primary&quot;&gt;
+      &lt;a href=&quot;#projects&quot;&gt;Projects&lt;/a&gt;
+      &lt;a href=&quot;#contact&quot;&gt;Contact&lt;/a&gt;
+    &lt;/nav&gt;
+  &lt;/header&gt;
+
+  &lt;main&gt;
+    &lt;section id=&quot;projects&quot; aria-labelledby=&quot;projects-heading&quot;&gt;
+      &lt;h2 id=&quot;projects-heading&quot;&gt;Featured Projects&lt;/h2&gt;
+      &lt;article&gt;
+        &lt;h3&gt;Analytical Engine Simulator&lt;/h3&gt;
+        &lt;p&gt;Interactive web visualization built with semantic HTML5 and modern CSS.&lt;/p&gt;
+      &lt;/article&gt;
+    &lt;/section&gt;
+
+    &lt;section id=&quot;contact&quot; aria-labelledby=&quot;contact-heading&quot;&gt;
+      &lt;h2 id=&quot;contact-heading&quot;&gt;Contact&lt;/h2&gt;
+      &lt;form method=&quot;post&quot;&gt;
+        &lt;label for=&quot;email&quot;&gt;Email Address&lt;/label&gt;
+        &lt;input id=&quot;email&quot; name=&quot;email&quot; type=&quot;email&quot; required autocomplete=&quot;email&quot; /&gt;
+        &lt;label for=&quot;message&quot;&gt;Message&lt;/label&gt;
+        &lt;textarea id=&quot;message&quot; name=&quot;message&quot; rows=&quot;4&quot; required&gt;&lt;/textarea&gt;
+        &lt;button type=&quot;submit&quot;&gt;Send Message&lt;/button&gt;
+      &lt;/form&gt;
+    &lt;/section&gt;
+  &lt;/main&gt;
+
+  &lt;footer&gt;
+    &lt;p&gt;&amp;copy; 2026 Developer Portfolio&lt;/p&gt;
+  &lt;/footer&gt;
+&lt;/body&gt;
+&lt;/html&gt;</code></pre>
+<h3>1.2.2 Validation and Developer Tooling</h3>
+<p>Always validate markup against the W3C HTML Validator to catch unclosed tags, duplicate <code>id</code> attributes, missing <code>alt</code> descriptions, or orphaned <code>&lt;label&gt;</code> elements. In browser DevTools, the <strong>Elements</strong>, <strong>Network</strong>, and <strong>Lighthouse</strong> panels inspect the live DOM tree, HTTP headers, response timings, and accessibility score.</p>
+<h2>1.3 HTTP Caching, Compression, and Content Negotiation</h2>
+<p>Production web performance depends heavily on avoiding redundant bytes over the wire. Browsers and reverse proxies coordinate caching using HTTP response headers:</p>
+<ul>
+<li><strong><code>Cache-Control: public, max-age=31536000, immutable</code>:</strong> Ideal for fingerprinted Vite build assets (<code>app-9f3a2c.js</code>) whose filenames change on every build.</li>
+<li><strong><code>Cache-Control: no-cache</code> + <code>ETag</code>:</strong> Forces the browser to revalidate with <code>If-None-Match</code>; if the resource is unchanged, the server returns <code>304 Not Modified</code> with an empty body.</li>
+<li><strong>Compression (<code>Content-Encoding</code>):</strong> Modern servers negotiate <code>br</code> (Brotli) or <code>gzip</code> based on the client&#x27;s <code>Accept-Encoding</code> header, reducing HTML, CSS, and JSON payloads by 65–80%.</li>
+</ul>
+<h3>1.3.1 Inspecting Live HTTP Transactions with <code>curl</code></h3>
+<p>Before debugging a frontend bug, verify the raw HTTP contract directly from the terminal:</p>
+<pre><code class="lang-bash">curl -i -H &quot;Accept: application/json&quot; http://localhost:4000/api/v1/products</code></pre>
+<p>Inspect the status line, <code>Content-Type</code>, <code>Cache-Control</code>, and <code>ETag</code> headers to isolate server misconfigurations from browser rendering issues.</p>
+<h2>1.4 Accessible Tables, Media, and Form Validation</h2>
+<p>Beyond landmarks, semantic HTML5 provides native form constraints (<code>required</code>, <code>minlength</code>, <code>pattern</code>, <code>type=&quot;email&quot;</code>, <code>type=&quot;number&quot;</code>) and accessible data tables (<code>&lt;caption&gt;</code>, <code>&lt;thead&gt;</code>, <code>&lt;th scope=&quot;col&quot;&gt;</code>). Always supply descriptive <code>alt</code> text on informative images and <code>alt=&quot;&quot;</code> on purely decorative graphics so screen readers skip noise.</p>
+<pre><code class="lang-html">&lt;table&gt;
+  &lt;caption&gt;Weekly API Latency Benchmarks&lt;/caption&gt;
+  &lt;thead&gt;
+    &lt;tr&gt;
+      &lt;th scope=&quot;col&quot;&gt;Endpoint&lt;/th&gt;
+      &lt;th scope=&quot;col&quot;&gt;p50 Latency&lt;/th&gt;
+      &lt;th scope=&quot;col&quot;&gt;p95 Latency&lt;/th&gt;
+    &lt;/tr&gt;
+  &lt;/thead&gt;
+  &lt;tbody&gt;
+    &lt;tr&gt;
+      &lt;td&gt;GET /api/v1/products&lt;/td&gt;
+      &lt;td&gt;12 ms&lt;/td&gt;
+      &lt;td&gt;28 ms&lt;/td&gt;
+    &lt;/tr&gt;
+  &lt;/tbody&gt;
+&lt;/table&gt;</code></pre>
+<p><figure class="diagram"><img src="diagrams/charts/fig-01-02-http-caching-etag-compression.svg" alt="Figure 1.2: HTTP Caching, ETag Revalidation, and Compression Flow" loading="lazy"/></figure></p>
+<p><em>Figure 1.2: HTTP Caching, ETag Revalidation, and Compression Flow</em></p>
+<p>Figure 1.2 illustrates how modern browsers and web servers avoid redundant network transfers. On a repeat visit, the browser checks <code>Cache-Control</code> first: fingerprinted static assets marked <code>immutable</code> load directly from disk with zero network round-trips, whereas <code>index.html</code> and dynamic JSON responses send an <code>If-None-Match</code> ETag header so the server can reply with a lightweight <code>304 Not Modified</code> when nothing changed. Whenever a fresh body is required, content negotiation (<code>Accept-Encoding: br, gzip</code>) compresses the payload before transmission.</p>
+<h2>Review Questions</h2>
+<ol>
+<li>Why does HTTP/3 run over UDP (QUIC) instead of TCP, and what specific performance problem does it solve?</li>
+<li>Which part of a URL is never transmitted to the web server in an HTTP request?</li>
+<li>Explain the difference between HTTP status codes <code>401 Unauthorized</code> and <code>403 Forbidden</code>.</li>
+<li>Why should forms pair every <code>&lt;input&gt;</code> with an explicit <code>&lt;label for=&quot;...&quot;&gt;</code> instead of relying solely on <code>placeholder</code> attributes?</li>
+<li>What distinguishes semantic landmarks (<code>&lt;main&gt;</code>, <code>&lt;nav&gt;</code>, <code>&lt;article&gt;</code>) from generic <code>&lt;div&gt;</code> containers for assistive technologies?</li>
+</ol>
+<div style="display:flex;justify-content:space-between;margin-top:2.5rem;padding-top:1rem;border-top:1px solid var(--border);"><a href="preface.html">&larr; Preface</a><a href="02-modern-css3-responsive-design.html">Ch 2: Modern CSS3 &amp; Responsive UI &rarr;</a></div>
+    <footer class="site-footer">Copyright &copy; 2026 Yau Ka Cheung. All rights reserved.</footer>
+  </main>
+  <script src="assets/search.js"></script>
+</body>
+</html>

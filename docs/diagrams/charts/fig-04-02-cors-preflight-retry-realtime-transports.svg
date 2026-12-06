@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 520" width="960" height="520" role="img" aria-label="Figure 4.2: CORS Preflight Handshake &amp; Real-Time Transport Selection">
+  <defs>
+    <linearGradient id="bgGrad" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#0b132b"/>
+      <stop offset="100%" stop-color="#1e293b"/>
+    </linearGradient>
+    <marker id="arrowCyan" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 1 L 10 5 L 0 9 z" fill="#38bdf8"/></marker>
+    <marker id="arrowAmber" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 1 L 10 5 L 0 9 z" fill="#f59e0b"/></marker>
+    <marker id="arrowGreen" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 1 L 10 5 L 0 9 z" fill="#34d399"/></marker>
+    <marker id="arrowPurple" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 1 L 10 5 L 0 9 z" fill="#a78bfa"/></marker>
+  </defs>
+  <rect width="960" height="520" rx="12" fill="url(#bgGrad)"/>
+  <text x="36" y="42" fill="#f8fafc" font-family="system-ui, -apple-system, sans-serif" font-size="21" font-weight="700">Figure 4.2: CORS Preflight Handshake &amp; Real-Time Transport Selection</text>
+  <text x="36" y="66" fill="#94a3b8" font-family="system-ui, -apple-system, sans-serif" font-size="13">How browsers authorize cross-origin JSON requests and when to choose Fetch, SSE, or WebSockets</text>
+  <line x1="36" y1="80" x2="924" y2="80" stroke="#334155" stroke-width="1"/>
+  <rect x="40" y="105" width="420" height="225" rx="10" fill="#1e293b" stroke="#38bdf8" stroke-width="2"/>
+  <text x="54" y="131" fill="#e2e8f0" font-family="system-ui, -apple-system, sans-serif" font-size="14" font-weight="700">CORS Preflight (Cross-Origin POST/PUT)</text>
+  <text x="54" y="153" fill="#cbd5e1" font-family="ui-monospace, Menlo, monospace" font-size="12">1. Browser -&gt; Server: OPTIONS /api/v1/products</text>
+  <text x="54" y="173" fill="#cbd5e1" font-family="ui-monospace, Menlo, monospace" font-size="12">   Origin: http://localhost:5173</text>
+  <text x="54" y="193" fill="#cbd5e1" font-family="ui-monospace, Menlo, monospace" font-size="12">   Access-Control-Request-Method: POST</text>
+  <text x="54" y="213" fill="#cbd5e1" font-family="ui-monospace, Menlo, monospace" font-size="12">2. Server -&gt; Browser: 204 No Content</text>
+  <text x="54" y="233" fill="#cbd5e1" font-family="ui-monospace, Menlo, monospace" font-size="12">   Access-Control-Allow-Origin: http://localhost:5173</text>
+  <text x="54" y="253" fill="#cbd5e1" font-family="ui-monospace, Menlo, monospace" font-size="12">   Access-Control-Allow-Methods: GET, POST, PUT</text>
+  <text x="54" y="273" fill="#cbd5e1" font-family="ui-monospace, Menlo, monospace" font-size="12">3. Browser sends actual POST JSON request</text>
+  <rect x="500" y="105" width="420" height="225" rx="10" fill="#1e293b" stroke="#34d399" stroke-width="2"/>
+  <text x="514" y="131" fill="#e2e8f0" font-family="system-ui, -apple-system, sans-serif" font-size="14" font-weight="700">Transport Pattern Comparison</text>
+  <text x="514" y="153" fill="#cbd5e1" font-family="ui-monospace, Menlo, monospace" font-size="12">Fetch API (HTTP):</text>
+  <text x="514" y="173" fill="#cbd5e1" font-family="ui-monospace, Menlo, monospace" font-size="12">  Request-response CRUD + AbortSignal.timeout()</text>
+  <text x="514" y="193" fill="#cbd5e1" font-family="ui-monospace, Menlo, monospace" font-size="12">Server-Sent Events (SSE / EventSource):</text>
+  <text x="514" y="213" fill="#cbd5e1" font-family="ui-monospace, Menlo, monospace" font-size="12">  One-way server push (logs, tickers, AI streams)</text>
+  <text x="514" y="233" fill="#cbd5e1" font-family="ui-monospace, Menlo, monospace" font-size="12">WebSockets (ws:// / wss://):</text>
+  <text x="514" y="253" fill="#cbd5e1" font-family="ui-monospace, Menlo, monospace" font-size="12">  Full-duplex bidirectional (chat, collab docs)</text>
+  <text x="514" y="273" fill="#cbd5e1" font-family="ui-monospace, Menlo, monospace" font-size="12">Async Generators: for await...of pagination</text>
+  <rect x="40" y="355" width="880" height="130" rx="10" fill="#172033" stroke="#f59e0b" stroke-width="2"/>
+  <text x="54" y="381" fill="#e2e8f0" font-family="system-ui, -apple-system, sans-serif" font-size="14" font-weight="700">Resilient Retry &amp; Error Normalization Rule</text>
+  <text x="54" y="403" fill="#cbd5e1" font-family="ui-monospace, Menlo, monospace" font-size="12">Retry only network failures or 5xx responses with exponential backoff; never auto-retry 400/401/404</text>
+  <text x="54" y="423" fill="#cbd5e1" font-family="ui-monospace, Menlo, monospace" font-size="12">Centralize Fetch calls in an apiRequest() wrapper that normalizes non-2xx JSON into HttpError.</text>
+</svg>

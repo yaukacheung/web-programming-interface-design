@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 520" width="960" height="520" role="img" aria-label="Figure 10.1: API Validation, Authentication, and Defense-in-Depth">
+  <defs>
+    <linearGradient id="bgGrad" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#0f172a"/>
+      <stop offset="100%" stop-color="#1e293b"/>
+    </linearGradient>
+    <marker id="arrowCyan" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 1 L 10 5 L 0 9 z" fill="#38bdf8"/></marker>
+    <marker id="arrowAmber" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 1 L 10 5 L 0 9 z" fill="#f59e0b"/></marker>
+    <marker id="arrowGreen" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 1 L 10 5 L 0 9 z" fill="#34d399"/></marker>
+    <marker id="arrowPurple" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 1 L 10 5 L 0 9 z" fill="#a78bfa"/></marker>
+  </defs>
+  <rect width="960" height="520" rx="12" fill="url(#bgGrad)"/>
+  <text x="36" y="42" fill="#f8fafc" font-family="system-ui, -apple-system, sans-serif" font-size="22" font-weight="700">Figure 10.1: API Validation, Authentication, and Defense-in-Depth</text>
+  <text x="36" y="66" fill="#94a3b8" font-family="system-ui, -apple-system, sans-serif" font-size="13">Request filtering from TLS termination through CORS, rate limiting, Joi validation, and RBAC</text>
+  <line x1="36" y1="80" x2="924" y2="80" stroke="#334155" stroke-width="1"/>
+  <rect x="35" y="115" width="165" height="165" rx="10" fill="#1e293b" stroke="#38bdf8" stroke-width="2"/>
+  <text x="49" y="141" fill="#e2e8f0" font-family="system-ui, -apple-system, sans-serif" font-size="14" font-weight="700">1. Edge / CORS</text>
+  <text x="49" y="163" fill="#cbd5e1" font-family="ui-monospace, Menlo, monospace" font-size="12">Origin Allowlist</text>
+  <text x="49" y="183" fill="#cbd5e1" font-family="ui-monospace, Menlo, monospace" font-size="12">Rate Limiter</text>
+  <text x="49" y="203" fill="#cbd5e1" font-family="ui-monospace, Menlo, monospace" font-size="12">Helmet Headers</text>
+  <text x="49" y="223" fill="#cbd5e1" font-family="ui-monospace, Menlo, monospace" font-size="12">TLS 1.3 Only</text>
+  <rect x="225" y="115" width="175" height="165" rx="10" fill="#1e293b" stroke="#a78bfa" stroke-width="2"/>
+  <text x="239" y="141" fill="#e2e8f0" font-family="system-ui, -apple-system, sans-serif" font-size="14" font-weight="700">2. AuthN / JWT</text>
+  <text x="239" y="163" fill="#cbd5e1" font-family="ui-monospace, Menlo, monospace" font-size="12">Bearer Token or</text>
+  <text x="239" y="183" fill="#cbd5e1" font-family="ui-monospace, Menlo, monospace" font-size="12">HttpOnly Cookie</text>
+  <text x="239" y="203" fill="#cbd5e1" font-family="ui-monospace, Menlo, monospace" font-size="12">Verify Signature</text>
+  <text x="239" y="223" fill="#cbd5e1" font-family="ui-monospace, Menlo, monospace" font-size="12">Check Expiry</text>
+  <rect x="425" y="115" width="185" height="165" rx="10" fill="#1e293b" stroke="#f59e0b" stroke-width="2"/>
+  <text x="439" y="141" fill="#e2e8f0" font-family="system-ui, -apple-system, sans-serif" font-size="14" font-weight="700">3. Joi Validation</text>
+  <text x="439" y="163" fill="#cbd5e1" font-family="ui-monospace, Menlo, monospace" font-size="12">params / query /</text>
+  <text x="439" y="183" fill="#cbd5e1" font-family="ui-monospace, Menlo, monospace" font-size="12">payload schemas</text>
+  <text x="439" y="203" fill="#cbd5e1" font-family="ui-monospace, Menlo, monospace" font-size="12">Strip unknown keys</text>
+  <text x="439" y="223" fill="#cbd5e1" font-family="ui-monospace, Menlo, monospace" font-size="12">Reject 400 early</text>
+  <rect x="635" y="115" width="290" height="165" rx="10" fill="#1e293b" stroke="#34d399" stroke-width="2"/>
+  <text x="649" y="141" fill="#e2e8f0" font-family="system-ui, -apple-system, sans-serif" font-size="14" font-weight="700">4. Controller &amp; Errors</text>
+  <text x="649" y="163" fill="#cbd5e1" font-family="ui-monospace, Menlo, monospace" font-size="12">Business Logic &amp; RBAC</text>
+  <text x="649" y="183" fill="#cbd5e1" font-family="ui-monospace, Menlo, monospace" font-size="12">Parameterized SQL / Sanitized Mongo</text>
+  <text x="649" y="203" fill="#cbd5e1" font-family="ui-monospace, Menlo, monospace" font-size="12">Argon2id / bcrypt salted digests</text>
+  <text x="649" y="223" fill="#cbd5e1" font-family="ui-monospace, Menlo, monospace" font-size="12">@hapi/boom / centralized 500 mask</text>
+  <line x1="200" y1="195" x2="225" y2="195" stroke="#38bdf8" stroke-width="2.5" marker-end="url(#arrowCyan)"/>
+  <line x1="400" y1="195" x2="425" y2="195" stroke="#a78bfa" stroke-width="2.5" marker-end="url(#arrowPurple)"/>
+  <line x1="610" y1="195" x2="635" y2="195" stroke="#f59e0b" stroke-width="2.5" marker-end="url(#arrowAmber)"/>
+  <rect x="35" y="320" width="890" height="160" rx="10" fill="#172033" stroke="#ef4444" stroke-width="2"/>
+  <text x="49" y="346" fill="#e2e8f0" font-family="system-ui, -apple-system, sans-serif" font-size="14" font-weight="700">API Hardening Checklist</text>
+  <text x="49" y="368" fill="#cbd5e1" font-family="ui-monospace, Menlo, monospace" font-size="12">Mask internal stack traces and database errors in production responses</text>
+  <text x="49" y="388" fill="#cbd5e1" font-family="ui-monospace, Menlo, monospace" font-size="12">Pair explicit CORS origin allowlists with credentialed browser requests</text>
+  <text x="49" y="408" fill="#cbd5e1" font-family="ui-monospace, Menlo, monospace" font-size="12">Verify resource ownership on every read, update, and delete handler</text>
+</svg>

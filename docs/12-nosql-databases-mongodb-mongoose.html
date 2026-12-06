@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Ch 12: MongoDB 8/9 &amp; Mongoose 9 — Web Programming and Interface Design</title>
+  <link rel="stylesheet" href="assets/style.css"/>
+</head>
+<body data-prefix="">
+
+    <nav class="sidebar" aria-label="Book Navigation">
+      <div class="brand"><a href="index.html">Web Programming &amp; Interface Design</a></div>
+      <input type="search" id="search-box" placeholder="Search chapters &amp; labs..." aria-label="Search site"/>
+      <div id="search-results" class="search-results"></div>
+      <h3>Front Matter</h3>
+      <ul>
+        <li><a href="index.html">Overview</a></li>
+        <li><a href="preface.html">Preface</a></li>
+        <li><a href="syllabus-mapping.html">16-Week Syllabus Mapping</a></li>
+        <li><a href="playground.html">Interactive Demo Playground</a></li>
+      </ul>
+      <h3>Chapters</h3>
+      <ul>
+      <li><a href="01-web-architecture-and-semantic-html5.html">Ch 1: Web Architecture &amp; HTML5</a></li>
+      <li><a href="02-modern-css3-responsive-design.html">Ch 2: Modern CSS3 &amp; Responsive UI</a></li>
+      <li><a href="03-javascript-es6-dom-client-storage.html">Ch 3: ES2025+ JS, DOM &amp; Storage</a></li>
+      <li><a href="04-asynchronous-js-json-fetch.html">Ch 4: Async JS, JSON &amp; Fetch</a></li>
+      <li><a href="05-react-fundamentals-vite-components.html">Ch 5: React 19 &amp; Vite 8</a></li>
+      <li><a href="06-react-hooks-routing-styling.html">Ch 6: Hooks, Actions &amp; Router</a></li>
+      <li><a href="07-advanced-react-ux-accessibility.html">Ch 7: Context, Hooks &amp; WCAG 2.2</a></li>
+      <li><a href="08-nodejs-runtime-modules-http.html">Ch 8: Node.js 26 LTS &amp; HTTP</a></li>
+      <li><a href="09-restful-apis-expressjs-and-hapijs.html">Ch 9: Express 5 &amp; Hapi 21 APIs</a></li>
+      <li><a href="10-api-validation-security-cors.html">Ch 10: Joi, Auth, Security &amp; CORS</a></li>
+      <li><a href="11-relational-databases-mysql-mariadb.html">Ch 11: MySQL 8.4 &amp; MariaDB</a></li>
+      <li><a href="12-nosql-databases-mongodb-mongoose.html">Ch 12: MongoDB 8/9 &amp; Mongoose 9</a></li>
+      <li><a href="13-fullstack-integration-testing-typescript.html">Ch 13: Full-Stack, Testing &amp; TS</a></li>
+      <li><a href="14-production-hosting-lemp-nginx-cloud.html">Ch 14: LEMP, Nginx &amp; Cloud Hosting</a></li>
+      </ul>
+      <h3>Hands-On Lab Manual</h3>
+      <ul>
+      <li><a href="labs/week-01-lab.html">Week 1 Lab</a></li>
+      <li><a href="labs/week-02-lab.html">Week 2 Lab</a></li>
+      <li><a href="labs/week-03-lab.html">Week 3 Lab</a></li>
+      <li><a href="labs/week-04-lab.html">Week 4 Lab</a></li>
+      <li><a href="labs/week-05-lab.html">Week 5 Lab</a></li>
+      <li><a href="labs/week-06-lab.html">Week 6 Lab</a></li>
+      <li><a href="labs/week-07-lab.html">Week 7 Lab</a></li>
+      <li><a href="labs/week-09-lab.html">Week 9 Lab</a></li>
+      <li><a href="labs/week-10-lab.html">Week 10 Lab</a></li>
+      <li><a href="labs/week-11-lab.html">Week 11 Lab</a></li>
+      <li><a href="labs/week-12-lab.html">Week 12 Lab</a></li>
+      <li><a href="labs/week-13-lab.html">Week 13 Lab</a></li>
+      <li><a href="labs/week-14-lab.html">Week 14 Lab</a></li>
+      <li><a href="labs/week-15-lab.html">Week 15 Lab</a></li>
+      </ul>
+      <h3>Reference</h3>
+      <ul>
+        <li><a href="diagrams-index.html">Diagrams &amp; Figures</a></li>
+        <li><a href="appendix-a.html">Appendix A: Toolchain &amp; LEMP</a></li>
+        <li><a href="glossary.html">Glossary</a></li>
+        <li><a href="references.html">References</a></li>
+      </ul>
+    </nav>
+  <main>
+<h1>Chapter 12: NoSQL Document Databases: MongoDB 8/9 and Mongoose 9</h1>
+<h2>Learning Objectives</h2>
+<ul>
+<li>Compare relational (SQL) and document (NoSQL) data models across schema flexibility, joins, horizontal scaling, and transactional guarantees.</li>
+<li>Model application entities in <strong>MongoDB 8.0 / 9.0</strong> using embedded subdocuments versus <code>ObjectId</code> references.</li>
+<li>Build validated schemas, models, indexes, and CRUD services using <strong>Mongoose 9</strong> with Express.js 5 and Hapi.js 21.</li>
+<li>Prevent NoSQL operator injection using Mongoose query sanitization (<code>sanitizeFilter</code>) and Joi input validation.</li>
+</ul>
+<h2>12.1 Document Model, BSON, and SQL vs. NoSQL Trade-Offs</h2>
+<p><strong>MongoDB</strong> (v8.0 LTS and v9.0 released in 2026) stores records as <strong>BSON</strong> (Binary JSON) documents grouped into collections. Each document carries an immutable <code>_id</code> primary key (defaulting to a 12-byte timestamped <code>ObjectId</code>) and can hold nested objects and arrays directly without rigid table migrations.</p>
+<div class="table-wrap"><table>
+<tr><th>Criterion</th><th>MySQL 8.4 / MariaDB 11.8 (SQL)</th><th>MongoDB 8.0 / 9.0 (NoSQL)</th></tr>
+<tr><td>Data Unit</td><td>Normalized rows across tables</td><td>Hierarchical BSON documents in collections</td></tr>
+<tr><td>Schema Enforcement</td><td>Strict DDL columns &amp; constraints</td><td>Flexible; enforced via JSON Schema / Mongoose</td></tr>
+<tr><td>Relationships</td><td>Foreign keys &amp; multi-table <code>JOIN</code></td><td>Embedding (1:Few) or <code>ObjectId</code> + <code>.populate()</code> / <code>$lookup</code></td></tr>
+<tr><td>Scaling Pattern</td><td>Vertical + read replicas</td><td>Native horizontal sharding &amp; replica sets</td></tr>
+<tr><td>Ideal Use Cases</td><td>Ledgers, ERP, complex relational reporting</td><td>Catalogs, CMS, IoT telemetry, rapid-iteration APIs</td></tr>
+</table></div>
+<p><figure class="diagram"><img src="diagrams/charts/fig-12-01-mongodb-embedding-vs-referencing.svg" alt="Figure 12.1: MongoDB 8/9 Document Modeling: Embedding vs. Referencing" loading="lazy"/></figure></p>
+<p><em>Figure 12.1: MongoDB 8/9 Document Modeling: Embedding vs. Referencing</em></p>
+<h2>12.2 Embedding vs. Referencing and Mongoose 9</h2>
+<p>Design MongoDB schemas around <strong>application access patterns</strong>:</p>
+<ul>
+<li><strong>Embed</strong> when child data is bounded (1:Few), always read together with the parent, and rarely queried independently (for example, shipping addresses inside a <code>User</code> document).</li>
+<li><strong>Reference</strong> (<code>ObjectId</code> with <code>ref</code>) when child collections grow unbounded (1:Many or M:N, such as reviews, orders, or products) so individual documents never approach MongoDB&#x27;s 16 MB BSON limit.</li>
+</ul>
+<pre><code class="lang-javascript">import mongoose from &quot;mongoose&quot;;
+
+mongoose.set(&quot;sanitizeFilter&quot;, true);
+
+const productSchema = new mongoose.Schema(
+  {
+    sku: { type: String, required: true, unique: true, trim: true },
+    name: { type: String, required: true, trim: true },
+    priceCents: { type: Number, required: true, min: 1 },
+    tags: [{ type: String, lowercase: true }],
+  },
+  { timestamps: true }
+);
+
+productSchema.index({ name: &quot;text&quot;, tags: 1 });
+
+export const Product = mongoose.model(&quot;Product&quot;, productSchema);
+
+export async function listProducts(tag) {
+  const filter = tag ? { tags: String(tag) } : {};
+  return Product.find(filter).sort({ createdAt: -1 }).lean();
+}</code></pre>
+<h3>12.2.1 Query Performance and Aggregation Pipelines</h3>
+<p>Using <code>.lean()</code> on read-only queries skips Mongoose document hydration and returns plain JavaScript objects, cutting memory overhead significantly. For multi-stage analytics—such as grouping revenue by category—use MongoDB&#x27;s <strong>Aggregation Pipeline</strong> (<code>$match</code>, <code>$group</code>, <code>$sort</code>, <code>$project</code>) backed by compound indexes verified with <code>.explain(&quot;executionStats&quot;)</code>.</p>
+<h2>12.3 Aggregation Pipelines for Real-Time Analytics</h2>
+<p>When an API needs summary metrics—such as average price and inventory count per product category—execute a MongoDB Aggregation Pipeline inside the database engine rather than streaming thousands of documents into Node.js memory:</p>
+<pre><code class="lang-javascript">export async function getCategorySummary() {
+  return Product.aggregate([
+    { $match: { priceCents: { $gt: 0 } } },
+    {
+      $group: {
+        _id: &quot;$category&quot;,
+        productCount: { $sum: 1 },
+        avgPriceCents: { $avg: &quot;$priceCents&quot; },
+      },
+    },
+    { $sort: { productCount: -1 } },
+  ]);
+}</code></pre>
+<h2>12.4 Connection Lifecycle, Timeouts, and Atlas vs. Self-Managed Hosting</h2>
+<p>Always configure explicit <code>serverSelectionTimeoutMS</code> and <code>maxPoolSize</code> options in <code>mongoose.connect(uri, options)</code> so failed database connections surface rapidly during startup rather than hanging requests for 30+ seconds. Whether hosting on managed <strong>MongoDB Atlas</strong> (with IP allowlists and SCRAM-SHA-256 credentials) or self-managed <strong>MongoDB 8.0/9.0 on Ubuntu LTS</strong>, enable authentication (<code>security.authorization: enabled</code> in <code>/etc/mongod.conf</code>) and restrict <code>net.bindIp</code> to loopback (<code>127.0.0.1</code>) unless peered over a private VPC.</p>
+<h2>12.5 Complete Node.js MongoDB &amp; Mongoose CRUD Reference</h2>
+<p>Comparing native MongoDB query operators with Mongoose 9 model methods clarifies how filters, projections, updates, and deletions execute:</p>
+<div class="table-wrap"><table>
+<tr><th>Operation</th><th>Mongoose 9 Pattern</th><th>Notes</th></tr>
+<tr><td>Create</td><td><code>await Product.create({ sku, name, priceCents })</code></td><td>Runs schema validators automatically</td></tr>
+<tr><td>Read + Filter</td><td><code>await Product.find({ priceCents: { $gte: 5000 } }).select(&quot;sku name priceCents&quot;).sort({ priceCents: 1 }).limit(20).lean()</code></td><td>Uses projection and <code>.lean()</code> for speed</td></tr>
+<tr><td>Update</td><td><code>await Product.findByIdAndUpdate(id, { $set: { priceCents: 14900 } }, { new: true, runValidators: true })</code></td><td>Always pass <code>runValidators: true</code> on updates</td></tr>
+<tr><td>Delete</td><td><code>await Product.findByIdAndDelete(id)</code></td><td>Returns deleted doc or <code>null</code> (map <code>null</code> to HTTP <code>404</code>)</td></tr>
+<tr><td>Index</td><td><code>productSchema.index({ category: 1, priceCents: 1 })</code></td><td>Eliminates collection scans (<code>COLLSCAN</code>)</td></tr>
+</table></div>
+<h2>12.6 Multi-Document Transactions, Pagination, and Schema Validation</h2>
+<p>MongoDB 8/9 supports multi-document ACID transactions across replica sets (including MongoDB Atlas clusters) using <code>mongoose.startSession()</code>:</p>
+<pre><code class="lang-javascript">export async function transferInventory(fromId, toId, qty) {
+  const session = await mongoose.startSession();
+  try {
+    await session.withTransaction(async () =&gt; {
+      const src = await Product.findOneAndUpdate(
+        { _id: fromId, stock: { $gte: qty } },
+        { $inc: { stock: -qty } },
+        { new: true, session }
+      );
+      if (!src) throw new Error(&quot;Insufficient source inventory&quot;);
+      await Product.updateOne({ _id: toId }, { $inc: { stock: qty } }, { session });
+    });
+  } finally {
+    await session.endSession();
+  }
+}</code></pre>
+<h3>12.6.1 Cursor-Based Pagination vs. <code>skip()</code></h3>
+<p>On collections exceeding tens of thousands of documents, <code>Product.find().skip(50000).limit(20)</code> degrades linearly because MongoDB must scan and discard 50,000 index entries. Switch to <strong>cursor-based (keyset) pagination</strong> using an indexed <code>_id</code> or <code>createdAt</code> cursor (<code>Product.find({ _id: { $lt: lastSeenId } }).sort({ _id: -1 }).limit(20).lean()</code>) for constant-time <code>O(log N)</code> page loads at any depth.</p>
+<p><figure class="diagram"><img src="diagrams/charts/fig-12-02-mongodb-aggregation-pipeline-cursor-pagination.svg" alt="Figure 12.2: MongoDB Aggregation Pipeline &amp; Cursor-Based Pagination" loading="lazy"/></figure></p>
+<p><em>Figure 12.2: MongoDB Aggregation Pipeline &amp; Cursor-Based Pagination</em></p>
+<p>Figure 12.2 shows how MongoDB executes server-side analytics and deep pagination efficiently. Placing <code>$match</code> at the front of an Aggregation Pipeline leverages indexes to discard irrelevant documents before <code>$group</code> and <code>$sort</code> compute summary metrics inside the database engine. For paginated feeds, cursor-based filtering (<code>_id &lt; lastSeenId</code>) maintains <code>O(log N)</code> performance even on page 1,000, avoiding the linear degradation of <code>.skip()</code>.</p>
+<h2>Review Questions</h2>
+<ol>
+<li>Under what data cardinality should you embed subdocuments instead of referencing separate collections in MongoDB?</li>
+<li>What is the maximum BSON document size in MongoDB, and how does it influence schema design?</li>
+<li>How does <code>mongoose.set(&quot;sanitizeFilter&quot;, true)</code> harden Mongoose 9 applications against operator injection?</li>
+<li>Why does calling <code>.lean()</code> improve throughput on read-only REST <code>GET</code> endpoints?</li>
+<li>When would an engineering team choose a hybrid persistence architecture combining both MySQL and MongoDB?</li>
+</ol>
+<div style="display:flex;justify-content:space-between;margin-top:2.5rem;padding-top:1rem;border-top:1px solid var(--border);"><a href="11-relational-databases-mysql-mariadb.html">&larr; Ch 11: MySQL 8.4 &amp; MariaDB</a><a href="13-fullstack-integration-testing-typescript.html">Ch 13: Full-Stack, Testing &amp; TS &rarr;</a></div>
+    <footer class="site-footer">Copyright &copy; 2026 Yau Ka Cheung. All rights reserved.</footer>
+  </main>
+  <script src="assets/search.js"></script>
+</body>
+</html>

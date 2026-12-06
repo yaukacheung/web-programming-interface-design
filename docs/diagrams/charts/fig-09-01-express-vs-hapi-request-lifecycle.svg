@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 520" width="960" height="520" role="img" aria-label="Figure 9.1: REST API Architecture: Express.js 5 vs. Hapi.js 21">
+  <defs>
+    <linearGradient id="bgGrad" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#0f172a"/>
+      <stop offset="100%" stop-color="#1e293b"/>
+    </linearGradient>
+    <marker id="arrowCyan" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 1 L 10 5 L 0 9 z" fill="#38bdf8"/></marker>
+    <marker id="arrowAmber" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 1 L 10 5 L 0 9 z" fill="#f59e0b"/></marker>
+    <marker id="arrowGreen" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 1 L 10 5 L 0 9 z" fill="#34d399"/></marker>
+    <marker id="arrowPurple" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 1 L 10 5 L 0 9 z" fill="#a78bfa"/></marker>
+  </defs>
+  <rect width="960" height="520" rx="12" fill="url(#bgGrad)"/>
+  <text x="36" y="42" fill="#f8fafc" font-family="system-ui, -apple-system, sans-serif" font-size="22" font-weight="700">Figure 9.1: REST API Architecture: Express.js 5 vs. Hapi.js 21</text>
+  <text x="36" y="66" fill="#94a3b8" font-family="system-ui, -apple-system, sans-serif" font-size="13">Comparing Express middleware pipelines with Hapi configuration-centric request lifecycles</text>
+  <line x1="36" y1="80" x2="924" y2="80" stroke="#334155" stroke-width="1"/>
+  <rect x="40" y="105" width="420" height="240" rx="10" fill="#1e293b" stroke="#38bdf8" stroke-width="2"/>
+  <text x="54" y="131" fill="#e2e8f0" font-family="system-ui, -apple-system, sans-serif" font-size="14" font-weight="700">Express.js 5 (Middleware Pipeline)</text>
+  <text x="54" y="153" fill="#cbd5e1" font-family="ui-monospace, Menlo, monospace" font-size="12">Incoming HTTP Request</text>
+  <text x="54" y="173" fill="#cbd5e1" font-family="ui-monospace, Menlo, monospace" font-size="12">  -&gt; helmet() / cors() / express.json()</text>
+  <text x="54" y="193" fill="#cbd5e1" font-family="ui-monospace, Menlo, monospace" font-size="12">  -&gt; Router match: app.get('/api/*splat')</text>
+  <text x="54" y="213" fill="#cbd5e1" font-family="ui-monospace, Menlo, monospace" font-size="12">  -&gt; async (req, res) =&gt; { ... }</text>
+  <text x="54" y="233" fill="#cbd5e1" font-family="ui-monospace, Menlo, monospace" font-size="12">     (v5 auto-forwards rejected Promises!)</text>
+  <text x="54" y="253" fill="#cbd5e1" font-family="ui-monospace, Menlo, monospace" font-size="12">  -&gt; Error Middleware (err, req, res, next)</text>
+  <text x="54" y="273" fill="#cbd5e1" font-family="ui-monospace, Menlo, monospace" font-size="12">Strength: Minimalist, huge npm ecosystem</text>
+  <rect x="500" y="105" width="420" height="240" rx="10" fill="#1e293b" stroke="#34d399" stroke-width="2"/>
+  <text x="514" y="131" fill="#e2e8f0" font-family="system-ui, -apple-system, sans-serif" font-size="14" font-weight="700">Hapi.js 21 (Configuration Lifecycle)</text>
+  <text x="514" y="153" fill="#cbd5e1" font-family="ui-monospace, Menlo, monospace" font-size="12">Incoming HTTP Request</text>
+  <text x="514" y="173" fill="#cbd5e1" font-family="ui-monospace, Menlo, monospace" font-size="12">  -&gt; onRequest -&gt; Route Match</text>
+  <text x="514" y="193" fill="#cbd5e1" font-family="ui-monospace, Menlo, monospace" font-size="12">  -&gt; Auth -&gt; Joi Payload/Param Validation</text>
+  <text x="514" y="213" fill="#cbd5e1" font-family="ui-monospace, Menlo, monospace" font-size="12">  -&gt; Pre-handlers -&gt; handler(request, h)</text>
+  <text x="514" y="233" fill="#cbd5e1" font-family="ui-monospace, Menlo, monospace" font-size="12">  -&gt; h.response(data).code(201)</text>
+  <text x="514" y="253" fill="#cbd5e1" font-family="ui-monospace, Menlo, monospace" font-size="12">  -&gt; onPreResponse (@hapi/boom errors)</text>
+  <text x="514" y="273" fill="#cbd5e1" font-family="ui-monospace, Menlo, monospace" font-size="12">Strength: Batteries-included, strict contracts</text>
+  <rect x="40" y="370" width="880" height="115" rx="10" fill="#172033" stroke="#f59e0b" stroke-width="2"/>
+  <text x="54" y="396" fill="#e2e8f0" font-family="system-ui, -apple-system, sans-serif" font-size="14" font-weight="700">Shared RESTful API Design Principles</text>
+  <text x="54" y="418" fill="#cbd5e1" font-family="ui-monospace, Menlo, monospace" font-size="12">Noun-based plural URIs (/api/v1/products/:id) | Standard verbs (GET, POST, PUT/PATCH, DELETE)</text>
+  <text x="54" y="438" fill="#cbd5e1" font-family="ui-monospace, Menlo, monospace" font-size="12">Accurate HTTP status codes: 200 OK, 201 Created, 204 No Content, 400 Bad Request, 401/403, 404, 409, 500</text>
+</svg>

@@ -1,0 +1,16 @@
+# Private instructor solutions, grading rubrics, and LMS exam banks
+instructor/
+
+# Local reference materials (do not publish to public GitHub repo)
+ref/
+
+# macOS and editor files
+.DS_Store
+*.swp
+.vscode/
+
+# Node / Python build caches
+node_modules/
+__pycache__/
+*.pyc
+.env

@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Ch 11: MySQL 8.4 &amp; MariaDB — Web Programming and Interface Design</title>
+  <link rel="stylesheet" href="assets/style.css"/>
+</head>
+<body data-prefix="">
+
+    <nav class="sidebar" aria-label="Book Navigation">
+      <div class="brand"><a href="index.html">Web Programming &amp; Interface Design</a></div>
+      <input type="search" id="search-box" placeholder="Search chapters &amp; labs..." aria-label="Search site"/>
+      <div id="search-results" class="search-results"></div>
+      <h3>Front Matter</h3>
+      <ul>
+        <li><a href="index.html">Overview</a></li>
+        <li><a href="preface.html">Preface</a></li>
+        <li><a href="syllabus-mapping.html">16-Week Syllabus Mapping</a></li>
+        <li><a href="playground.html">Interactive Demo Playground</a></li>
+      </ul>
+      <h3>Chapters</h3>
+      <ul>
+      <li><a href="01-web-architecture-and-semantic-html5.html">Ch 1: Web Architecture &amp; HTML5</a></li>
+      <li><a href="02-modern-css3-responsive-design.html">Ch 2: Modern CSS3 &amp; Responsive UI</a></li>
+      <li><a href="03-javascript-es6-dom-client-storage.html">Ch 3: ES2025+ JS, DOM &amp; Storage</a></li>
+      <li><a href="04-asynchronous-js-json-fetch.html">Ch 4: Async JS, JSON &amp; Fetch</a></li>
+      <li><a href="05-react-fundamentals-vite-components.html">Ch 5: React 19 &amp; Vite 8</a></li>
+      <li><a href="06-react-hooks-routing-styling.html">Ch 6: Hooks, Actions &amp; Router</a></li>
+      <li><a href="07-advanced-react-ux-accessibility.html">Ch 7: Context, Hooks &amp; WCAG 2.2</a></li>
+      <li><a href="08-nodejs-runtime-modules-http.html">Ch 8: Node.js 26 LTS &amp; HTTP</a></li>
+      <li><a href="09-restful-apis-expressjs-and-hapijs.html">Ch 9: Express 5 &amp; Hapi 21 APIs</a></li>
+      <li><a href="10-api-validation-security-cors.html">Ch 10: Joi, Auth, Security &amp; CORS</a></li>
+      <li><a href="11-relational-databases-mysql-mariadb.html">Ch 11: MySQL 8.4 &amp; MariaDB</a></li>
+      <li><a href="12-nosql-databases-mongodb-mongoose.html">Ch 12: MongoDB 8/9 &amp; Mongoose 9</a></li>
+      <li><a href="13-fullstack-integration-testing-typescript.html">Ch 13: Full-Stack, Testing &amp; TS</a></li>
+      <li><a href="14-production-hosting-lemp-nginx-cloud.html">Ch 14: LEMP, Nginx &amp; Cloud Hosting</a></li>
+      </ul>
+      <h3>Hands-On Lab Manual</h3>
+      <ul>
+      <li><a href="labs/week-01-lab.html">Week 1 Lab</a></li>
+      <li><a href="labs/week-02-lab.html">Week 2 Lab</a></li>
+      <li><a href="labs/week-03-lab.html">Week 3 Lab</a></li>
+      <li><a href="labs/week-04-lab.html">Week 4 Lab</a></li>
+      <li><a href="labs/week-05-lab.html">Week 5 Lab</a></li>
+      <li><a href="labs/week-06-lab.html">Week 6 Lab</a></li>
+      <li><a href="labs/week-07-lab.html">Week 7 Lab</a></li>
+      <li><a href="labs/week-09-lab.html">Week 9 Lab</a></li>
+      <li><a href="labs/week-10-lab.html">Week 10 Lab</a></li>
+      <li><a href="labs/week-11-lab.html">Week 11 Lab</a></li>
+      <li><a href="labs/week-12-lab.html">Week 12 Lab</a></li>
+      <li><a href="labs/week-13-lab.html">Week 13 Lab</a></li>
+      <li><a href="labs/week-14-lab.html">Week 14 Lab</a></li>
+      <li><a href="labs/week-15-lab.html">Week 15 Lab</a></li>
+      </ul>
+      <h3>Reference</h3>
+      <ul>
+        <li><a href="diagrams-index.html">Diagrams &amp; Figures</a></li>
+        <li><a href="appendix-a.html">Appendix A: Toolchain &amp; LEMP</a></li>
+        <li><a href="glossary.html">Glossary</a></li>
+        <li><a href="references.html">References</a></li>
+      </ul>
+    </nav>
+  <main>
+<h1>Chapter 11: Relational Databases: Entity-Relationship Modeling, MySQL 8.4, and MariaDB</h1>
+<h2>Learning Objectives</h2>
+<ul>
+<li>Translate application domain requirements into normalized (1NF–3NF) Entity-Relationship (ER) schemas with primary and foreign keys.</li>
+<li>Write DDL and DML queries in <strong>MySQL 8.4 LTS</strong> and <strong>MariaDB 11.8</strong>, including <code>INNER</code>/<code>LEFT</code> joins, composite indexes, and ACID transactions.</li>
+<li>Connect Express.js 5 and Hapi.js 21 APIs to MySQL/MariaDB using <code>mysql2/promise</code> connection pools.</li>
+<li>Eliminate SQL injection completely using parameterized prepared statements.</li>
+</ul>
+<h2>11.1 Entity-Relationship Modeling and Normalization</h2>
+<p>Relational Database Management Systems (RDBMS) such as <strong>MySQL 8.4 LTS</strong> and <strong>MariaDB 11.8</strong> store data in structured tables linked by foreign key constraints. Designing a clean relational schema starts with an Entity-Relationship (ER) model identifying entities, attributes, and cardinalities:</p>
+<ul>
+<li><strong>One-to-Many (<code>1:N</code>):</strong> One <code>user</code> places many <code>orders</code> (<code>orders.user_id</code> references <code>users.id</code>).</li>
+<li><strong>Many-to-Many (<code>M:N</code>):</strong> An <code>order</code> contains many <code>products</code>, and a <code>product</code> appears in many <code>orders</code>, resolved through a junction table (<code>order_items</code>).</li>
+</ul>
+<p>Normalizing through <strong>Third Normal Form (3NF)</strong> ensures atomic columns (1NF), no partial dependencies on composite keys (2NF), and no transitive non-key dependencies (3NF), preventing insert, update, and delete anomalies.</p>
+<p><figure class="diagram"><img src="diagrams/charts/fig-11-01-er-relational-schema-mysql.svg" alt="Figure 11.1: Relational ER Schema and MySQL 8.4 / MariaDB Integration" loading="lazy"/></figure></p>
+<p><em>Figure 11.1: Relational ER Schema and MySQL 8.4 / MariaDB Integration</em></p>
+<h2>11.2 SQL Schema Definition and Indexing</h2>
+<pre><code class="lang-sql">CREATE TABLE users (
+  id INT AUTO_INCREMENT PRIMARY KEY,
+  email VARCHAR(255) NOT NULL UNIQUE,
+  password_hash VARCHAR(255) NOT NULL,
+  role ENUM(&#x27;user&#x27;, &#x27;admin&#x27;) NOT NULL DEFAULT &#x27;user&#x27;,
+  created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+) ENGINE=InnoDB;
+
+CREATE TABLE products (
+  id INT AUTO_INCREMENT PRIMARY KEY,
+  sku VARCHAR(64) NOT NULL UNIQUE,
+  name VARCHAR(160) NOT NULL,
+  price_cents INT NOT NULL CHECK (price_cents &gt; 0),
+  stock_qty INT NOT NULL DEFAULT 0 CHECK (stock_qty &gt;= 0)
+) ENGINE=InnoDB;
+
+CREATE TABLE orders (
+  id INT AUTO_INCREMENT PRIMARY KEY,
+  user_id INT NOT NULL,
+  status VARCHAR(32) NOT NULL DEFAULT &#x27;pending&#x27;,
+  total_cents INT NOT NULL,
+  created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+  INDEX idx_orders_user_created (user_id, created_at),
+  CONSTRAINT fk_orders_user FOREIGN KEY (user_id) REFERENCES users(id) ON DELETE RESTRICT
+) ENGINE=InnoDB;</code></pre>
+<h2>11.3 Connecting Node.js APIs with <code>mysql2/promise</code></h2>
+<p>Use a connection pool (<code>mysql.createPool</code>) so concurrent HTTP requests reuse warm TCP connections to MySQL or MariaDB. Always pass user input as bound parameters (<code>?</code>) to <code>pool.execute()</code>, never via template string concatenation.</p>
+<pre><code class="lang-javascript">import mysql from &quot;mysql2/promise&quot;;
+
+export const pool = mysql.createPool({
+  host: process.env.DB_HOST || &quot;127.0.0.1&quot;,
+  user: process.env.DB_USER,
+  password: process.env.DB_PASSWORD,
+  database: process.env.DB_NAME,
+  waitForConnections: true,
+  connectionLimit: 10,
+});
+
+export async function createOrderTransaction(userId, productId, qty) {
+  const conn = await pool.getConnection();
+  try {
+    await conn.beginTransaction();
+    const [rows] = await conn.execute(
+      &quot;SELECT price_cents, stock_qty FROM products WHERE id = ? FOR UPDATE&quot;,
+      [productId]
+    );
+    if (rows.length === 0 || rows[0].stock_qty &lt; qty) {
+      throw new Error(&quot;Insufficient inventory&quot;);
+    }
+    const totalCents = rows[0].price_cents * qty;
+    await conn.execute(&quot;UPDATE products SET stock_qty = stock_qty - ? WHERE id = ?&quot;, [qty, productId]);
+    const [orderResult] = await conn.execute(
+      &quot;INSERT INTO orders (user_id, total_cents) VALUES (?, ?)&quot;,
+      [userId, totalCents]
+    );
+    await conn.commit();
+    return { orderId: orderResult.insertId, totalCents };
+  } catch (err) {
+    await conn.rollback();
+    throw err;
+  } finally {
+    conn.release();
+  }
+}</code></pre>
+<h2>11.4 Analyzing Query Plans with <code>EXPLAIN</code> and Avoiding N+1 Queries</h2>
+<p>Slow relational endpoints almost always trace back to missing indexes or <strong>N+1 query loops</strong> (running one query to fetch 50 orders, followed by 50 separate queries inside a <code>for</code> loop to load each order&#x27;s line items). Replace N+1 loops with a single <code>JOIN</code> or <code>WHERE order_id IN (...)</code> query, and verify index usage with <code>EXPLAIN</code>:</p>
+<pre><code class="lang-sql">EXPLAIN SELECT o.id, o.total_cents, u.email
+FROM orders o
+INNER JOIN users u ON u.id = o.user_id
+WHERE o.user_id = 42
+ORDER BY o.created_at DESC
+LIMIT 20;</code></pre>
+<p>Confirm the <code>type</code> column reports <code>ref</code> or <code>range</code> (never <code>ALL</code> full table scan on large tables) and <code>key</code> matches your composite index <code>idx_orders_user_created</code>.</p>
+<h2>11.5 Schema Migrations and Operational Safety</h2>
+<p>Never modify production MySQL/MariaDB tables by running ad-hoc <code>ALTER TABLE</code> statements manually. Track every schema change in versioned SQL migration files (<code>001_init_users.sql</code>, <code>002_add_orders_index.sql</code>), test rollbacks in staging, and configure separate least-privilege database users (<code>app_rw</code> for API queries without <code>DROP</code>/<code>GRANT</code> privileges; <code>migrator</code> solely for schema deployments).</p>
+<h2>11.6 Complete Node.js MySQL CRUD Reference (<code>mysql2/promise</code>)</h2>
+<p>Every core SQL operation maps cleanly onto parameterized <code>pool.execute()</code> calls in Node.js:</p>
+<pre><code class="lang-javascript">// CREATE (INSERT)
+const [ins] = await pool.execute(
+  &quot;INSERT INTO products (sku, name, price_cents, stock_qty) VALUES (?, ?, ?, ?)&quot;,
+  [&quot;KB-2026&quot;, &quot;Ergonomic Split Keyboard&quot;, 15900, 25]
+);
+
+// READ with WHERE, ORDER BY, and LIMIT/OFFSET
+const [rows] = await pool.execute(
+  &quot;SELECT id, sku, name, price_cents FROM products WHERE price_cents &gt;= ? ORDER BY price_cents ASC LIMIT ? OFFSET ?&quot;,
+  [5000, 20, 0]
+);
+
+// UPDATE
+const [upd] = await pool.execute(
+  &quot;UPDATE products SET price_cents = ? WHERE id = ?&quot;,
+  [14900, ins.insertId]
+);
+
+// DELETE
+const [del] = await pool.execute(&quot;DELETE FROM products WHERE id = ?&quot;, [ins.insertId]);</code></pre>
+<p>Always check <code>upd.affectedRows</code> and <code>del.affectedRows</code> to return HTTP <code>404 Not Found</code> when no matching row exists.</p>
+<h2>11.7 Relational Joins, Aggregations, and Connection Pool Tuning</h2>
+<p>Multi-table reporting relies on <code>INNER JOIN</code>, <code>LEFT JOIN</code>, <code>GROUP BY</code>, and <code>HAVING</code>. Use <code>LEFT JOIN</code> whenever parent records with zero matching child rows (such as products with zero orders) must still appear in the output:</p>
+<pre><code class="lang-sql">SELECT
+  p.sku,
+  p.name,
+  COALESCE(SUM(oi.qty), 0) AS units_sold,
+  COALESCE(SUM(oi.qty * p.price_cents), 0) AS revenue_cents
+FROM products p
+LEFT JOIN order_items oi ON oi.product_id = p.id
+GROUP BY p.id, p.sku, p.name
+HAVING units_sold &gt;= 0
+ORDER BY revenue_cents DESC
+LIMIT 25;</code></pre>
+<p>In production Node.js deployments, size <code>connectionLimit</code> conservatively (typically <code>10–20</code> per Node worker process) so clustered PM2 workers never exhaust MySQL&#x27;s <code>max_connections</code> limit, and enable <code>enableKeepAlive: true</code> to prevent idle TCP timeouts across cloud firewalls.</p>
+<p><figure class="diagram"><img src="diagrams/charts/fig-11-02-mysql-explain-btree-index-vs-n-plus-1.svg" alt="Figure 11.2: MySQL/MariaDB B-Tree Indexing &amp; Eliminating N+1 Queries" loading="lazy"/></figure></p>
+<p><em>Figure 11.2: MySQL/MariaDB B-Tree Indexing &amp; Eliminating N+1 Queries</em></p>
+<p>Figure 11.2 contrasts the two most common relational performance bottlenecks against their production fixes. Replacing per-row N+1 query loops with a single parameterized <code>JOIN</code> cuts network round-trips from 51 to 1, while adding a composite B-Tree index on <code>(user_id, created_at)</code> turns an <code>O(N)</code> full table scan (<code>EXPLAIN type = ALL</code>) into an <code>O(log N)</code> indexed seek (<code>type = ref</code>).</p>
+<h2>Review Questions</h2>
+<ol>
+<li>How is a many-to-many (<code>M:N</code>) relationship represented in a relational database schema?</li>
+<li>Why does storing monetary amounts as integer <code>price_cents</code> prevent floating-point rounding errors?</li>
+<li>How do parameterized prepared statements (<code>pool.execute(..., [params])</code>) prevent SQL injection?</li>
+<li>Explain the four ACID properties and why an e-commerce checkout requires <code>BEGIN</code>/<code>COMMIT</code>/<code>ROLLBACK</code>.</li>
+<li>How does a composite index on <code>(user_id, created_at)</code> accelerate order history queries?</li>
+</ol>
+<div style="display:flex;justify-content:space-between;margin-top:2.5rem;padding-top:1rem;border-top:1px solid var(--border);"><a href="10-api-validation-security-cors.html">&larr; Ch 10: Joi, Auth, Security &amp; CORS</a><a href="12-nosql-databases-mongodb-mongoose.html">Ch 12: MongoDB 8/9 &amp; Mongoose 9 &rarr;</a></div>
+    <footer class="site-footer">Copyright &copy; 2026 Yau Ka Cheung. All rights reserved.</footer>
+  </main>
+  <script src="assets/search.js"></script>
+</body>
+</html>

@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Glossary — Web Programming and Interface Design</title>
+  <link rel="stylesheet" href="assets/style.css"/>
+</head>
+<body data-prefix="">
+
+    <nav class="sidebar" aria-label="Book Navigation">
+      <div class="brand"><a href="index.html">Web Programming &amp; Interface Design</a></div>
+      <input type="search" id="search-box" placeholder="Search chapters &amp; labs..." aria-label="Search site"/>
+      <div id="search-results" class="search-results"></div>
+      <h3>Front Matter</h3>
+      <ul>
+        <li><a href="index.html">Overview</a></li>
+        <li><a href="preface.html">Preface</a></li>
+        <li><a href="syllabus-mapping.html">16-Week Syllabus Mapping</a></li>
+        <li><a href="playground.html">Interactive Demo Playground</a></li>
+      </ul>
+      <h3>Chapters</h3>
+      <ul>
+      <li><a href="01-web-architecture-and-semantic-html5.html">Ch 1: Web Architecture &amp; HTML5</a></li>
+      <li><a href="02-modern-css3-responsive-design.html">Ch 2: Modern CSS3 &amp; Responsive UI</a></li>
+      <li><a href="03-javascript-es6-dom-client-storage.html">Ch 3: ES2025+ JS, DOM &amp; Storage</a></li>
+      <li><a href="04-asynchronous-js-json-fetch.html">Ch 4: Async JS, JSON &amp; Fetch</a></li>
+      <li><a href="05-react-fundamentals-vite-components.html">Ch 5: React 19 &amp; Vite 8</a></li>
+      <li><a href="06-react-hooks-routing-styling.html">Ch 6: Hooks, Actions &amp; Router</a></li>
+      <li><a href="07-advanced-react-ux-accessibility.html">Ch 7: Context, Hooks &amp; WCAG 2.2</a></li>
+      <li><a href="08-nodejs-runtime-modules-http.html">Ch 8: Node.js 26 LTS &amp; HTTP</a></li>
+      <li><a href="09-restful-apis-expressjs-and-hapijs.html">Ch 9: Express 5 &amp; Hapi 21 APIs</a></li>
+      <li><a href="10-api-validation-security-cors.html">Ch 10: Joi, Auth, Security &amp; CORS</a></li>
+      <li><a href="11-relational-databases-mysql-mariadb.html">Ch 11: MySQL 8.4 &amp; MariaDB</a></li>
+      <li><a href="12-nosql-databases-mongodb-mongoose.html">Ch 12: MongoDB 8/9 &amp; Mongoose 9</a></li>
+      <li><a href="13-fullstack-integration-testing-typescript.html">Ch 13: Full-Stack, Testing &amp; TS</a></li>
+      <li><a href="14-production-hosting-lemp-nginx-cloud.html">Ch 14: LEMP, Nginx &amp; Cloud Hosting</a></li>
+      </ul>
+      <h3>Hands-On Lab Manual</h3>
+      <ul>
+      <li><a href="labs/week-01-lab.html">Week 1 Lab</a></li>
+      <li><a href="labs/week-02-lab.html">Week 2 Lab</a></li>
+      <li><a href="labs/week-03-lab.html">Week 3 Lab</a></li>
+      <li><a href="labs/week-04-lab.html">Week 4 Lab</a></li>
+      <li><a href="labs/week-05-lab.html">Week 5 Lab</a></li>
+      <li><a href="labs/week-06-lab.html">Week 6 Lab</a></li>
+      <li><a href="labs/week-07-lab.html">Week 7 Lab</a></li>
+      <li><a href="labs/week-09-lab.html">Week 9 Lab</a></li>
+      <li><a href="labs/week-10-lab.html">Week 10 Lab</a></li>
+      <li><a href="labs/week-11-lab.html">Week 11 Lab</a></li>
+      <li><a href="labs/week-12-lab.html">Week 12 Lab</a></li>
+      <li><a href="labs/week-13-lab.html">Week 13 Lab</a></li>
+      <li><a href="labs/week-14-lab.html">Week 14 Lab</a></li>
+      <li><a href="labs/week-15-lab.html">Week 15 Lab</a></li>
+      </ul>
+      <h3>Reference</h3>
+      <ul>
+        <li><a href="diagrams-index.html">Diagrams &amp; Figures</a></li>
+        <li><a href="appendix-a.html">Appendix A: Toolchain &amp; LEMP</a></li>
+        <li><a href="glossary.html">Glossary</a></li>
+        <li><a href="references.html">References</a></li>
+      </ul>
+    </nav>
+  <main>
+<h1>Glossary</h1>
+<ul>
+<li><strong>ACID:</strong> Atomicity, Consistency, Isolation, and Durability—the four transactional guarantees provided by InnoDB tables in MySQL and MariaDB.</li>
+<li><strong>BOLA / IDOR:</strong> Broken Object Level Authorization (Insecure Direct Object Reference), occurring when an API fails to verify that the authenticated user owns the requested resource ID.</li>
+<li><strong>BSON:</strong> Binary JSON, the binary-encoded document serialization format used internally by MongoDB.</li>
+<li><strong>CORS (Cross-Origin Resource Sharing):</strong> HTTP header mechanism by which a server explicitly permits browser scripts on another origin to read API responses.</li>
+<li><strong>CSS Modules:</strong> Build-time CSS scoping mechanism that rewrites class selectors into locally unique identifiers to prevent global style collisions.</li>
+<li><strong>DOM (Document Object Model):</strong> In-memory tree representation of an HTML document exposed to JavaScript for querying, event handling, and updates.</li>
+<li><strong>Event Delegation:</strong> Attaching a single event listener to a parent DOM node to handle events bubbling up from dynamically created child elements.</li>
+<li><strong>Express.js 5:</strong> Minimalist Node.js web framework built on middleware pipelines, featuring native Promise rejection forwarding and hardened <code>path-to-regexp</code> v8 routing.</li>
+<li><strong>Hapi.js (<code>@hapi/hapi</code>):</strong> Configuration-centric Node.js API framework with deterministic request lifecycles, native Joi validation integration, <code>@hapi/boom</code> errors, and <code>server.inject()</code> testing.</li>
+<li><strong>Joi:</strong> Declarative JavaScript schema description and input validation library.</li>
+<li><strong>LEMP Stack:</strong> Open-source Linux web hosting architecture combining <strong>L</strong>inux (Ubuntu LTS), <strong>E</strong>ngine-X (Nginx), <strong>M</strong>ySQL/MariaDB (or MongoDB), and <strong>P</strong>HP with PHP-FPM.</li>
+<li><strong>libuv:</strong> Multi-platform C library supplying Node.js with its asynchronous event loop and worker thread pool.</li>
+<li><strong>Mongoose:</strong> Object Data Modeling (ODM) library for MongoDB and Node.js providing schemas, validation, middleware hooks, and query sanitization.</li>
+<li><strong>PHP-FPM:</strong> FastCGI Process Manager for PHP that maintains managed worker pools communicating with Nginx over local Unix domain sockets.</li>
+<li><strong>PM2:</strong> Production Node.js process manager providing daemonization, log rotation, automatic crash restarts, and <code>systemd</code> boot integration.</li>
+<li><strong>React Actions:</strong> React 19 async transition functions (<code>useActionState</code>, <code>useOptimistic</code>) that automatically coordinate pending states, errors, and optimistic UI updates.</li>
+<li><strong>Reverse Proxy:</strong> Edge server (such as Nginx) that terminates client TLS connections and forwards dynamic <code>/api/</code> requests to internal application servers on localhost.</li>
+<li><strong>WCAG 2.2:</strong> Web Content Accessibility Guidelines defining perceivable, operable, understandable, and robust accessibility standards for web interfaces.</li>
+</ul>
+    <footer class="site-footer">Copyright &copy; 2026 Yau Ka Cheung. All rights reserved.</footer>
+  </main>
+  <script src="assets/search.js"></script>
+</body>
+</html>

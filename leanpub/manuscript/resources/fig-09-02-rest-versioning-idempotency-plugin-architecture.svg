@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 520" width="960" height="520" role="img" aria-label="Figure 9.2: API Versioning, Idempotency Keys &amp; Modular Routing">
+  <defs>
+    <linearGradient id="bgGrad" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#0b132b"/>
+      <stop offset="100%" stop-color="#1e293b"/>
+    </linearGradient>
+    <marker id="arrowCyan" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 1 L 10 5 L 0 9 z" fill="#38bdf8"/></marker>
+    <marker id="arrowAmber" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 1 L 10 5 L 0 9 z" fill="#f59e0b"/></marker>
+    <marker id="arrowGreen" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 1 L 10 5 L 0 9 z" fill="#34d399"/></marker>
+    <marker id="arrowPurple" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 1 L 10 5 L 0 9 z" fill="#a78bfa"/></marker>
+  </defs>
+  <rect width="960" height="520" rx="12" fill="url(#bgGrad)"/>
+  <text x="36" y="42" fill="#f8fafc" font-family="system-ui, -apple-system, sans-serif" font-size="21" font-weight="700">Figure 9.2: API Versioning, Idempotency Keys &amp; Modular Routing</text>
+  <text x="36" y="66" fill="#94a3b8" font-family="system-ui, -apple-system, sans-serif" font-size="13">Structuring scalable Express 5 routers and Hapi 21 plugins with safe retry semantics</text>
+  <line x1="36" y1="80" x2="924" y2="80" stroke="#334155" stroke-width="1"/>
+  <rect x="40" y="105" width="275" height="215" rx="10" fill="#1e293b" stroke="#38bdf8" stroke-width="2"/>
+  <text x="54" y="131" fill="#e2e8f0" font-family="system-ui, -apple-system, sans-serif" font-size="14" font-weight="700">1. Versioned Gateway</text>
+  <text x="54" y="153" fill="#cbd5e1" font-family="ui-monospace, Menlo, monospace" font-size="12">/api/v1/products</text>
+  <text x="54" y="173" fill="#cbd5e1" font-family="ui-monospace, Menlo, monospace" font-size="12">/api/v1/users</text>
+  <text x="54" y="193" fill="#cbd5e1" font-family="ui-monospace, Menlo, monospace" font-size="12">/api/v2/orders</text>
+  <text x="54" y="213" fill="#cbd5e1" font-family="ui-monospace, Menlo, monospace" font-size="12">Pagination helper:</text>
+  <text x="54" y="233" fill="#cbd5e1" font-family="ui-monospace, Menlo, monospace" font-size="12">?page=1&amp;limit=20</text>
+  <text x="54" y="253" fill="#cbd5e1" font-family="ui-monospace, Menlo, monospace" font-size="12">OpenAPI 3.1 contract</text>
+  <rect x="345" y="105" width="275" height="215" rx="10" fill="#1e293b" stroke="#f59e0b" stroke-width="2"/>
+  <text x="359" y="131" fill="#e2e8f0" font-family="system-ui, -apple-system, sans-serif" font-size="14" font-weight="700">2. Idempotency Guard</text>
+  <text x="359" y="153" fill="#cbd5e1" font-family="ui-monospace, Menlo, monospace" font-size="12">Client sends header:</text>
+  <text x="359" y="173" fill="#cbd5e1" font-family="ui-monospace, Menlo, monospace" font-size="12">Idempotency-Key: uuid</text>
+  <text x="359" y="193" fill="#cbd5e1" font-family="ui-monospace, Menlo, monospace" font-size="12">Duplicate POST retry?</text>
+  <text x="359" y="213" fill="#cbd5e1" font-family="ui-monospace, Menlo, monospace" font-size="12">Return cached 200/201</text>
+  <text x="359" y="233" fill="#cbd5e1" font-family="ui-monospace, Menlo, monospace" font-size="12">Prevents double-charge</text>
+  <text x="359" y="253" fill="#cbd5e1" font-family="ui-monospace, Menlo, monospace" font-size="12">on flaky mobile nets</text>
+  <rect x="650" y="105" width="270" height="215" rx="10" fill="#1e293b" stroke="#34d399" stroke-width="2"/>
+  <text x="664" y="131" fill="#e2e8f0" font-family="system-ui, -apple-system, sans-serif" font-size="14" font-weight="700">3. Modular Structure</text>
+  <text x="664" y="153" fill="#cbd5e1" font-family="ui-monospace, Menlo, monospace" font-size="12">Express 5:</text>
+  <text x="664" y="173" fill="#cbd5e1" font-family="ui-monospace, Menlo, monospace" font-size="12">  express.Router()</text>
+  <text x="664" y="193" fill="#cbd5e1" font-family="ui-monospace, Menlo, monospace" font-size="12">  app.all('/{*splat}')</text>
+  <text x="664" y="213" fill="#cbd5e1" font-family="ui-monospace, Menlo, monospace" font-size="12">Hapi 21:</text>
+  <text x="664" y="233" fill="#cbd5e1" font-family="ui-monospace, Menlo, monospace" font-size="12">  server.register(plugin)</text>
+  <text x="664" y="253" fill="#cbd5e1" font-family="ui-monospace, Menlo, monospace" font-size="12">  onPostStop cleanup</text>
+  <line x1="315" y1="210" x2="345" y2="210" stroke="#38bdf8" stroke-width="2.5" marker-end="url(#arrowCyan)"/>
+  <line x1="620" y1="210" x2="650" y2="210" stroke="#f59e0b" stroke-width="2.5" marker-end="url(#arrowAmber)"/>
+  <rect x="40" y="350" width="880" height="135" rx="10" fill="#172033" stroke="#a78bfa" stroke-width="2"/>
+  <text x="54" y="376" fill="#e2e8f0" font-family="system-ui, -apple-system, sans-serif" font-size="14" font-weight="700">Contract Stability Across Mobile &amp; Web Clients</text>
+  <text x="54" y="398" fill="#cbd5e1" font-family="ui-monospace, Menlo, monospace" font-size="12">Combining URI versioning (/api/v1), idempotent POST guards, and modular domain routers lets teams</text>
+  <text x="54" y="418" fill="#cbd5e1" font-family="ui-monospace, Menlo, monospace" font-size="12">evolve backend services safely without breaking older deployed frontends.</text>
+</svg>
